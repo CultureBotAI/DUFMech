@@ -4,7 +4,7 @@ name: Domain of unknown function (DUF4465)
 short_name: DUF4465
 seed_status: UNKNOWN_CANDIDATE
 characterization_status: UNSCORED
-curation_status: SEEDED
+curation_status: IN_PROGRESS
 source_url: https://www.ebi.ac.uk/interpro/api/entry/pfam/PF14717
 counters:
   proteins: 400
@@ -26,3 +26,55 @@ description: A large family of uncharacterized proteins mostly from human gut ba
   this family are secreted or located on the outer surface and may participate in cell-cell interactions
   or cell-nutrient interactions This function is supported by a solved structure of a Bacteroides ovatus
   homolog, which adapts a galactose binding (jelly-roll) beta barrel structure
+curation_history: history/records/PF14717
+assertions:
+- assertion_id: d5ek51-recombinant-cobalamin-binding
+  statement: The recombinant soluble D5EK51 construct from Coraliomargarita akajimensis binds cobalamin,
+    supported by comparisons of preparations with and without cyanocobalamin and by ligand density in
+    its experimental crystal structure.
+  evidence_kind: EXPERIMENTAL
+  scope: Tested D5EK51 soluble construct, not all PF14717 members or an isolated Pfam HMM segment. Current
+    UniProtKB:D5EK51 sequence version 1 has 265 residues; InterPro maps PF14717 to residues 75-238. PDBe
+    maps PDB:9HMU chains A-C to UniProt residues 15-243 with reported identity 0.95, so the deposited
+    construct is not treated as an exact full-length native sequence. No native localization, transport,
+    growth advantage, residue causality or quantitative affinity is asserted for D5EK51 here.
+  evidence:
+  - reference: PMID:41846281
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13398666/
+    snippet: Cobalamin is well‐resolved within each D5EK51 molecule of the asymmetric unit
+    explanation: 'Results and Figure 2 compare soluble protein preparations with and without cyanocobalamin
+      using size-exclusion chromatography and absorbance spectra. Figure 3C independently shows bound
+      ligand density in the same study. Methods use signal-peptide-truncated, affinity-tagged recombinant
+      proteins. This supports binding by the tested construct, not family-wide physiological function.
+      The paper''s concentration-based affinity estimate is excluded: its stated 20 mg/mL and 0.7 micromolar
+      concentrations are dimensionally inconsistent for an approximately 27 kDa protein, and no direct
+      equilibrium dissociation measurement for D5EK51 is established here.'
+    cache_path: evidence/PF14717/clarke-2026-d5ek51.txt
+    cache_sha256: 1579720df3b4fb92cc4a9a1e9becfffff021f4770601fc28b4d3db9d18c42248
+- assertion_id: d5ek51-experimental-augmented-jellyroll
+  statement: The cobalamin-bound D5EK51 construct has an augmented beta-jellyroll fold in the experimental
+    X-ray structure deposited as PDB:9HMU at 1.85 angstrom resolution.
+  evidence_kind: EXPERIMENTAL
+  scope: The D5EK51 construct in PDB:9HMU only. The AlphaFold model used for molecular replacement is
+    a starting model; diffraction and refined ligand density provide the experimental evidence. Neither
+    structural similarity nor sequence conservation establishes an identical function for every DUF4465
+    member. The structure does not by itself show transport across a membrane or identify indispensable
+    ligand-contact residues.
+  evidence:
+  - reference: PMID:41846281
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13398666/
+    snippet: The D5EK51 protein adopts an augmented β‐jellyroll fold.
+    explanation: Results, structure determination and Figure 3A-D; accession and experimental method also
+      checked against the RCSB 9HMU entry and PDBe summary. Current PDB residuals differ from those printed
+      in the article; no R-work or R-free value is asserted. This is member-specific structural evidence.
+    cache_path: evidence/PF14717/clarke-2026-d5ek51.txt
+    cache_sha256: 1579720df3b4fb92cc4a9a1e9becfffff021f4770601fc28b4d3db9d18c42248
+curation_events:
+- timestamp: '2026-11-29T07:11:31Z'
+  curator: Codex
+  action: CREATE
+  outcome: changed
+  summary: Add scoped D5EK51 cobalamin-binding and structural evidence for PF14717
+  history_record: history/records/PF14717/2026-11-29T071131Z-codex-b657a5.yaml
+  event_index: 0
+  llm_assisted: true
