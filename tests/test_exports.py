@@ -460,7 +460,8 @@ def test_real_corpus_exports_match_committed_artifacts_without_network(monkeypat
     assert {r["id"]: r["curation_status"] for r in family_nodes} == {
         r["id"]: r["curation_status"] for r in native
     }
-    assert sum(len(record.get("assertions", [])) for record in native) == 0
+    # PF14717 now carries the first two member-scoped experimental assertions.
+    assert sum(len(record.get("assertions", [])) for record in native) == 2
 
 
 def test_shared_contracts_on_real_artifacts():
