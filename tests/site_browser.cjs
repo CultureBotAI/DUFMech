@@ -444,3 +444,46 @@ test('causal graphs preserve scoped evidence alongside protein examples on deskt
     await context.close();
   }
 });
+
+// #279 / PR #471: the published PF01986 page must show every scoped hypothesis,
+// its retained evidence snippet and limitations, and checkpoint-pinned source links.
+test('PF01986 hypotheses, evidence and pinned sources render on desktop and mobile', async () => {
+  const index = JSON.parse(fs.readFileSync(path.join(realSite, 'index.json'), 'utf8'));
+  const pins = JSON.parse(fs.readFileSync(path.join(root, 'conf', 'site_source_pins.json'), 'utf8'));
+  const graphs = index.metadata.PF01986.record.causal_graphs;
+  assert.equal(graphs.length, 2);
+  for (const width of [1440, 390]) {
+    const context = await browser.newContext({viewport: {width, height: width === 390 ? 844 : 900}});
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(origin + '/real/families/PF01986.html');
+    const section = page.locator('#causal-graphs');
+    assert.equal(await section.locator('tbody tr').count(), graphs.reduce((n, g) => n + g.edges.length, 0));
+    for (const graph of graphs) {
+      assert.equal(graph.scope_status, 'HYPOTHETICAL');
+      assert.ok((await section.innerText()).includes(graph.limitations), graph.graph_id);
+      for (const edge of graph.edges) {
+        const row = section.locator(`[id="causal-edge.${graph.graph_id}.${edge.edge_id}"]`);
+        assert.equal(await row.count(), 1);
+        assert.equal(edge.support, 'HYPOTHESIZED');
+        assert.ok((await row.innerText()).includes(edge.support));
+        await row.locator('summary').click();
+        assert.equal(await row.locator('details').getAttribute('open'), '');
+        for (const evidence of edge.evidence) {
+          assert.ok((await row.innerText()).includes(evidence.snippet), evidence.snippet);
+        }
+        await row.locator('summary').click();
+      }
+    }
+    const history = await page.locator('a[href*="/history/records/PF01986/"]')
+      .evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
+    assert.ok(history.length >= 4);
+    for (const href of history) assert.ok(href.includes(`/blob/${pins.commit}/`), href);
+    await section.scrollIntoViewIfNeeded();
+    await page.screenshot({path: path.join(screenshots, `causal-PF01986-${width}.png`)});
+    await noOverflow(page);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+});
