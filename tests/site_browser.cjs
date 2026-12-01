@@ -468,18 +468,24 @@ test('PF01986 hypotheses, evidence and pinned sources render on desktop and mobi
         assert.equal(await row.count(), 1);
         assert.equal(edge.support, 'HYPOTHESIZED');
         assert.ok((await row.innerText()).includes(edge.support));
+        assert.ok(edge.evidence.length >= 1, edge.edge_id);
         await row.locator('summary').click();
         assert.equal(await row.locator('details').getAttribute('open'), '');
         for (const evidence of edge.evidence) {
-          assert.ok((await row.innerText()).includes(evidence.snippet), evidence.snippet);
+          assert.ok(evidence.snippet && (await row.innerText()).includes(evidence.snippet), evidence.snippet);
+          assert.ok(await row.locator(`a[href="${evidence.source_url}"]`).count() >= 1, evidence.source_url);
         }
         await row.locator('summary').click();
       }
     }
-    const history = await page.locator('a[href*="/history/records/PF01986/"]')
-      .evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
-    assert.ok(history.length >= 4);
-    for (const href of history) assert.ok(href.includes(`/blob/${pins.commit}/`), href);
+    const repo = 'https://github.com/CultureBotAI/DUFMech/blob/';
+    for (const [fragment, minimum] of [['/history/records/PF01986/', 4],
+      ['/reviews/structured/', 3], ['/data/families/PF01986.yaml', 1]]) {
+      const hrefs = await page.locator(`a[href^="${repo}"][href*="${fragment}"]`)
+        .evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
+      assert.ok(hrefs.length >= minimum, `${fragment}: ${hrefs.length}`);
+      for (const href of hrefs) assert.ok(href.startsWith(`${repo}${pins.commit}/`), href);
+    }
     await section.scrollIntoViewIfNeeded();
     await page.screenshot({path: path.join(screenshots, `causal-PF01986-${width}.png`)});
     await noOverflow(page);
