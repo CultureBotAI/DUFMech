@@ -1,0 +1,52 @@
+history_version: 1
+target:
+  kind: record
+  slug: PF16315
+  path: data/families/PF16315.yaml
+session:
+  id: 2026-12-01T053708Z-claude-code-15a14c
+  timestamp: '2026-12-01T05:37:08Z'
+  actors:
+  - type: ai_agent
+    name: Claude Code
+    model: claude-opus-5-5
+    agent_tool: claude-code
+events:
+- type: REVIEW
+  outcome: needs_followup
+  summary: Independently review the deferred PF16315 BtCDH contribution; two major
+    findings block publication
+  details: 'Independent scientific review of the deferred PF16315 / BtCDH contribution
+    from closed PR #385 (#465), restored byte for byte from retained source 8048d2908d2d8f61154acb4448c2047c63991b64.
+    The reviewer did not author the overlay or PR #385; it is a Claude Opus 5.5 subagent
+    review, not human approval. Authoritative bundle 20261201T053530Z-pf16315-independent-publication-review:
+    completion partial (byte-level check of the 2018 body unavailable), verdict needs_curation,
+    native NEEDS_FOLLOWUP. It supersedes 20261201T052312Z-pf16315-independent-publication-review,
+    which misread the Europe PMC record for PMID 30262663; both are retained append-only.
+
+    Two major findings require overlay edits before publication:
+
+    1. The whole-ORF BT_3328 deletion edge is DIRECT in a MECHANISTIC graph, with
+    no inactive variant or complementation, and a BT3328/BT3329/BT3330 surface complex
+    left unexcluded.
+
+    2. The PF16378 discussion omits the source''s own ''spacer'' domain proposal and
+    equates an approximately 300-residue region with a 175- or 183-residue Pfam interval.
+
+    Three minor findings cover the dermatan sulfate reproduction wording, the hyaluronan-only
+    limit-product range, and 2018 quotations verified at phrase level only.
+
+    All 2020 snippets are verbatim in PMC6994673. UniProt identity facts reproduce.
+    All three evidence cache hashes match.
+
+    No overlay, evidence or status change was made; the record stays IN_PROGRESS and
+    unpublished.
+
+    '
+links:
+  issues:
+  - https://github.com/CultureBotAI/DUFMech/issues/465
+  prs:
+  - https://github.com/CultureBotAI/DUFMech/pull/385
+  urls:
+  - https://github.com/CultureBotAI/DUFMech/blob/main/reviews/structured/20261201T053530Z-pf16315-independent-publication-review/review.yaml
