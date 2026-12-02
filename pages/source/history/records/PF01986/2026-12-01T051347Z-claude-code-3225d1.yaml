@@ -1,0 +1,42 @@
+history_version: 1
+target:
+  kind: record
+  slug: PF01986
+  path: data/families/PF01986.yaml
+session:
+  id: 2026-12-01T051347Z-claude-code-3225d1
+  timestamp: '2026-12-01T05:13:47Z'
+  actors:
+  - type: ai_agent
+    name: Claude Code
+    model: claude-opus-5-5
+    agent_tool: claude-code
+events:
+- type: REVIEW
+  outcome: needs_followup
+  summary: Independently review PF01986 repair hypotheses before source-checkpoint
+    publication
+  details: 'Independent (not same-agent) scientific review of the two HYPOTHETICAL
+    MJ0613 graphs and both OPEN discussions restored byte for byte from retained checkpoint
+    408b6df (source/dufmech-pr-280) for #279. Retained 20261201T051143Z-pf01986-independent-publication-review:
+    completed, pass_with_limitations, native NEEDS_FOLLOWUP, scientific_review true.
+    Both evidence snippets occur verbatim in the CC BY Europe PMC full text PMC1564403
+    (doi:10.1186/1471-2164-7-98) COG1833 subsection, which proposes both alternatives;
+    the evidence cache SHA-256 matches. UniProtKB Q58030 is the 344-aa MJ0613 reference
+    (NCBITaxon:243232) with matching sequence digests. No blocker or major findings;
+    minor/informational findings (snippet anchor coverage, UniProt entry version drift,
+    publisher-only source URL, MMP0537 versus printed MMP0538 locus, inferred DUF123-to-COG1833
+    bridge) are recorded in the review and the existing issue keys for #277 and #278
+    stay open. Overlay, evidence and earlier reviews are unchanged; curation_status
+    stays IN_PROGRESS. No REVIEWED promotion.
+
+    '
+links:
+  issues:
+  - https://github.com/CultureBotAI/DUFMech/issues/277
+  - https://github.com/CultureBotAI/DUFMech/issues/278
+  - https://github.com/CultureBotAI/DUFMech/issues/279
+  prs:
+  - https://github.com/CultureBotAI/DUFMech/pull/280
+  urls:
+  - https://github.com/CultureBotAI/DUFMech/blob/main/reviews/structured/20261201T051143Z-pf01986-independent-publication-review/review.yaml
