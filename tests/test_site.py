@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 from bs4 import BeautifulSoup
 
 from dufmech.pages import diff_trees, main, render_site
@@ -16,6 +17,45 @@ from tests.test_report import worklist_row
 
 def soup(out: Path, relative: str = "index.html") -> BeautifulSoup:
     return BeautifulSoup((out / relative).read_text(), "html.parser")
+
+
+@pytest.mark.parametrize(("pfam", "selected"), [
+    ("PF01207", {"dus2-nadph-flavin-reduction", "dus2-synthetic-trna-dihydrouridine"}),
+    ("PF01940", {"pgr-glucose-induction-2011", "pgr-glucose-phenotypes-2011"}),
+])
+def test_family_diagram_matches_frozen_record(tmp_path, pfam, selected):
+    source = yaml.safe_load(Path(f"data/families/{pfam}.yaml").read_text())
+    snapshot = source["provenance"]["snapshot_id"]
+    inputs = {"worklist": snapshot}
+    rows = json.loads(Path(f"data/worklists/{snapshot}.json").read_text())
+    row = next(row for row in rows if row["pfam_id"] == pfam)
+    render_site([row], [], input_ids=inputs, out_dir=tmp_path,
+                family_metadata=metadata_from_records([source], input_ids=inputs, sources={}))
+    page = soup(tmp_path, f"families/{pfam}.html")
+    assert len(page.select("figure.causal-diagram")) == len(selected)
+    for graph in source["causal_graphs"]:
+        graph_id = graph["graph_id"]
+        title = page.find(id=f"causal-graph-{graph_id}")
+        assert title is not None
+        table = title.find_next("table")
+        assert len(table.select("tbody tr")) == len(graph["edges"])
+        if graph_id not in selected:
+            assert page.find(id=f"diagram-title-{graph_id}") is None
+            continue
+        figure = page.find(id=f"diagram-title-{graph_id}").find_parent("figure")
+        assert figure.find_previous("h3") == title
+        assert [n["data-node-id"] for n in figure.select("[data-node-id]")] == [
+            n["node_id"] for n in graph["nodes"]]
+        edges = figure.select("[data-edge-id]")
+        assert len(edges) == len(graph["edges"])
+        for svg_edge, edge, key in zip(edges, graph["edges"], figure.select("ol a"), strict=True):
+            assert (svg_edge["data-edge-id"], svg_edge["data-subject"], svg_edge["data-object"]) == (
+                edge["edge_id"], edge["subject"], edge["object"])
+            assert edge["directness"].lower() in svg_edge.path["class"]
+            assert svg_edge.path["marker-end"] == f"url(#arrow-{graph_id})"
+            assert edge["predicate"].replace("_", " ") in key.get_text()
+            assert f'{len(edge["evidence"])} quote' in key.get_text()
+            assert page.find(id=key["href"][1:]).find_parent("table") == table
 
 
 def test_static_paging_is_complete_bounded_and_deterministic(tmp_path):
