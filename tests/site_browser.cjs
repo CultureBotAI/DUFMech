@@ -407,6 +407,34 @@ test('denied local storage does not break themes or search', async () => {
   await context.close();
 });
 
+test('diagram labels fit and evidence links work by keyboard without JavaScript', async () => {
+  for (const width of [390, 1280]) {
+    const context = await browser.newContext({javaScriptEnabled: false, viewport: {width, height: 900}});
+    try {
+      const page = await context.newPage();
+      await page.goto(origin + '/real/families/PF01940.html');
+      const figure = page.locator('figure.causal-diagram').last();
+      assert.equal(await figure.locator('.arrow.indirect').count(), 2);
+      assert.ok(await figure.locator('g[data-node-id]').evaluateAll(nodes => nodes.every(node => {
+        const box = node.querySelector('rect').getBBox();
+        return Array.from(node.querySelectorAll('text')).every(label => {
+          const ink = label.getBBox();
+          return ink.x >= box.x && ink.x + ink.width <= box.x + box.width;
+        });
+      })));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+      const link = figure.locator('ol a').last();
+      const target = (await link.getAttribute('href')).slice(1);
+      await link.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(new URL(page.url()).hash.slice(1), target);
+      assert.ok(await page.locator('tr:target details summary').isVisible());
+    } finally {
+      await context.close();
+    }
+  }
+});
+
 test('causal graphs preserve scoped evidence alongside protein examples on desktop and mobile', async () => {
   const index = JSON.parse(fs.readFileSync(path.join(realSite, 'index.json'), 'utf8'));
   for (const width of [1440, 390]) {

@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import re
+import textwrap
 from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
@@ -100,6 +101,74 @@ def curated_assertions(record: dict) -> str:
     return "".join(assertions) or "<p>No curated functional assertions supplied.</p>"
 
 
+# Preview the layout on selected graphs. New graphs in these families retain their tables.
+DIAGRAM_GRAPHS = {
+    ("PF01207", "dus2-nadph-flavin-reduction"),
+    ("PF01207", "dus2-synthetic-trna-dihydrouridine"),
+    ("PF01940", "pgr-glucose-induction-2011"),
+    ("PF01940", "pgr-glucose-phenotypes-2011"),
+}
+
+
+def causal_diagram(graph: dict) -> str:
+    """Render every listed node once, with one numbered arrow per curated edge."""
+    graph_id = text(graph["graph_id"])
+    edge_ports = defaultdict(list)
+    for position, edge in enumerate(graph["edges"], start=1):
+        edge_ports[edge["subject"]].append((position, "out"))
+        edge_ports[edge["object"]].append((position, "in"))
+
+    y = 12
+    ports = {}
+    boxes = []
+    for node in graph["nodes"]:
+        node_id = node["node_id"]
+        lines = textwrap.wrap(node["label"], width=32) or [node_id]
+        node_ports = edge_ports[node_id]
+        height = max(36, 18 * len(lines) + 18, 14 * (len(node_ports) + 1))
+        for i, port in enumerate(node_ports, start=1):
+            ports[port] = y + height * i // (len(node_ports) + 1)
+        first_line = y + (height - len(lines) * 18) // 2 + 14
+        label = "".join(f'<text x="23" y="{first_line + i * 18}">{text(line)}</text>'
+                        for i, line in enumerate(lines))
+        boxes.append(f'<g data-node-id="{text(node_id)}"><title>{text(node["label"])}</title>'
+                     f'<rect x="12" y="{y}" width="292" height="{height}" rx="5"/>{label}</g>')
+        y += height + 18
+
+    paths = []
+    legend = []
+    for position, edge in enumerate(graph["edges"], start=1):
+        source_y = ports[(position, "out")]
+        target_y = ports[(position, "in")]
+        lane = 317 + position * 28
+        middle = (source_y + target_y) // 2
+        directness = text(edge["directness"].lower())
+        quotes = len(edge["evidence"])
+        label = (f'{human(edge["predicate"])} · {directness} · '
+                 f'{quotes} {"quote" if quotes == 1 else "quotes"}')
+        anchor = f'causal-edge.{graph_id}.{text(edge["edge_id"])}'
+        paths.append(f'<g data-edge-id="{text(edge["edge_id"])}" '
+                     f'data-subject="{text(edge["subject"])}" data-object="{text(edge["object"])}">'
+                     f'<path class="arrow {directness}" marker-end="url(#arrow-{graph_id})" '
+                     f'd="M304 {source_y} H{lane} V{target_y} H305"/>'
+                     f'<circle cx="{lane}" cy="{middle}" r="10"/>'
+                     f'<text x="{lane}" y="{middle + 4}" text-anchor="middle">{position}</text></g>')
+        legend.append(f'<li><a href="#{anchor}">{label}</a></li>')
+
+    width = 342 + len(graph["edges"]) * 28
+    return (f'<figure class="causal-diagram"><div class="diagram-scroll" tabindex="0" '
+            f'role="region" aria-label="Diagram of {text(graph["title"])}">'
+            f'<svg role="img" aria-labelledby="diagram-title-{graph_id}" '
+            f'viewBox="0 0 {width} {y}" width="{width}" height="{y}">'
+            f'<title id="diagram-title-{graph_id}">{text(graph["title"])}. '
+            'See the edge table for the full text.</title>'
+            f'<defs><marker id="arrow-{graph_id}" viewBox="0 0 10 10" refX="9" refY="5" '
+            'markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z"/>'
+            f'</marker></defs>{"".join(boxes)}{"".join(paths)}</svg></div>'
+            f'<figcaption>Arrows link the source to the target. '
+            f'Select a relation for its evidence.</figcaption><ol>{"".join(legend)}</ol></figure>')
+
+
 def curated_graphs(record: dict) -> str:
     graphs = []
     for graph in record.get("causal_graphs", []):
@@ -129,6 +198,8 @@ def curated_graphs(record: dict) -> str:
         )
         feedback = (f'<p>Feedback: {text(graph["feedback_explanation"])}</p>'
                     if graph.get("feedback_explanation") else "")
+        diagram = (causal_diagram(graph)
+                   if (record.get("pfam_id"), graph["graph_id"]) in DIAGRAM_GRAPHS else "")
         graphs.append(
             f'<h3 id="causal-graph-{text(graph["graph_id"])}">{text(graph["title"])}</h3>'
             f'<p>{human(graph["scope_status"])}</p>'
@@ -136,7 +207,7 @@ def curated_graphs(record: dict) -> str:
             f'<dt>Context</dt><dd>{text(graph["context"])}</dd>'
             f'<dt>Family mapping</dt><dd>{text(graph["family_mapping"])}</dd>'
             f'<dt>Limitations</dt><dd>{text(graph["limitations"])}</dd></dl>'
-            f'<ul>{nodes}</ul>{feedback}'
+            f'{diagram}<ul>{nodes}</ul>{feedback}'
             '<div class="table-wrap" tabindex="0" role="region" aria-label="Causal edges">'
             '<table><caption>Directed causal edges</caption><thead><tr>'
             '<th scope="col">Source</th><th scope="col">Relation</th><th scope="col">Target</th>'
