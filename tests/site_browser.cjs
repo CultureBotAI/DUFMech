@@ -143,8 +143,10 @@ test('real family content counts, cards and bookmarks agree across the full cata
   assert.equal(await cards.count(), 50);
   for (const card of await cards.all()) {
     const id = await card.getAttribute('id');
-    assert.deepEqual(await card.locator('[data-feature]').evaluateAll(nodes => nodes.map(n => n.dataset.state)),
+    const strip = card.locator('.mech-content-strip');
+    assert.deepEqual(await strip.locator(':scope > span').evaluateAll(nodes => nodes.map(n => n.dataset.state || 'missing')),
       [...vectors.get(id)].map(mark => states[mark]));
+    assert.ok((await strip.ariaSnapshot()).includes('Citation in description:'));
   }
   assert.equal(await page.locator('.mech-content-legend').isVisible(), true);
   await unenhanced.close();

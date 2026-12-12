@@ -30,7 +30,7 @@
     const characterization = byId('characterization-filter');
     const curation = byId('curation-filter');
     const sort = byId('family-sort');
-    const contentFilters = [...catalogue.querySelectorAll('select[data-content-filter]')];
+    let contentFilters = [];
     const tbody = byId('family-table').querySelector('tbody');
     const size = 50;
     let page = initialPage;
@@ -168,12 +168,15 @@
         });
         if (new Set(rows.map(row => row.pfam_id)).size !== rows.length) throw new Error('Duplicate family');
         // Check every state before replacing the working static catalogue.
-        facets.counts(rows.map(row => row.content));
+        const totals = facets.counts(rows.map(row => row.content));
         const legacyId = location.hash.slice(1).toUpperCase();
         if (rows.some(row => row.pfam_id === legacyId)) {
           location.replace(root + 'families/' + legacyId + '.html');
           return;
         }
+        const contentControls = byId('family-content-controls');
+        contentControls.innerHTML = facets.controls(totals);
+        contentFilters = [...contentControls.querySelectorAll('select[data-content-filter]')];
         restore();
         byId('family-controls').hidden = false;
         byId('family-pagination').hidden = false;

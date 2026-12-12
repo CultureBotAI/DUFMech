@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from dufmech.claw_facets.facets import Facets
+from html import escape
+
+from dufmech.claw_facets.facets import STATES, Facets
 from dufmech.site_data import IPR_RE, has_description_citation
 
 PROFILE = {
@@ -14,6 +16,24 @@ PROFILE = {
     ],
 }
 FACETS = Facets(PROFILE)
+
+
+def static_content(vectors: set[str]) -> tuple[dict[str, str], str]:
+    """Reuse accessible descriptions on each bounded static catalogue page."""
+    strips, descriptions = {}, []
+    for index, vector in enumerate(sorted(vectors)):
+        identifier = f"fv{index}"
+        cells, labels = [], []
+        for feature, code in zip(PROFILE["features"], vector, strict=True):
+            state, mark, label = STATES[code]
+            # Missing uses the component's default border; the other states add styling.
+            attribute = "" if code == "-" else f" data-state={state}"
+            cells.append(f'<span{attribute}>{escape(mark + feature["short"])}</span>')
+            labels.append(f'{feature["label"]}: {label}')
+        strips[vector] = (f'<span class=mech-content-strip role=img aria-labelledby={identifier}>'
+                          + "".join(cells) + "</span>")
+        descriptions.append(f'<span id={identifier} hidden>{escape(". ".join(labels))}</span>')
+    return strips, "".join(descriptions)
 
 
 def family_content(row: dict, *, scan_supplied: bool) -> str:

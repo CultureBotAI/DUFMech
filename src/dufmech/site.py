@@ -12,7 +12,8 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-from dufmech.family_facets import FACETS, PROFILE, family_content
+from dufmech.claw_facets.facets import verify
+from dufmech.family_facets import FACETS, PROFILE, family_content, static_content
 from dufmech.report import ReportError
 from dufmech.site_data import (
     IPR_RE,
@@ -26,6 +27,7 @@ from dufmech.site_data import (
 from dufmech.site_sources import REPOSITORY
 
 PAGE_SIZE = 50
+CONTENT_RELEASE = Path(__file__).with_name("claw_facets")
 SORTS = {
     "proteins-desc": "Proteins: high to low", "proteins-asc": "Proteins: low to high",
     "pfam_id-asc": "Pfam accession", "name-asc": "Family name: A to Z",
@@ -285,12 +287,13 @@ def family_row(row: dict, root: str = "", content: str = "") -> str:
 
 
 def table(rows: list[dict], root: str, vectors: dict[str, str]) -> str:
-    return f"""<div class="table-wrap" tabindex="0" role="region" aria-label="Family catalogue">
+    strips, descriptions = static_content({vectors[row["pfam_id"]] for row in rows})
+    return f"""{descriptions}<div class="table-wrap" tabindex="0" role="region" aria-label="Family catalogue">
 <table id="family-table"><thead><tr><th scope="col">Pfam</th><th scope="col">Family</th>
 <th scope="col">Seed status</th><th scope="col">Characterization</th><th scope="col">Evidence counts</th>
 <th scope="col">Proteins</th><th scope="col">Structures</th><th scope="col">AlphaFold</th>
 <th scope="col">Other Mechs</th><th scope="col">Curation status</th></tr></thead>
-<tbody>{''.join(family_row(row, root, FACETS.strip(vectors[row["pfam_id"]])) for row in rows)}</tbody></table></div>"""
+<tbody>{''.join(family_row(row, root, strips[vectors[row["pfam_id"]]]) for row in rows)}</tbody></table></div>"""
 
 
 def options(values: dict[str, str]) -> str:
@@ -300,7 +303,7 @@ def options(values: dict[str, str]) -> str:
 
 def listing(
     rows: list[dict], families: list[dict], *, root: str, page: int,
-    page_paths: list[str], vectors: dict[str, str], content_controls: str, category: str = "",
+    page_paths: list[str], vectors: dict[str, str], category: str = "",
 ) -> str:
     statuses = {v: v.replace("_", " ") for v in sorted({r["unknown_status"] for r in families})}
     characterizations = {v: v.replace("_", " ") for v in sorted(
@@ -330,7 +333,7 @@ data-category="{text(category)}" data-page="{page + 1}">
 {options(characterizations)}</select></label>
 <label>Curation status <select id="curation-filter"><option value="">All curation statuses</option>
 {options(curations)}</select></label>
-{content_controls}
+<div id="family-content-controls"></div>
 <p>Record-content counts cover all {len(families):,} catalogue families.</p>
 <label>Sort by <select id="family-sort">{options(SORTS)}</select></label>
 <button id="reset-families" type="button">Clear search and filters</button></form>
@@ -805,10 +808,15 @@ def render_artifacts(
     assets = {"style.css": Path(__file__).with_name("site.css").read_text(),
               "dashboard.js": Path(__file__).with_name("dashboard.js").read_text(),
               "theme.js": Path(__file__).with_name("site_theme.js").read_text()}
-    facet_dir = Path(__file__).with_name("claw_facets")
+    revision = verify(CONTENT_RELEASE)
+    asset_hashes = json.loads((CONTENT_RELEASE / "release.json").read_text())["files"]
     for name in ("record-facets.css", "record-facets.js"):
-        assets[name] = (facet_dir / name).read_text(encoding="utf-8")
+        raw = (CONTENT_RELEASE / name).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != asset_hashes[name]:
+            raise ValueError(f"record facet asset changed during generation: {name}")
+        assets[name] = raw.decode("utf-8")
     provenance = {**(provenance or {}), "inputs": dict(sorted(input_ids.items()))}
+    provenance["record_facets_revision"] = revision
     provenance["renderer_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     fingerprint = json_text([families, metadata, member_rows, protein_examples,
                              cross_rows, cross_sources, provenance, assets])
@@ -831,7 +839,6 @@ def render_artifacts(
               "curation_status", "cross_mech"]
     vectors = {row["pfam_id"]: family_content(row, scan_supplied=bool(input_ids.get("cross_mech")))
                for row in families}
-    content_controls = FACETS.controls(FACETS.counts(vectors.values()))
     artifacts["catalogue.json"] = json_text({
         "version": 1, "fields": [*fields, "content"], "content_profile": PROFILE,
         "rows": [[*(row[k] for k in fields), vectors[row["pfam_id"]]] for row in families],
@@ -890,7 +897,7 @@ def render_artifacts(
         root = "" if page == 0 else "../"
         body = intro if page == 0 else "<h1>DUFMech families</h1>"
         body += listing(families, families, root=root, page=page, page_paths=paths,
-                        vectors=vectors, content_controls=content_controls)
+                        vectors=vectors)
         body += corpus_visual(families) if page == 0 else ""
         body += GUIDE
         artifacts[path] = page_shell("Family catalogue", body, provenance, root=root, catalogue=True)
@@ -906,7 +913,7 @@ def render_artifacts(
         for page, path in enumerate(paths):
             body = f'<h1>{human(status)}</h1><p><a href="../categories.html">All categories</a></p>'
             body += listing(rows, families, root="../", page=page, page_paths=paths, category=status,
-                            vectors=vectors, content_controls=content_controls)
+                            vectors=vectors)
             artifacts[path] = page_shell(status.replace("_", " "), body, provenance, root="../",
                                          catalogue=True)
     artifacts["cross-mech.html"] = page_shell("Cross-Mech examples", '<h1>Cross-Mech examples</h1>'
