@@ -48,8 +48,15 @@ after(async () => {
 });
 
 async function ready(page, relative = '/index.html') {
-  await page.goto(origin + relative);
+  await page.goto(siteURL(relative));
   await page.locator('#family-controls:not([hidden])').waitFor();
+}
+
+function siteURL(relative) {
+  if (process.env.DUFMECH_SITE_URL && relative.startsWith('/real/')) {
+    return new URL(relative.slice('/real/'.length), process.env.DUFMECH_SITE_URL).href;
+  }
+  return origin + relative;
 }
 
 async function noOverflow(page) {
@@ -168,7 +175,7 @@ test('real family content counts, cards and bookmarks agree across the full cata
   }
   const unenhanced = await browser.newContext({javaScriptEnabled: false});
   const page = await unenhanced.newPage();
-  await page.goto(origin + '/real/browse/2.html');
+  await page.goto(siteURL('/real/browse/2.html'));
   const cards = page.locator('#family-table tbody tr');
   assert.equal(await cards.count(), 50);
   for (const card of await cards.all()) {
