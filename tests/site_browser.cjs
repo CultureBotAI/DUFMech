@@ -126,6 +126,14 @@ test('real family content counts, cards and bookmarks agree across the full cata
     await noOverflow(page);
     await page.locator('.mech-content-legend').scrollIntoViewIfNeeded();
     await page.screenshot({path: path.join(screenshots, 'family-content-' + width + '.png')});
+    await ready(page, '/real/index.html?content-citation=unassessed#families');
+    assert.equal(await controls.nth(0).inputValue(), 'unassessed');
+    assert.equal(await page.locator('#family-empty').isVisible(), true);
+    assert.equal(await page.locator('#family-table tbody tr').count(), 0);
+    assert.match(await controls.nth(0).locator('option:checked').innerText(), /Not assessed \(0\)/);
+    await page.locator('#reset-families').click();
+    assert.equal(new URL(page.url()).searchParams.has('content-citation'), false);
+    assert.match(await page.locator('#family-count').innerText(), new RegExp('^' + source.length.toLocaleString('en-US')));
     await context.close();
   }
   const unenhanced = await browser.newContext({javaScriptEnabled: false});

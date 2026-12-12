@@ -331,6 +331,7 @@ data-category="{text(category)}" data-page="{page + 1}">
 <label>Curation status <select id="curation-filter"><option value="">All curation statuses</option>
 {options(curations)}</select></label>
 {content_controls}
+<p>Record-content counts cover all {len(families):,} catalogue families.</p>
 <label>Sort by <select id="family-sort">{options(SORTS)}</select></label>
 <button id="reset-families" type="button">Clear search and filters</button></form>
 <div class="static-facets"><h3>Seed categories</h3><ul>

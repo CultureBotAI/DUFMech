@@ -79,7 +79,13 @@
       characterization.value = allowed(characterization, params.get('characterization') || '', '');
       if (curation) curation.value = allowed(curation, params.get('curation') || '', '');
       for (const filter of contentFilters) {
-        filter.value = allowed(filter, params.get('content-' + filter.dataset.contentFilter), '');
+        const wanted = params.get('content-' + filter.dataset.contentFilter);
+        const label = {unassessed: 'Not assessed', inapplicable: 'Inapplicable'}[wanted];
+        if (typeof label === 'string' && ![...filter.options].some(option => option.value === wanted)) {
+          // Keep a bookmarked cohort selected even when its count has since fallen to zero.
+          filter.add(new Option(label + ' (0)', wanted));
+        }
+        filter.value = allowed(filter, wanted, '');
       }
       sort.value = allowed(sort, params.get('sort') || 'proteins-desc', 'proteins-desc');
       const requested = Number(params.get('page') || initialPage);
