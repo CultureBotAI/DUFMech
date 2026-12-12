@@ -60,6 +60,36 @@ async function firstId(page) {
   return page.locator('#family-table tbody tr').first().getAttribute('id');
 }
 
+test('optional content failure preserves native family search and holds signed bookmarks', async () => {
+  const index = JSON.parse(fs.readFileSync(path.join(realSite, 'catalogue.json'), 'utf8'));
+  const id = index.rows.at(-1)[index.fields.indexOf('pfam_id')];
+  for (const failure of ['script', 'profile', 'vector']) {
+    const page = await browser.newPage();
+    if (failure === 'script') {
+      await page.route('**/record-facets.js', route => route.abort());
+    } else {
+      const broken = structuredClone(index);
+      if (failure === 'profile') broken.content_profile = null;
+      else broken.rows[0][broken.fields.indexOf('content')] = 'invalid';
+      await page.route('**/catalogue.json', route => route.fulfill({json: broken}));
+    }
+    await ready(page, '/real/index.html?q=' + id);
+    assert.equal(await firstId(page), id);
+    assert.equal(await page.locator('#catalogue-error').isVisible(), false);
+    await ready(page, '/real/index.html?content-citation=present&keep=1');
+    assert.match(await page.locator('#family-count').innerText(), /Results unavailable/);
+    assert.equal(await page.locator('#family-table tbody tr').count(), 0);
+    await page.fill('#family-query', id);
+    assert.equal(new URL(page.url()).searchParams.get('content-citation'), 'present');
+    await page.click('#reset-families');
+    assert.equal(new URL(page.url()).searchParams.has('content-citation'), false);
+    assert.equal(new URL(page.url()).searchParams.get('keep'), '1');
+    await page.fill('#family-query', id);
+    assert.equal(await firstId(page), id);
+    await page.close();
+  }
+});
+
 test('real family content counts, cards and bookmarks agree across the full catalogue', async () => {
   const source = JSON.parse(fs.readFileSync(path.join(realSite, 'index.json'))).families;
   const index = JSON.parse(fs.readFileSync(path.join(realSite, 'catalogue.json')));

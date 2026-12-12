@@ -31,6 +31,8 @@
     const curation = byId('curation-filter');
     const sort = byId('family-sort');
     let contentFilters = [];
+    const declaredKeys = (catalogue.dataset.contentKeys || '').split(' ').filter(Boolean);
+    let unavailableSelection = false;
     const tbody = byId('family-table').querySelector('tbody');
     const size = 50;
     let page = initialPage;
@@ -56,7 +58,7 @@
       label.textContent = row.name || row.short_name || row.pfam_id;
       const identity = textCell(tr, '');
       identity.append(label, document.createElement('br'), row.short_name);
-      identity.insertAdjacentHTML('beforeend', facets.strip(row.content));
+      if (facets) identity.insertAdjacentHTML('beforeend', facets.strip(row.content));
       textCell(tr, human(row.unknown_status));
       textCell(tr, human(row.characterization_status || 'UNSCORED'));
       textCell(tr, row.characterization_status ?
@@ -73,6 +75,8 @@
 
     function restore() {
       const params = new URLSearchParams(location.search);
+      unavailableSelection = !facets && declaredKeys.some(key =>
+        ['present', 'missing', 'unassessed', 'inapplicable'].includes(params.get('content-' + key)));
       query.value = params.get('q') || '';
       syncSearchBars(query.value);
       seed.value = allowed(seed, params.has('seed') ? params.get('seed') : category, '');
@@ -93,8 +97,9 @@
       render();
     }
 
-    function writeState() {
+    function writeState(clearContent = false) {
       const url = new URL(location.href);
+      if (clearContent) for (const key of declaredKeys) url.searchParams.delete('content-' + key);
       const state = {
         q: query.value,
         seed: seed.value,
@@ -113,13 +118,21 @@
     }
 
     function render() {
+      if (unavailableSelection) {
+        tbody.replaceChildren();
+        byId('family-count').textContent = 'Results unavailable for the selected record content. Reset filters to browse.';
+        byId('family-empty').hidden = true;
+        byId('family-page').textContent = '';
+        byId('previous-families').disabled = byId('next-families').disabled = true;
+        return;
+      }
       const term = query.value.trim().toLowerCase();
       const selection = Object.fromEntries(contentFilters.map(filter => [filter.dataset.contentFilter, filter.value]));
-      const matchesContent = facets.matching(selection);
+      const matchesContent = facets && facets.matching(selection);
       const matches = rows.filter(row => (!seed.value || row.unknown_status === seed.value) &&
         (!characterization.value || (row.characterization_status || 'UNSCORED') === characterization.value) &&
         (!curation || !curation.value || row.curation_status === curation.value) &&
-        matchesContent(row.content) &&
+        (!matchesContent || matchesContent(row.content)) &&
         [row.pfam_id, row.short_name, row.name, row.interpro_id].join(' ').toLowerCase().includes(term));
       const [key, order] = sort.value.split('-');
       const direction = order === 'desc' ? -1 : 1;
@@ -153,7 +166,6 @@
         if (payload.version !== 1 || !Array.isArray(payload.fields) || !Array.isArray(payload.rows)) {
           throw new Error('Invalid catalogue');
         }
-        facets = window.MechContentFacets.create(payload.content_profile);
         rows = payload.rows.map(values => {
           if (!Array.isArray(values) || values.length !== payload.fields.length) throw new Error('Invalid row');
           const row = Object.fromEntries(payload.fields.map((key, i) => [key, values[i]]));
@@ -167,16 +179,28 @@
           return row;
         });
         if (new Set(rows.map(row => row.pfam_id)).size !== rows.length) throw new Error('Duplicate family');
-        // Check every state before replacing the working static catalogue.
-        const totals = facets.counts(rows.map(row => row.content));
         const legacyId = location.hash.slice(1).toUpperCase();
         if (rows.some(row => row.pfam_id === legacyId)) {
           location.replace(root + 'families/' + legacyId + '.html');
           return;
         }
         const contentControls = byId('family-content-controls');
-        contentControls.innerHTML = facets.controls(totals);
-        contentFilters = [...contentControls.querySelectorAll('select[data-content-filter]')];
+        try {
+          const profile = payload.content_profile;
+          const candidate = window.MechContentFacets.create(profile);
+          if (!contentControls || profile.features.length !== declaredKeys.length ||
+              !profile.features.every((feature, i) => feature.key === declaredKeys[i])) {
+            throw new Error('Incomplete family content profile');
+          }
+          const totals = candidate.counts(rows.map(row => row.content));
+          contentControls.innerHTML = candidate.controls(totals);
+          contentFilters = [...contentControls.querySelectorAll('select[data-content-filter]')];
+          facets = candidate;
+        } catch (_) {
+          facets = null;
+          contentFilters = [];
+          if (contentControls) contentControls.textContent = 'Record content filters are unavailable.';
+        }
         restore();
         byId('family-controls').hidden = false;
         byId('family-pagination').hidden = false;
@@ -223,7 +247,8 @@
           seed.value = category; characterization.value = '';
           if (curation) curation.value = '';
           for (const filter of contentFilters) filter.value = '';
-          sort.value = 'proteins-desc'; page = 1; render(); writeState(); query.focus();
+          unavailableSelection = false;
+          sort.value = 'proteins-desc'; page = 1; render(); writeState(true); query.focus();
         });
         byId('previous-families').addEventListener('click', () => { page--; render(); writeState(); });
         byId('next-families').addEventListener('click', () => { page++; render(); writeState(); });

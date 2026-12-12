@@ -321,7 +321,8 @@ def listing(
         for i, path in enumerate(page_paths)
     )
     return f"""<section id="families" class="section" data-catalogue data-root="{root}"
-data-category="{text(category)}" data-page="{page + 1}">
+data-category="{text(category)}" data-page="{page + 1}"
+data-content-keys="{' '.join(feature['key'] for feature in PROFILE['features'])}">
 <h2>Families</h2><p><a href="{root}index.json" download>Download the complete family index (JSON)</a></p>
 <div class="browse-layout">
 <aside class="facet-sidebar" aria-label="Catalogue filters">
