@@ -30,10 +30,12 @@
     const characterization = byId('characterization-filter');
     const curation = byId('curation-filter');
     const sort = byId('family-sort');
+    const contentFilters = [...catalogue.querySelectorAll('select[data-content-filter]')];
     const tbody = byId('family-table').querySelector('tbody');
     const size = 50;
     let page = initialPage;
     let rows;
+    let facets;
 
     const textCell = (tr, value, className = '') => {
       const td = document.createElement('td');
@@ -52,7 +54,9 @@
       textCell(tr, '').append(a);
       const label = document.createElement('strong');
       label.textContent = row.name || row.short_name || row.pfam_id;
-      textCell(tr, '').append(label, document.createElement('br'), row.short_name);
+      const identity = textCell(tr, '');
+      identity.append(label, document.createElement('br'), row.short_name);
+      identity.insertAdjacentHTML('beforeend', facets.strip(row.content));
       textCell(tr, human(row.unknown_status));
       textCell(tr, human(row.characterization_status || 'UNSCORED'));
       textCell(tr, row.characterization_status ?
@@ -74,6 +78,9 @@
       seed.value = allowed(seed, params.has('seed') ? params.get('seed') : category, '');
       characterization.value = allowed(characterization, params.get('characterization') || '', '');
       if (curation) curation.value = allowed(curation, params.get('curation') || '', '');
+      for (const filter of contentFilters) {
+        filter.value = allowed(filter, params.get('content-' + filter.dataset.contentFilter), '');
+      }
       sort.value = allowed(sort, params.get('sort') || 'proteins-desc', 'proteins-desc');
       const requested = Number(params.get('page') || initialPage);
       page = Number.isSafeInteger(requested) && requested > 0 ? requested : 1;
@@ -90,6 +97,7 @@
         sort: sort.value,
         page: String(page),
       };
+      for (const filter of contentFilters) state['content-' + filter.dataset.contentFilter] = filter.value;
       for (const [key, value] of Object.entries(state)) {
         if (value || key === 'seed') url.searchParams.set(key, value);
         else url.searchParams.delete(key);
@@ -100,9 +108,12 @@
 
     function render() {
       const term = query.value.trim().toLowerCase();
+      const selection = Object.fromEntries(contentFilters.map(filter => [filter.dataset.contentFilter, filter.value]));
+      const matchesContent = facets.matching(selection);
       const matches = rows.filter(row => (!seed.value || row.unknown_status === seed.value) &&
         (!characterization.value || (row.characterization_status || 'UNSCORED') === characterization.value) &&
         (!curation || !curation.value || row.curation_status === curation.value) &&
+        matchesContent(row.content) &&
         [row.pfam_id, row.short_name, row.name, row.interpro_id].join(' ').toLowerCase().includes(term));
       const [key, order] = sort.value.split('-');
       const direction = order === 'desc' ? -1 : 1;
@@ -136,6 +147,7 @@
         if (payload.version !== 1 || !Array.isArray(payload.fields) || !Array.isArray(payload.rows)) {
           throw new Error('Invalid catalogue');
         }
+        facets = window.MechContentFacets.create(payload.content_profile);
         rows = payload.rows.map(values => {
           if (!Array.isArray(values) || values.length !== payload.fields.length) throw new Error('Invalid row');
           const row = Object.fromEntries(payload.fields.map((key, i) => [key, values[i]]));
@@ -149,6 +161,8 @@
           return row;
         });
         if (new Set(rows.map(row => row.pfam_id)).size !== rows.length) throw new Error('Duplicate family');
+        // Check every state before replacing the working static catalogue.
+        facets.counts(rows.map(row => row.content));
         const legacyId = location.hash.slice(1).toUpperCase();
         if (rows.some(row => row.pfam_id === legacyId)) {
           location.replace(root + 'families/' + legacyId + '.html');
@@ -192,13 +206,14 @@
             catalogue.scrollIntoView({behavior: 'smooth'});
           });
         });
-        [seed, characterization, curation, sort].filter(Boolean).forEach(control => control.addEventListener('change', () => {
+        [seed, characterization, curation, sort, ...contentFilters].filter(Boolean).forEach(control => control.addEventListener('change', () => {
           page = 1; render(); writeState();
         }));
         byId('reset-families').addEventListener('click', () => {
           query.value = ''; syncSearchBars('');
           seed.value = category; characterization.value = '';
           if (curation) curation.value = '';
+          for (const filter of contentFilters) filter.value = '';
           sort.value = 'proteins-desc'; page = 1; render(); writeState(); query.focus();
         });
         byId('previous-families').addEventListener('click', () => { page--; render(); writeState(); });

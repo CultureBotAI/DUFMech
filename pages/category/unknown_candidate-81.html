@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UNKNOWN CANDIDATE | DUFMech</title><link rel="icon" href="data:,">
 <script src="../theme.js"></script><link rel="stylesheet" href="../style.css">
-<script src="../dashboard.js" defer></script></head><body>
+<link rel="stylesheet" href="../record-facets.css"><script src="../record-facets.js" defer></script><script src="../dashboard.js" defer></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a><header>
 <a class="brand" href="../index.html">DUFMech</a>
 <nav aria-label="Project navigation"><a href="../index.html#families">Browse families</a>
@@ -30,6 +30,7 @@ data-category="UNKNOWN_CANDIDATE" data-page="81">
 <option value="UNSCORED">UNSCORED</option></select></label>
 <label>Curation status <select id="curation-filter"><option value="">All curation statuses</option>
 <option value="IN_PROGRESS">IN PROGRESS</option><option value="SEEDED">SEEDED</option></select></label>
+<fieldset class="mech-content-filters"><legend>Record content</legend><label><span>Citation in description</span><select data-content-filter="citation" name="content-citation"><option value="">Any</option><option value="present">Recorded (2035)</option><option value="missing">Not recorded (6261)</option></select></label><label><span>Integrated InterPro entry</span><select data-content-filter="interpro" name="content-interpro"><option value="">Any</option><option value="present">Recorded (8238)</option><option value="missing">Not recorded (58)</option></select></label><label><span>Cross-Mech example</span><select data-content-filter="example" name="content-example"><option value="">Any</option><option value="present">Recorded (1771)</option><option value="missing">Not recorded (4769)</option><option value="unassessed">Not assessed (1756)</option></select></label></fieldset>
 <label>Sort by <select id="family-sort"><option value="proteins-desc">Proteins: high to low</option><option value="proteins-asc">Proteins: low to high</option><option value="pfam_id-asc">Pfam accession</option><option value="name-asc">Family name: A to Z</option><option value="structures-desc">Structures: high to low</option></select></label>
 <button id="reset-families" type="button">Clear search and filters</button></form>
 <div class="static-facets"><h3>Seed categories</h3><ul>
@@ -44,258 +45,260 @@ data-category="UNKNOWN_CANDIDATE" data-page="81">
 Page 81 of 123.</p>
 <p id="catalogue-error" role="alert" hidden></p>
 <noscript><p>All families are available through the numbered catalogue pages and JSON download.</p></noscript>
+<div class="mech-content-legend"><p>Ref = Citation in description · IPR = Integrated InterPro entry · Ex = Cross-Mech example</p><p>+ Recorded · − Not recorded · ? Not assessed · / Inapplicable</p></div>
+<p>Cross-Mech examples are linked records beyond the family's own ProteinTraitsMech identifier.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Family catalogue">
 <table id="family-table"><thead><tr><th scope="col">Pfam</th><th scope="col">Family</th>
 <th scope="col">Seed status</th><th scope="col">Characterization</th><th scope="col">Evidence counts</th>
 <th scope="col">Proteins</th><th scope="col">Structures</th><th scope="col">AlphaFold</th>
 <th scope="col">Other Mechs</th><th scope="col">Curation status</th></tr></thead>
 <tbody><tr id="PF19820"><td><a href="../families/PF19820.html">PF19820</a></td>
-<td><strong>Family of unknown function (DUF6303)</strong><br>DUF6303</td>
+<td><strong>Family of unknown function (DUF6303)</strong><br>DUF6303<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">163</td><td class="num">0</td>
 <td class="num">74</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF10826"><td><a href="../families/PF10826.html">PF10826</a></td>
-<td><strong>Protein of unknown function (DUF2551)</strong><br>DUF2551</td>
+<td><strong>Protein of unknown function (DUF2551)</strong><br>DUF2551<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="present" aria-hidden="true" title="Cross-Mech example: Recorded">+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">162</td><td class="num">0</td>
 <td class="num">143</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF15039"><td><a href="../families/PF15039.html">PF15039</a></td>
-<td><strong>Domain of unknown function (DUF4530)</strong><br>DUF4530</td>
+<td><strong>Domain of unknown function (DUF4530)</strong><br>DUF4530<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="present" aria-hidden="true" title="Cross-Mech example: Recorded">+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">162</td><td class="num">0</td>
 <td class="num">146</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF19465"><td><a href="../families/PF19465.html">PF19465</a></td>
-<td><strong>Family of unknown function (DUF6002)</strong><br>DUF6002</td>
+<td><strong>Family of unknown function (DUF6002)</strong><br>DUF6002<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">162</td><td class="num">0</td>
 <td class="num">91</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF19826"><td><a href="../families/PF19826.html">PF19826</a></td>
-<td><strong>Family of unknown function (DUF6307)</strong><br>DUF6307</td>
+<td><strong>Family of unknown function (DUF6307)</strong><br>DUF6307<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">162</td><td class="num">0</td>
 <td class="num">98</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF22187"><td><a href="../families/PF22187.html">PF22187</a></td>
-<td><strong>Domain of unknown function (DUF6946)</strong><br>DUF6946</td>
+<td><strong>Domain of unknown function (DUF6946)</strong><br>DUF6946<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">162</td><td class="num">0</td>
 <td class="num">104</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF22792"><td><a href="../families/PF22792.html">PF22792</a></td>
-<td><strong>Domain of unknown function (DUF7012)</strong><br>DUF7012</td>
+<td><strong>Domain of unknown function (DUF7012)</strong><br>DUF7012<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">162</td><td class="num">0</td>
 <td class="num">109</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF08930"><td><a href="../families/PF08930.html">PF08930</a></td>
-<td><strong>Domain of unknown function (DUF1912)</strong><br>DUF1912</td>
+<td><strong>Domain of unknown function (DUF1912)</strong><br>DUF1912<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">161</td><td class="num">1</td>
 <td class="num">102</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF23787"><td><a href="../families/PF23787.html">PF23787</a></td>
-<td><strong>Domain of unknown function (DUF7172)</strong><br>DUF7172</td>
+<td><strong>Domain of unknown function (DUF7172)</strong><br>DUF7172<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">161</td><td class="num">0</td>
 <td class="num">42</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24226"><td><a href="../families/PF24226.html">PF24226</a></td>
-<td><strong>Phage membrane protein Family of unknown function (DUF7442)</strong><br>DUF7442</td>
+<td><strong>Phage membrane protein Family of unknown function (DUF7442)</strong><br>DUF7442<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">161</td><td class="num">0</td>
 <td class="num">3</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24276"><td><a href="../families/PF24276.html">PF24276</a></td>
-<td><strong>Family of unknown function (DUF7469)</strong><br>DUF7469</td>
+<td><strong>Family of unknown function (DUF7469)</strong><br>DUF7469<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">161</td><td class="num">0</td>
 <td class="num">91</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24828"><td><a href="../families/PF24828.html">PF24828</a></td>
-<td><strong>Domain of unknown function (DUF7713)</strong><br>DUF7713</td>
+<td><strong>Domain of unknown function (DUF7713)</strong><br>DUF7713<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">161</td><td class="num">0</td>
 <td class="num">103</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF29071"><td><a href="../families/PF29071.html">PF29071</a></td>
-<td><strong>Domain of unknown function (DUF8501)</strong><br>DUF8501</td>
+<td><strong>Domain of unknown function (DUF8501)</strong><br>DUF8501<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">161</td><td class="num">0</td>
 <td class="num">64</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF13268"><td><a href="../families/PF13268.html">PF13268</a></td>
-<td><strong>Protein of unknown function (DUF4059)</strong><br>DUF4059</td>
+<td><strong>Protein of unknown function (DUF4059)</strong><br>DUF4059<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">160</td><td class="num">0</td>
 <td class="num">104</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF15380"><td><a href="../families/PF15380.html">PF15380</a></td>
-<td><strong>Domain of unknown function (DUF4607)</strong><br>DUF4607</td>
+<td><strong>Domain of unknown function (DUF4607)</strong><br>DUF4607<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="present" aria-hidden="true" title="Cross-Mech example: Recorded">+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">160</td><td class="num">0</td>
 <td class="num">120</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF19067"><td><a href="../families/PF19067.html">PF19067</a></td>
-<td><strong>Domain of unknown function (DUF5763)</strong><br>DUF5763</td>
+<td><strong>Domain of unknown function (DUF5763)</strong><br>DUF5763<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">160</td><td class="num">0</td>
 <td class="num">132</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF19817"><td><a href="../families/PF19817.html">PF19817</a></td>
-<td><strong>Family of unknown function (DUF6300)</strong><br>DUF6300</td>
+<td><strong>Family of unknown function (DUF6300)</strong><br>DUF6300<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">160</td><td class="num">0</td>
 <td class="num">80</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF23850"><td><a href="../families/PF23850.html">PF23850</a></td>
-<td><strong>Family of unknown function (DUF7213)</strong><br>DUF7213</td>
+<td><strong>Family of unknown function (DUF7213)</strong><br>DUF7213<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">160</td><td class="num">0</td>
 <td class="num">17</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF28405"><td><a href="../families/PF28405.html">PF28405</a></td>
-<td><strong>Domain of unknown function (DUF8390)</strong><br>DUF8390</td>
+<td><strong>Domain of unknown function (DUF8390)</strong><br>DUF8390<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">160</td><td class="num">0</td>
 <td class="num">89</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF07066"><td><a href="../families/PF07066.html">PF07066</a></td>
-<td><strong>Lactococcus phage M3 protein</strong><br>DUF3882</td>
+<td><strong>Lactococcus phage M3 protein</strong><br>DUF3882<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="present" aria-hidden="true" title="Cross-Mech example: Recorded">+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">159</td><td class="num">2</td>
 <td class="num">9</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF07312"><td><a href="../families/PF07312.html">PF07312</a></td>
-<td><strong>Protein of unknown function (DUF1459)</strong><br>DUF1459</td>
+<td><strong>Protein of unknown function (DUF1459)</strong><br>DUF1459<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">159</td><td class="num">0</td>
 <td class="num">152</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF16342"><td><a href="../families/PF16342.html">PF16342</a></td>
-<td><strong>Domain of unknown function (DUF4972)</strong><br>DUF4972</td>
+<td><strong>Domain of unknown function (DUF4972)</strong><br>DUF4972<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">159</td><td class="num">0</td>
 <td class="num">59</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF19610"><td><a href="../families/PF19610.html">PF19610</a></td>
-<td><strong>Family of unknown function (DUF6115)</strong><br>DUF6115</td>
+<td><strong>Family of unknown function (DUF6115)</strong><br>DUF6115<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">159</td><td class="num">0</td>
 <td class="num">124</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24207"><td><a href="../families/PF24207.html">PF24207</a></td>
-<td><strong>Family of unknown function (DUF7430)</strong><br>DUF7430</td>
+<td><strong>Family of unknown function (DUF7430)</strong><br>DUF7430<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">159</td><td class="num">0</td>
 <td class="num">7</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF27038"><td><a href="../families/PF27038.html">PF27038</a></td>
-<td><strong>Domain of unknown function (DUF8569)</strong><br>DUF8569</td>
+<td><strong>Domain of unknown function (DUF8569)</strong><br>DUF8569<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Not recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="missing" aria-hidden="true" title="Integrated InterPro entry: Not recorded">−IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">159</td><td class="num">0</td>
 <td class="num">116</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF28920"><td><a href="../families/PF28920.html">PF28920</a></td>
-<td><strong>Domain of unknown function (DUF8480)</strong><br>DUF8480</td>
+<td><strong>Domain of unknown function (DUF8480)</strong><br>DUF8480<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">159</td><td class="num">0</td>
 <td class="num">113</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF19355"><td><a href="../families/PF19355.html">PF19355</a></td>
-<td><strong>Family of unknown function (DUF5932)</strong><br>DUF5932</td>
+<td><strong>Family of unknown function (DUF5932)</strong><br>DUF5932<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">158</td><td class="num">0</td>
 <td class="num">115</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF19825"><td><a href="../families/PF19825.html">PF19825</a></td>
-<td><strong>Domain of unknown function (DUF6306)</strong><br>DUF6306</td>
+<td><strong>Domain of unknown function (DUF6306)</strong><br>DUF6306<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">158</td><td class="num">0</td>
 <td class="num">119</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF20572"><td><a href="../families/PF20572.html">PF20572</a></td>
-<td><strong>Family of unknown function (DUF6781)</strong><br>DUF6781</td>
+<td><strong>Family of unknown function (DUF6781)</strong><br>DUF6781<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">158</td><td class="num">0</td>
 <td class="num">114</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24450"><td><a href="../families/PF24450.html">PF24450</a></td>
-<td><strong>Family of unknown function (DUF7566)</strong><br>DUF7566</td>
+<td><strong>Family of unknown function (DUF7566)</strong><br>DUF7566<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">158</td><td class="num">0</td>
 <td class="num">6</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24451"><td><a href="../families/PF24451.html">PF24451</a></td>
-<td><strong>Family of unknown function (DUF7567)</strong><br>DUF7567</td>
+<td><strong>Family of unknown function (DUF7567)</strong><br>DUF7567<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">158</td><td class="num">0</td>
 <td class="num">147</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF07618"><td><a href="../families/PF07618.html">PF07618</a></td>
-<td><strong>Protein of unknown function (DUF1580)</strong><br>DUF1580</td>
+<td><strong>Protein of unknown function (DUF1580)</strong><br>DUF1580<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">157</td><td class="num">0</td>
 <td class="num">133</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF10921"><td><a href="../families/PF10921.html">PF10921</a></td>
-<td><strong>Protein of unknown function (DUF2710)</strong><br>DUF2710</td>
+<td><strong>Protein of unknown function (DUF2710)</strong><br>DUF2710<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="present" aria-hidden="true" title="Cross-Mech example: Recorded">+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">157</td><td class="num">0</td>
 <td class="num">117</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF13122"><td><a href="../families/PF13122.html">PF13122</a></td>
-<td><strong>Protein of unknown function (DUF3977)</strong><br>DUF3977</td>
+<td><strong>Protein of unknown function (DUF3977)</strong><br>DUF3977<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">157</td><td class="num">0</td>
 <td class="num">79</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF16476"><td><a href="../families/PF16476.html">PF16476</a></td>
-<td><strong>Domain of unknown function (DUF5053)</strong><br>DUF5053</td>
+<td><strong>Domain of unknown function (DUF5053)</strong><br>DUF5053<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">157</td><td class="num">0</td>
 <td class="num">99</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF19197"><td><a href="../families/PF19197.html">PF19197</a></td>
-<td><strong>Family of unknown function (DUF5872)</strong><br>DUF5872</td>
+<td><strong>Family of unknown function (DUF5872)</strong><br>DUF5872<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">157</td><td class="num">0</td>
 <td class="num">112</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF19585"><td><a href="../families/PF19585.html">PF19585</a></td>
-<td><strong>Family of unknown function (DUF6092)</strong><br>DUF6092</td>
+<td><strong>Family of unknown function (DUF6092)</strong><br>DUF6092<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="present" aria-hidden="true" title="Cross-Mech example: Recorded">+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">157</td><td class="num">2</td>
 <td class="num">79</td><td>NaturalProductMech: 1; ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF22053"><td><a href="../families/PF22053.html">PF22053</a></td>
-<td><strong>Domain of unknown function (DUF6938)</strong><br>DUF6938</td>
+<td><strong>Domain of unknown function (DUF6938)</strong><br>DUF6938<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">157</td><td class="num">0</td>
 <td class="num">114</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24927"><td><a href="../families/PF24927.html">PF24927</a></td>
-<td><strong>Domain of unknown function (DUF7747)</strong><br>DUF7747</td>
+<td><strong>Domain of unknown function (DUF7747)</strong><br>DUF7747<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="present" aria-hidden="true" title="Cross-Mech example: Recorded">+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">157</td><td class="num">0</td>
 <td class="num">97</td><td>ProteinTraitsMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24928"><td><a href="../families/PF24928.html">PF24928</a></td>
-<td><strong>Domain of unknown function (DUF7748)</strong><br>DUF7748</td>
+<td><strong>Domain of unknown function (DUF7748)</strong><br>DUF7748<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">157</td><td class="num">0</td>
 <td class="num">102</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF25905"><td><a href="../families/PF25905.html">PF25905</a></td>
-<td><strong>Domain of unknown function (DUF8564)</strong><br>DUF8564</td>
+<td><strong>Domain of unknown function (DUF8564)</strong><br>DUF8564<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">157</td><td class="num">0</td>
 <td class="num">153</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF30559"><td><a href="../families/PF30559.html">PF30559</a></td>
-<td><strong>Domain of unknown function (DUF8628)</strong><br>DUF8628</td>
+<td><strong>Domain of unknown function (DUF8628)</strong><br>DUF8628<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">157</td><td class="num">0</td>
 <td class="num">93</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF06518"><td><a href="../families/PF06518.html">PF06518</a></td>
-<td><strong>Protein of unknown function (DUF1104)</strong><br>DUF1104</td>
+<td><strong>Protein of unknown function (DUF1104)</strong><br>DUF1104<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">156</td><td class="num">1</td>
 <td class="num">119</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF07598"><td><a href="../families/PF07598.html">PF07598</a></td>
-<td><strong>Protein of unknown function (DUF1561)</strong><br>DUF1561</td>
+<td><strong>Protein of unknown function (DUF1561)</strong><br>DUF1561<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">156</td><td class="num">0</td>
 <td class="num">108</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF10841"><td><a href="../families/PF10841.html">PF10841</a></td>
-<td><strong>Protein of unknown function (DUF2644)</strong><br>DUF2644</td>
+<td><strong>Protein of unknown function (DUF2644)</strong><br>DUF2644<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="present" aria-hidden="true" title="Cross-Mech example: Recorded">+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">156</td><td class="num">0</td>
 <td class="num">108</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF13125"><td><a href="../families/PF13125.html">PF13125</a></td>
-<td><strong>Protein of unknown function (DUF3958)</strong><br>DUF3958</td>
+<td><strong>Protein of unknown function (DUF3958)</strong><br>DUF3958<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">156</td><td class="num">0</td>
 <td class="num">100</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF15548"><td><a href="../families/PF15548.html">PF15548</a></td>
-<td><strong>Domain of unknown function (DUF4655)</strong><br>DUF4655</td>
+<td><strong>Domain of unknown function (DUF4655)</strong><br>DUF4655<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="present" aria-hidden="true" title="Cross-Mech example: Recorded">+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">156</td><td class="num">0</td>
 <td class="num">116</td><td>ProteinTraitsMech: 4; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF19264"><td><a href="../families/PF19264.html">PF19264</a></td>
-<td><strong>Repeat of unknown function (DUF5907)</strong><br>DUF5907</td>
+<td><strong>Repeat of unknown function (DUF5907)</strong><br>DUF5907<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="present" aria-hidden="true" title="Cross-Mech example: Recorded">+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">156</td><td class="num">0</td>
 <td class="num">70</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF20234"><td><a href="../families/PF20234.html">PF20234</a></td>
-<td><strong>Family of unknown function (DUF6591)</strong><br>DUF6591</td>
+<td><strong>Family of unknown function (DUF6591)</strong><br>DUF6591<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">156</td><td class="num">0</td>
 <td class="num">100</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF21897"><td><a href="../families/PF21897.html">PF21897</a></td>
-<td><strong>Domain of unknown function (DUF6919)</strong><br>DUF6919</td>
+<td><strong>Domain of unknown function (DUF6919)</strong><br>DUF6919<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="missing" aria-hidden="true" title="Cross-Mech example: Not recorded">−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">156</td><td class="num">0</td>
 <td class="num">94</td><td>ProteinTraitsMech trait record</td>
@@ -306,7 +309,7 @@ Page 81 of 123.</p>
 <span id="family-page"></span><button id="next-families" type="button" aria-label="Next page">Next</button>
 </div><nav id="static-pagination" class="pagination" aria-label="Catalogue pages"><a href="../category/unknown_candidate.html" aria-label="Catalogue page 1">1</a><a href="../category/unknown_candidate-2.html" aria-label="Catalogue page 2">2</a><a href="../category/unknown_candidate-3.html" aria-label="Catalogue page 3">3</a><a href="../category/unknown_candidate-4.html" aria-label="Catalogue page 4">4</a><a href="../category/unknown_candidate-5.html" aria-label="Catalogue page 5">5</a><a href="../category/unknown_candidate-6.html" aria-label="Catalogue page 6">6</a><a href="../category/unknown_candidate-7.html" aria-label="Catalogue page 7">7</a><a href="../category/unknown_candidate-8.html" aria-label="Catalogue page 8">8</a><a href="../category/unknown_candidate-9.html" aria-label="Catalogue page 9">9</a><a href="../category/unknown_candidate-10.html" aria-label="Catalogue page 10">10</a><a href="../category/unknown_candidate-11.html" aria-label="Catalogue page 11">11</a><a href="../category/unknown_candidate-12.html" aria-label="Catalogue page 12">12</a><a href="../category/unknown_candidate-13.html" aria-label="Catalogue page 13">13</a><a href="../category/unknown_candidate-14.html" aria-label="Catalogue page 14">14</a><a href="../category/unknown_candidate-15.html" aria-label="Catalogue page 15">15</a><a href="../category/unknown_candidate-16.html" aria-label="Catalogue page 16">16</a><a href="../category/unknown_candidate-17.html" aria-label="Catalogue page 17">17</a><a href="../category/unknown_candidate-18.html" aria-label="Catalogue page 18">18</a><a href="../category/unknown_candidate-19.html" aria-label="Catalogue page 19">19</a><a href="../category/unknown_candidate-20.html" aria-label="Catalogue page 20">20</a><a href="../category/unknown_candidate-21.html" aria-label="Catalogue page 21">21</a><a href="../category/unknown_candidate-22.html" aria-label="Catalogue page 22">22</a><a href="../category/unknown_candidate-23.html" aria-label="Catalogue page 23">23</a><a href="../category/unknown_candidate-24.html" aria-label="Catalogue page 24">24</a><a href="../category/unknown_candidate-25.html" aria-label="Catalogue page 25">25</a><a href="../category/unknown_candidate-26.html" aria-label="Catalogue page 26">26</a><a href="../category/unknown_candidate-27.html" aria-label="Catalogue page 27">27</a><a href="../category/unknown_candidate-28.html" aria-label="Catalogue page 28">28</a><a href="../category/unknown_candidate-29.html" aria-label="Catalogue page 29">29</a><a href="../category/unknown_candidate-30.html" aria-label="Catalogue page 30">30</a><a href="../category/unknown_candidate-31.html" aria-label="Catalogue page 31">31</a><a href="../category/unknown_candidate-32.html" aria-label="Catalogue page 32">32</a><a href="../category/unknown_candidate-33.html" aria-label="Catalogue page 33">33</a><a href="../category/unknown_candidate-34.html" aria-label="Catalogue page 34">34</a><a href="../category/unknown_candidate-35.html" aria-label="Catalogue page 35">35</a><a href="../category/unknown_candidate-36.html" aria-label="Catalogue page 36">36</a><a href="../category/unknown_candidate-37.html" aria-label="Catalogue page 37">37</a><a href="../category/unknown_candidate-38.html" aria-label="Catalogue page 38">38</a><a href="../category/unknown_candidate-39.html" aria-label="Catalogue page 39">39</a><a href="../category/unknown_candidate-40.html" aria-label="Catalogue page 40">40</a><a href="../category/unknown_candidate-41.html" aria-label="Catalogue page 41">41</a><a href="../category/unknown_candidate-42.html" aria-label="Catalogue page 42">42</a><a href="../category/unknown_candidate-43.html" aria-label="Catalogue page 43">43</a><a href="../category/unknown_candidate-44.html" aria-label="Catalogue page 44">44</a><a href="../category/unknown_candidate-45.html" aria-label="Catalogue page 45">45</a><a href="../category/unknown_candidate-46.html" aria-label="Catalogue page 46">46</a><a href="../category/unknown_candidate-47.html" aria-label="Catalogue page 47">47</a><a href="../category/unknown_candidate-48.html" aria-label="Catalogue page 48">48</a><a href="../category/unknown_candidate-49.html" aria-label="Catalogue page 49">49</a><a href="../category/unknown_candidate-50.html" aria-label="Catalogue page 50">50</a><a href="../category/unknown_candidate-51.html" aria-label="Catalogue page 51">51</a><a href="../category/unknown_candidate-52.html" aria-label="Catalogue page 52">52</a><a href="../category/unknown_candidate-53.html" aria-label="Catalogue page 53">53</a><a href="../category/unknown_candidate-54.html" aria-label="Catalogue page 54">54</a><a href="../category/unknown_candidate-55.html" aria-label="Catalogue page 55">55</a><a href="../category/unknown_candidate-56.html" aria-label="Catalogue page 56">56</a><a href="../category/unknown_candidate-57.html" aria-label="Catalogue page 57">57</a><a href="../category/unknown_candidate-58.html" aria-label="Catalogue page 58">58</a><a href="../category/unknown_candidate-59.html" aria-label="Catalogue page 59">59</a><a href="../category/unknown_candidate-60.html" aria-label="Catalogue page 60">60</a><a href="../category/unknown_candidate-61.html" aria-label="Catalogue page 61">61</a><a href="../category/unknown_candidate-62.html" aria-label="Catalogue page 62">62</a><a href="../category/unknown_candidate-63.html" aria-label="Catalogue page 63">63</a><a href="../category/unknown_candidate-64.html" aria-label="Catalogue page 64">64</a><a href="../category/unknown_candidate-65.html" aria-label="Catalogue page 65">65</a><a href="../category/unknown_candidate-66.html" aria-label="Catalogue page 66">66</a><a href="../category/unknown_candidate-67.html" aria-label="Catalogue page 67">67</a><a href="../category/unknown_candidate-68.html" aria-label="Catalogue page 68">68</a><a href="../category/unknown_candidate-69.html" aria-label="Catalogue page 69">69</a><a href="../category/unknown_candidate-70.html" aria-label="Catalogue page 70">70</a><a href="../category/unknown_candidate-71.html" aria-label="Catalogue page 71">71</a><a href="../category/unknown_candidate-72.html" aria-label="Catalogue page 72">72</a><a href="../category/unknown_candidate-73.html" aria-label="Catalogue page 73">73</a><a href="../category/unknown_candidate-74.html" aria-label="Catalogue page 74">74</a><a href="../category/unknown_candidate-75.html" aria-label="Catalogue page 75">75</a><a href="../category/unknown_candidate-76.html" aria-label="Catalogue page 76">76</a><a href="../category/unknown_candidate-77.html" aria-label="Catalogue page 77">77</a><a href="../category/unknown_candidate-78.html" aria-label="Catalogue page 78">78</a><a href="../category/unknown_candidate-79.html" aria-label="Catalogue page 79">79</a><a href="../category/unknown_candidate-80.html" aria-label="Catalogue page 80">80</a><a href="../category/unknown_candidate-81.html" aria-label="Catalogue page 81" aria-current=page>81</a><a href="../category/unknown_candidate-82.html" aria-label="Catalogue page 82">82</a><a href="../category/unknown_candidate-83.html" aria-label="Catalogue page 83">83</a><a href="../category/unknown_candidate-84.html" aria-label="Catalogue page 84">84</a><a href="../category/unknown_candidate-85.html" aria-label="Catalogue page 85">85</a><a href="../category/unknown_candidate-86.html" aria-label="Catalogue page 86">86</a><a href="../category/unknown_candidate-87.html" aria-label="Catalogue page 87">87</a><a href="../category/unknown_candidate-88.html" aria-label="Catalogue page 88">88</a><a href="../category/unknown_candidate-89.html" aria-label="Catalogue page 89">89</a><a href="../category/unknown_candidate-90.html" aria-label="Catalogue page 90">90</a><a href="../category/unknown_candidate-91.html" aria-label="Catalogue page 91">91</a><a href="../category/unknown_candidate-92.html" aria-label="Catalogue page 92">92</a><a href="../category/unknown_candidate-93.html" aria-label="Catalogue page 93">93</a><a href="../category/unknown_candidate-94.html" aria-label="Catalogue page 94">94</a><a href="../category/unknown_candidate-95.html" aria-label="Catalogue page 95">95</a><a href="../category/unknown_candidate-96.html" aria-label="Catalogue page 96">96</a><a href="../category/unknown_candidate-97.html" aria-label="Catalogue page 97">97</a><a href="../category/unknown_candidate-98.html" aria-label="Catalogue page 98">98</a><a href="../category/unknown_candidate-99.html" aria-label="Catalogue page 99">99</a><a href="../category/unknown_candidate-100.html" aria-label="Catalogue page 100">100</a><a href="../category/unknown_candidate-101.html" aria-label="Catalogue page 101">101</a><a href="../category/unknown_candidate-102.html" aria-label="Catalogue page 102">102</a><a href="../category/unknown_candidate-103.html" aria-label="Catalogue page 103">103</a><a href="../category/unknown_candidate-104.html" aria-label="Catalogue page 104">104</a><a href="../category/unknown_candidate-105.html" aria-label="Catalogue page 105">105</a><a href="../category/unknown_candidate-106.html" aria-label="Catalogue page 106">106</a><a href="../category/unknown_candidate-107.html" aria-label="Catalogue page 107">107</a><a href="../category/unknown_candidate-108.html" aria-label="Catalogue page 108">108</a><a href="../category/unknown_candidate-109.html" aria-label="Catalogue page 109">109</a><a href="../category/unknown_candidate-110.html" aria-label="Catalogue page 110">110</a><a href="../category/unknown_candidate-111.html" aria-label="Catalogue page 111">111</a><a href="../category/unknown_candidate-112.html" aria-label="Catalogue page 112">112</a><a href="../category/unknown_candidate-113.html" aria-label="Catalogue page 113">113</a><a href="../category/unknown_candidate-114.html" aria-label="Catalogue page 114">114</a><a href="../category/unknown_candidate-115.html" aria-label="Catalogue page 115">115</a><a href="../category/unknown_candidate-116.html" aria-label="Catalogue page 116">116</a><a href="../category/unknown_candidate-117.html" aria-label="Catalogue page 117">117</a><a href="../category/unknown_candidate-118.html" aria-label="Catalogue page 118">118</a><a href="../category/unknown_candidate-119.html" aria-label="Catalogue page 119">119</a><a href="../category/unknown_candidate-120.html" aria-label="Catalogue page 120">120</a><a href="../category/unknown_candidate-121.html" aria-label="Catalogue page 121">121</a><a href="../category/unknown_candidate-122.html" aria-label="Catalogue page 122">122</a><a href="../category/unknown_candidate-123.html" aria-label="Catalogue page 123">123</a></nav>
 </div></div></section></main><footer>
-<p>Site build <code>4a2beab269955c1d</code>. <a href="https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json">Corpus source e196664d3b49</a><br>cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10</p>
+<p>Site build <code>1e2f827036e38111</code>. <a href="https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json">Corpus source e196664d3b49</a><br>cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10</p>
 <p>Project data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
 Code: <a href="https://github.com/CultureBotAI/DUFMech/blob/main/LICENSE-CODE">BSD 3-Clause</a>.
 Redistributed source material retains its applicable third-party terms.

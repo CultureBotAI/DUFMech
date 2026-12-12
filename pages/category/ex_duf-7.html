@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EX DUF | DUFMech</title><link rel="icon" href="data:,">
 <script src="../theme.js"></script><link rel="stylesheet" href="../style.css">
-<script src="../dashboard.js" defer></script></head><body>
+<link rel="stylesheet" href="../record-facets.css"><script src="../record-facets.js" defer></script><script src="../dashboard.js" defer></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a><header>
 <a class="brand" href="../index.html">DUFMech</a>
 <nav aria-label="Project navigation"><a href="../index.html#families">Browse families</a>
@@ -30,6 +30,7 @@ data-category="EX_DUF" data-page="7">
 <option value="UNSCORED">UNSCORED</option></select></label>
 <label>Curation status <select id="curation-filter"><option value="">All curation statuses</option>
 <option value="IN_PROGRESS">IN PROGRESS</option><option value="SEEDED">SEEDED</option></select></label>
+<fieldset class="mech-content-filters"><legend>Record content</legend><label><span>Citation in description</span><select data-content-filter="citation" name="content-citation"><option value="">Any</option><option value="present">Recorded (2035)</option><option value="missing">Not recorded (6261)</option></select></label><label><span>Integrated InterPro entry</span><select data-content-filter="interpro" name="content-interpro"><option value="">Any</option><option value="present">Recorded (8238)</option><option value="missing">Not recorded (58)</option></select></label><label><span>Cross-Mech example</span><select data-content-filter="example" name="content-example"><option value="">Any</option><option value="present">Recorded (1771)</option><option value="missing">Not recorded (4769)</option><option value="unassessed">Not assessed (1756)</option></select></label></fieldset>
 <label>Sort by <select id="family-sort"><option value="proteins-desc">Proteins: high to low</option><option value="proteins-asc">Proteins: low to high</option><option value="pfam_id-asc">Pfam accession</option><option value="name-asc">Family name: A to Z</option><option value="structures-desc">Structures: high to low</option></select></label>
 <button id="reset-families" type="button">Clear search and filters</button></form>
 <div class="static-facets"><h3>Seed categories</h3><ul>
@@ -44,258 +45,260 @@ data-category="EX_DUF" data-page="7">
 Page 7 of 36.</p>
 <p id="catalogue-error" role="alert" hidden></p>
 <noscript><p>All families are available through the numbered catalogue pages and JSON download.</p></noscript>
+<div class="mech-content-legend"><p>Ref = Citation in description · IPR = Integrated InterPro entry · Ex = Cross-Mech example</p><p>+ Recorded · − Not recorded · ? Not assessed · / Inapplicable</p></div>
+<p>Cross-Mech examples are linked records beyond the family's own ProteinTraitsMech identifier.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Family catalogue">
 <table id="family-table"><thead><tr><th scope="col">Pfam</th><th scope="col">Family</th>
 <th scope="col">Seed status</th><th scope="col">Characterization</th><th scope="col">Evidence counts</th>
 <th scope="col">Proteins</th><th scope="col">Structures</th><th scope="col">AlphaFold</th>
 <th scope="col">Other Mechs</th><th scope="col">Curation status</th></tr></thead>
 <tbody><tr id="PF03194"><td><a href="../families/PF03194.html">PF03194</a></td>
-<td><strong>LUC7 N_terminus</strong><br>LUC7</td>
+<td><strong>LUC7 N_terminus</strong><br>LUC7<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">9,105</td><td class="num">7</td>
 <td class="num">7,758</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF03650"><td><a href="../families/PF03650.html">PF03650</a></td>
-<td><strong>Mitochondrial pyruvate carriers</strong><br>MPC</td>
+<td><strong>Mitochondrial pyruvate carriers</strong><br>MPC<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">9,095</td><td class="num">17</td>
 <td class="num">7,815</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF01865"><td><a href="../families/PF01865.html">PF01865</a></td>
-<td><strong>Protein of unknown function DUF47</strong><br>PhoU_div</td>
+<td><strong>Protein of unknown function DUF47</strong><br>PhoU_div<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="present" aria-hidden="true" title="Cross-Mech example: Recorded">+Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">9,082</td><td class="num">3</td>
 <td class="num">5,897</td><td>ProteinTraitsMech: 4; ProteinTraitsMech trait record</td>
 <td>IN PROGRESS</td></tr><tr id="PF04570"><td><a href="../families/PF04570.html">PF04570</a></td>
-<td><strong>zinc-finger of the FCS-type, C2-C2</strong><br>zf-FLZ</td>
+<td><strong>zinc-finger of the FCS-type, C2-C2</strong><br>zf-FLZ<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">9,056</td><td class="num">0</td>
 <td class="num">7,440</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF06835"><td><a href="../families/PF06835.html">PF06835</a></td>
-<td><strong>Lipopolysaccharide-assembly, LptC-related</strong><br>LptC</td>
+<td><strong>Lipopolysaccharide-assembly, LptC-related</strong><br>LptC<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">9,054</td><td class="num">8</td>
 <td class="num">5,980</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF13464"><td><a href="../families/PF13464.html">PF13464</a></td>
-<td><strong>RodZ C-terminal domain</strong><br>RodZ_C</td>
+<td><strong>RodZ C-terminal domain</strong><br>RodZ_C<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">9,024</td><td class="num">0</td>
 <td class="num">5,596</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF02577"><td><a href="../families/PF02577.html">PF02577</a></td>
-<td><strong>Bifunctional nuclease domain</strong><br>BFN_dom</td>
+<td><strong>Bifunctional nuclease domain</strong><br>BFN_dom<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">9,018</td><td class="num">2</td>
 <td class="num">6,182</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF10300"><td><a href="../families/PF10300.html">PF10300</a></td>
-<td><strong>Iml2/Tetratricopeptide repeat protein 39</strong><br>Iml2-TPR_39</td>
+<td><strong>Iml2/Tetratricopeptide repeat protein 39</strong><br>Iml2-TPR_39<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">9,006</td><td class="num">0</td>
 <td class="num">7,859</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF04392"><td><a href="../families/PF04392.html">PF04392</a></td>
-<td><strong>ABC transporter substrate binding protein</strong><br>ABC_sub_bind</td>
+<td><strong>ABC transporter substrate binding protein</strong><br>ABC_sub_bind<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,998</td><td class="num">15</td>
 <td class="num">5,879</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF01867"><td><a href="../families/PF01867.html">PF01867</a></td>
-<td><strong>CRISPR associated protein Cas1</strong><br>Cas_Cas1</td>
+<td><strong>CRISPR associated protein Cas1</strong><br>Cas_Cas1<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,983</td><td class="num">74</td>
 <td class="num">6,264</td><td>not covered by the cross-Mech scan</td>
 <td>IN PROGRESS</td></tr><tr id="PF04299"><td><a href="../families/PF04299.html">PF04299</a></td>
-<td><strong>Putative FMN-binding domain</strong><br>FMN_bind_2</td>
+<td><strong>Putative FMN-binding domain</strong><br>FMN_bind_2<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,976</td><td class="num">18</td>
 <td class="num">5,674</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF08592"><td><a href="../families/PF08592.html">PF08592</a></td>
-<td><strong>Anthrone oxygenase</strong><br>Anthrone_oxy</td>
+<td><strong>Anthrone oxygenase</strong><br>Anthrone_oxy<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,942</td><td class="num">0</td>
 <td class="num">5,890</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF01944"><td><a href="../families/PF01944.html">PF01944</a></td>
-<td><strong>Stage II sporulation protein M</strong><br>SpoIIM</td>
+<td><strong>Stage II sporulation protein M</strong><br>SpoIIM<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,861</td><td class="num">0</td>
 <td class="num">5,639</td><td>not covered by the cross-Mech scan</td>
 <td>IN PROGRESS</td></tr><tr id="PF14377"><td><a href="../families/PF14377.html">PF14377</a></td>
-<td><strong>Ubiquitin binding region</strong><br>UBM</td>
+<td><strong>Ubiquitin binding region</strong><br>UBM<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,833</td><td class="num">23</td>
 <td class="num">2,922</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF04390"><td><a href="../families/PF04390.html">PF04390</a></td>
-<td><strong>Lipopolysaccharide-assembly</strong><br>LptE</td>
+<td><strong>Lipopolysaccharide-assembly</strong><br>LptE<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,831</td><td class="num">39</td>
 <td class="num">5,850</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF02624"><td><a href="../families/PF02624.html">PF02624</a></td>
-<td><strong>YcaO cyclodehydratase, ATP-ad Mg2+-binding</strong><br>YcaO</td>
+<td><strong>YcaO cyclodehydratase, ATP-ad Mg2+-binding</strong><br>YcaO<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,762</td><td class="num">16</td>
 <td class="num">5,234</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF02594"><td><a href="../families/PF02594.html">PF02594</a></td>
-<td><strong>PF1765 protein family</strong><br>PF1765-like</td>
+<td><strong>PF1765 protein family</strong><br>PF1765-like<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,737</td><td class="num">13</td>
 <td class="num">6,551</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF09179"><td><a href="../families/PF09179.html">PF09179</a></td>
-<td><strong>TilS substrate binding domain</strong><br>TilS</td>
+<td><strong>TilS substrate binding domain</strong><br>TilS<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,735</td><td class="num">2</td>
 <td class="num">5,244</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF01978"><td><a href="../families/PF01978.html">PF01978</a></td>
-<td><strong>Sugar-specific transcriptional regulator TrmB</strong><br>TrmB</td>
+<td><strong>Sugar-specific transcriptional regulator TrmB</strong><br>TrmB<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,669</td><td class="num">15</td>
 <td class="num">6,625</td><td>not covered by the cross-Mech scan</td>
 <td>IN PROGRESS</td></tr><tr id="PF04950"><td><a href="../families/PF04950.html">PF04950</a></td>
-<td><strong>40S ribosome biogenesis protein Tsr1 and BMS1 C-terminal</strong><br>RIBIOP_C</td>
+<td><strong>40S ribosome biogenesis protein Tsr1 and BMS1 C-terminal</strong><br>RIBIOP_C<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,669</td><td class="num">84</td>
 <td class="num">6,899</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF11904"><td><a href="../families/PF11904.html">PF11904</a></td>
-<td><strong>ANKRD13 C-terminal</strong><br>ANKRD13_C</td>
+<td><strong>ANKRD13 C-terminal</strong><br>ANKRD13_C<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,651</td><td class="num">0</td>
 <td class="num">7,470</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF01980"><td><a href="../families/PF01980.html">PF01980</a></td>
-<td><strong>tRNA-methyltransferase O N-terminal domain</strong><br>TrmO_N</td>
+<td><strong>tRNA-methyltransferase O N-terminal domain</strong><br>TrmO_N<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,639</td><td class="num">6</td>
 <td class="num">5,968</td><td>not covered by the cross-Mech scan</td>
 <td>IN PROGRESS</td></tr><tr id="PF07059"><td><a href="../families/PF07059.html">PF07059</a></td>
-<td><strong>Protein ENHANCED DISEASE RESISTANCE 2, C-terminal</strong><br>EDR2_C</td>
+<td><strong>Protein ENHANCED DISEASE RESISTANCE 2, C-terminal</strong><br>EDR2_C<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,626</td><td class="num">0</td>
 <td class="num">6,913</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF05973"><td><a href="../families/PF05973.html">PF05973</a></td>
-<td><strong>Phage derived protein Gp49-like (DUF891)</strong><br>Gp49</td>
+<td><strong>Phage derived protein Gp49-like (DUF891)</strong><br>Gp49<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="present" aria-hidden="true" title="Cross-Mech example: Recorded">+Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,618</td><td class="num">4</td>
 <td class="num">5,431</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF17775"><td><a href="../families/PF17775.html">PF17775</a></td>
-<td><strong>YchJ, middle NTF2-like domain</strong><br>YchJ_M-like</td>
+<td><strong>YchJ, middle NTF2-like domain</strong><br>YchJ_M-like<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,600</td><td class="num">4</td>
 <td class="num">5,143</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF03381"><td><a href="../families/PF03381.html">PF03381</a></td>
-<td><strong>LEM3 (ligand-effect modulator 3) family / CDC50 family</strong><br>CDC50</td>
+<td><strong>LEM3 (ligand-effect modulator 3) family / CDC50 family</strong><br>CDC50<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,587</td><td class="num">62</td>
 <td class="num">7,263</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF06327"><td><a href="../families/PF06327.html">PF06327</a></td>
-<td><strong>Adenylate cyclase, conserved domain</strong><br>Adcy_cons_dom</td>
+<td><strong>Adenylate cyclase, conserved domain</strong><br>Adcy_cons_dom<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,560</td><td class="num">4</td>
 <td class="num">6,799</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF07007"><td><a href="../families/PF07007.html">PF07007</a></td>
-<td><strong>Lysozyme inhibitor LprI</strong><br>LprI</td>
+<td><strong>Lysozyme inhibitor LprI</strong><br>LprI<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,516</td><td class="num">2</td>
 <td class="num">5,100</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF05872"><td><a href="../families/PF05872.html">PF05872</a></td>
-<td><strong>Helicase HerA-like C-terminal</strong><br>HerA_C</td>
+<td><strong>Helicase HerA-like C-terminal</strong><br>HerA_C<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,459</td><td class="num">8</td>
 <td class="num">5,303</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF12822"><td><a href="../families/PF12822.html">PF12822</a></td>
-<td><strong>ECF transporter, substrate-specific component</strong><br>ECF_trnsprt</td>
+<td><strong>ECF transporter, substrate-specific component</strong><br>ECF_trnsprt<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,451</td><td class="num">17</td>
 <td class="num">5,684</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF01918"><td><a href="../families/PF01918.html">PF01918</a></td>
-<td><strong>Alba</strong><br>Alba</td>
+<td><strong>Alba</strong><br>Alba<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,285</td><td class="num">36</td>
 <td class="num">7,010</td><td>not covered by the cross-Mech scan</td>
 <td>IN PROGRESS</td></tr><tr id="PF03647"><td><a href="../families/PF03647.html">PF03647</a></td>
-<td><strong>Transmembrane proteins 14C</strong><br>Tmemb_14</td>
+<td><strong>Transmembrane proteins 14C</strong><br>Tmemb_14<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,269</td><td class="num">3</td>
 <td class="num">7,037</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF14237"><td><a href="../families/PF14237.html">PF14237</a></td>
-<td><strong>GYF domain 2</strong><br>GYF_2</td>
+<td><strong>GYF domain 2</strong><br>GYF_2<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,264</td><td class="num">4</td>
 <td class="num">4,115</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF14365"><td><a href="../families/PF14365.html">PF14365</a></td>
-<td><strong>Neprosin activation peptide</strong><br>Neprosin_AP</td>
+<td><strong>Neprosin activation peptide</strong><br>Neprosin_AP<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,262</td><td class="num">3</td>
 <td class="num">6,531</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF03368"><td><a href="../families/PF03368.html">PF03368</a></td>
-<td><strong>Dicer dimerisation domain</strong><br>Dicer_dimer</td>
+<td><strong>Dicer dimerisation domain</strong><br>Dicer_dimer<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,259</td><td class="num">47</td>
 <td class="num">1,094</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF01062"><td><a href="../families/PF01062.html">PF01062</a></td>
-<td><strong>Bestrophin, RFP-TM, chloride channel</strong><br>Bestrophin</td>
+<td><strong>Bestrophin, RFP-TM, chloride channel</strong><br>Bestrophin<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,246</td><td class="num">45</td>
 <td class="num">7,437</td><td>not covered by the cross-Mech scan</td>
 <td>IN PROGRESS</td></tr><tr id="PF03237"><td><a href="../families/PF03237.html">PF03237</a></td>
-<td><strong>Terminase large subunit, T4likevirus-type, N-terminal</strong><br>Terminase_6N</td>
+<td><strong>Terminase large subunit, T4likevirus-type, N-terminal</strong><br>Terminase_6N<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Not recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="missing" aria-hidden="true" title="Integrated InterPro entry: Not recorded">−IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,175</td><td class="num">17</td>
 <td class="num">3,902</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF11992"><td><a href="../families/PF11992.html">PF11992</a></td>
-<td><strong>TgpA N-terminal domain</strong><br>TgpA_N</td>
+<td><strong>TgpA N-terminal domain</strong><br>TgpA_N<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,161</td><td class="num">2</td>
 <td class="num">4,830</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF01885"><td><a href="../families/PF01885.html">PF01885</a></td>
-<td><strong>RNA 2&#x27;-phosphotransferase, Tpt1 / KptA family</strong><br>PTS_2-RNA</td>
+<td><strong>RNA 2&#x27;-phosphotransferase, Tpt1 / KptA family</strong><br>PTS_2-RNA<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,160</td><td class="num">28</td>
 <td class="num">5,779</td><td>not covered by the cross-Mech scan</td>
 <td>IN PROGRESS</td></tr><tr id="PF04303"><td><a href="../families/PF04303.html">PF04303</a></td>
-<td><strong>PrpF protein</strong><br>PrpF</td>
+<td><strong>PrpF protein</strong><br>PrpF<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,159</td><td class="num">9</td>
 <td class="num">5,224</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF04502"><td><a href="../families/PF04502.html">PF04502</a></td>
-<td><strong>Saf4/Yju2 protein</strong><br>Saf4_Yju2</td>
+<td><strong>Saf4/Yju2 protein</strong><br>Saf4_Yju2<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,144</td><td class="num">12</td>
 <td class="num">6,907</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF06201"><td><a href="../families/PF06201.html">PF06201</a></td>
-<td><strong>PITH domain</strong><br>PITH</td>
+<td><strong>PITH domain</strong><br>PITH<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,085</td><td class="num">9</td>
 <td class="num">6,894</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF03886"><td><a href="../families/PF03886.html">PF03886</a></td>
-<td><strong>ABC-type transport auxiliary lipoprotein component</strong><br>ABC_trans_aux</td>
+<td><strong>ABC-type transport auxiliary lipoprotein component</strong><br>ABC_trans_aux<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,077</td><td class="num">7</td>
 <td class="num">5,066</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF07159"><td><a href="../families/PF07159.html">PF07159</a></td>
-<td><strong>CYRIA/CYRIB Rac1 binding domain</strong><br>CYRIA-B_Rac1-bd</td>
+<td><strong>CYRIA/CYRIB Rac1 binding domain</strong><br>CYRIA-B_Rac1-bd<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,041</td><td class="num">9</td>
 <td class="num">6,654</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF13901"><td><a href="../families/PF13901.html">PF13901</a></td>
-<td><strong>Rubicon Homology Domain</strong><br>RH_dom</td>
+<td><strong>Rubicon Homology Domain</strong><br>RH_dom<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">8,015</td><td class="num">1</td>
 <td class="num">6,861</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF06027"><td><a href="../families/PF06027.html">PF06027</a></td>
-<td><strong>Solute carrier family 35</strong><br>SLC35F</td>
+<td><strong>Solute carrier family 35</strong><br>SLC35F<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">7,996</td><td class="num">0</td>
 <td class="num">6,815</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF02579"><td><a href="../families/PF02579.html">PF02579</a></td>
-<td><strong>Dinitrogenase iron-molybdenum cofactor</strong><br>Nitro_FeMo-Co</td>
+<td><strong>Dinitrogenase iron-molybdenum cofactor</strong><br>Nitro_FeMo-Co<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">7,977</td><td class="num">12</td>
 <td class="num">6,020</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF01934"><td><a href="../families/PF01934.html">PF01934</a></td>
-<td><strong>Ribonuclease HepT-like</strong><br>HepT-like</td>
+<td><strong>Ribonuclease HepT-like</strong><br>HepT-like<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">7,949</td><td class="num">11</td>
 <td class="num">5,432</td><td>not covered by the cross-Mech scan</td>
 <td>IN PROGRESS</td></tr><tr id="PF04229"><td><a href="../families/PF04229.html">PF04229</a></td>
-<td><strong>GrpB protein</strong><br>GrpB</td>
+<td><strong>GrpB protein</strong><br>GrpB<span class="mech-content-strip" role="img" aria-label="Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="present" aria-hidden="true" title="Citation in description: Recorded">+Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">7,942</td><td class="num">2</td>
 <td class="num">4,945</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF09976"><td><a href="../families/PF09976.html">PF09976</a></td>
-<td><strong>Tetratricopeptide repeat-like domain</strong><br>TPR_21</td>
+<td><strong>Tetratricopeptide repeat-like domain</strong><br>TPR_21<span class="mech-content-strip" role="img" aria-label="Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed"><span data-feature="citation" data-state="missing" aria-hidden="true" title="Citation in description: Not recorded">−Ref</span><span data-feature="interpro" data-state="present" aria-hidden="true" title="Integrated InterPro entry: Recorded">+IPR</span><span data-feature="example" data-state="unassessed" aria-hidden="true" title="Cross-Mech example: Not assessed">?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">7,916</td><td class="num">0</td>
 <td class="num">5,190</td><td>not covered by the cross-Mech scan</td>
@@ -306,7 +309,7 @@ Page 7 of 36.</p>
 <span id="family-page"></span><button id="next-families" type="button" aria-label="Next page">Next</button>
 </div><nav id="static-pagination" class="pagination" aria-label="Catalogue pages"><a href="../category/ex_duf.html" aria-label="Catalogue page 1">1</a><a href="../category/ex_duf-2.html" aria-label="Catalogue page 2">2</a><a href="../category/ex_duf-3.html" aria-label="Catalogue page 3">3</a><a href="../category/ex_duf-4.html" aria-label="Catalogue page 4">4</a><a href="../category/ex_duf-5.html" aria-label="Catalogue page 5">5</a><a href="../category/ex_duf-6.html" aria-label="Catalogue page 6">6</a><a href="../category/ex_duf-7.html" aria-label="Catalogue page 7" aria-current=page>7</a><a href="../category/ex_duf-8.html" aria-label="Catalogue page 8">8</a><a href="../category/ex_duf-9.html" aria-label="Catalogue page 9">9</a><a href="../category/ex_duf-10.html" aria-label="Catalogue page 10">10</a><a href="../category/ex_duf-11.html" aria-label="Catalogue page 11">11</a><a href="../category/ex_duf-12.html" aria-label="Catalogue page 12">12</a><a href="../category/ex_duf-13.html" aria-label="Catalogue page 13">13</a><a href="../category/ex_duf-14.html" aria-label="Catalogue page 14">14</a><a href="../category/ex_duf-15.html" aria-label="Catalogue page 15">15</a><a href="../category/ex_duf-16.html" aria-label="Catalogue page 16">16</a><a href="../category/ex_duf-17.html" aria-label="Catalogue page 17">17</a><a href="../category/ex_duf-18.html" aria-label="Catalogue page 18">18</a><a href="../category/ex_duf-19.html" aria-label="Catalogue page 19">19</a><a href="../category/ex_duf-20.html" aria-label="Catalogue page 20">20</a><a href="../category/ex_duf-21.html" aria-label="Catalogue page 21">21</a><a href="../category/ex_duf-22.html" aria-label="Catalogue page 22">22</a><a href="../category/ex_duf-23.html" aria-label="Catalogue page 23">23</a><a href="../category/ex_duf-24.html" aria-label="Catalogue page 24">24</a><a href="../category/ex_duf-25.html" aria-label="Catalogue page 25">25</a><a href="../category/ex_duf-26.html" aria-label="Catalogue page 26">26</a><a href="../category/ex_duf-27.html" aria-label="Catalogue page 27">27</a><a href="../category/ex_duf-28.html" aria-label="Catalogue page 28">28</a><a href="../category/ex_duf-29.html" aria-label="Catalogue page 29">29</a><a href="../category/ex_duf-30.html" aria-label="Catalogue page 30">30</a><a href="../category/ex_duf-31.html" aria-label="Catalogue page 31">31</a><a href="../category/ex_duf-32.html" aria-label="Catalogue page 32">32</a><a href="../category/ex_duf-33.html" aria-label="Catalogue page 33">33</a><a href="../category/ex_duf-34.html" aria-label="Catalogue page 34">34</a><a href="../category/ex_duf-35.html" aria-label="Catalogue page 35">35</a><a href="../category/ex_duf-36.html" aria-label="Catalogue page 36">36</a></nav>
 </div></div></section></main><footer>
-<p>Site build <code>4a2beab269955c1d</code>. <a href="https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json">Corpus source e196664d3b49</a><br>cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10</p>
+<p>Site build <code>1e2f827036e38111</code>. <a href="https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json">Corpus source e196664d3b49</a><br>cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10</p>
 <p>Project data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
 Code: <a href="https://github.com/CultureBotAI/DUFMech/blob/main/LICENSE-CODE">BSD 3-Clause</a>.
 Redistributed source material retains its applicable third-party terms.
