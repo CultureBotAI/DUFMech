@@ -55,7 +55,7 @@ def check_site(site: Path, budgets: dict) -> tuple[list[str], dict]:
     }
     files = {p.relative_to(root).as_posix(): p for p in root.rglob("*") if p.is_file()}
     for required in ("index.html", "index.json", "catalogue.json", "categories.html", "sources.html",
-                     "style.css", "dashboard.js", "theme.js"):
+                     "style.css", "dashboard.js", "theme.js", "record-facets.css", "record-facets.js"):
         if required not in files:
             errors.append(f"missing required site artifact: {required}")
     if errors:
@@ -114,7 +114,8 @@ def check_site(site: Path, budgets: dict) -> tuple[list[str], dict]:
     if unreachable:
         errors.append(f"unreachable HTML pages: {', '.join(sorted(unreachable)[:5])}")
     sizes = {name: path.stat().st_size for name, path in files.items()}
-    initial = ["index.html", "style.css", "theme.js", "dashboard.js", "catalogue.json"]
+    initial = ["index.html", "style.css", "theme.js", "dashboard.js", "catalogue.json",
+               "record-facets.js", "record-facets.css"]
     measurements = {
         "index_html_bytes": sizes["index.html"],
         "html_bytes": max(sizes[name] for name in parsed),

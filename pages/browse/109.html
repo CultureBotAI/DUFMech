@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Family catalogue | DUFMech</title><link rel="icon" href="data:,">
 <script src="../theme.js"></script><link rel="stylesheet" href="../style.css">
-<script src="../dashboard.js" defer></script></head><body>
+<link rel="stylesheet" href="../record-facets.css"><script src="../record-facets.js" defer></script><script src="../dashboard.js" defer></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a><header>
 <a class="brand" href="../index.html">DUFMech</a>
 <nav aria-label="Project navigation"><a href="../index.html#families">Browse families</a>
@@ -18,7 +18,8 @@
 <option value="system">System</option><option value="light">Light</option>
 <option value="dark">Dark</option></select></label></header>
 <main id="main"><h1>DUFMech families</h1><section id="families" class="section" data-catalogue data-root="../"
-data-category="" data-page="109">
+data-category="" data-page="109"
+data-content-keys="citation interpro example">
 <h2>Families</h2><p><a href="../index.json" download>Download the complete family index (JSON)</a></p>
 <div class="browse-layout">
 <aside class="facet-sidebar" aria-label="Catalogue filters">
@@ -30,6 +31,8 @@ data-category="" data-page="109">
 <option value="UNSCORED">UNSCORED</option></select></label>
 <label>Curation status <select id="curation-filter"><option value="">All curation statuses</option>
 <option value="IN_PROGRESS">IN PROGRESS</option><option value="SEEDED">SEEDED</option></select></label>
+<div id="family-content-controls"></div>
+<p>Record-content counts cover all 8,296 catalogue families.</p>
 <label>Sort by <select id="family-sort"><option value="proteins-desc">Proteins: high to low</option><option value="proteins-asc">Proteins: low to high</option><option value="pfam_id-asc">Pfam accession</option><option value="name-asc">Family name: A to Z</option><option value="structures-desc">Structures: high to low</option></select></label>
 <button id="reset-families" type="button">Clear search and filters</button></form>
 <div class="static-facets"><h3>Seed categories</h3><ul>
@@ -44,258 +47,260 @@ data-category="" data-page="109">
 Page 109 of 166.</p>
 <p id="catalogue-error" role="alert" hidden></p>
 <noscript><p>All families are available through the numbered catalogue pages and JSON download.</p></noscript>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Family catalogue">
+<div class="mech-content-legend"><p>Ref = Citation in description · IPR = Integrated InterPro entry · Ex = Cross-Mech example</p><p>+ Recorded · − Not recorded · ? Not assessed · / Inapplicable</p></div>
+<p>Cross-Mech examples are linked records beyond the family's own ProteinTraitsMech identifier.</p>
+<span id=fv0 hidden>Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded</span><span id=fv1 hidden>Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed</span><span id=fv2 hidden>Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded</span><span id=fv3 hidden>Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded</span><div class="table-wrap" tabindex="0" role="region" aria-label="Family catalogue">
 <table id="family-table"><thead><tr><th scope="col">Pfam</th><th scope="col">Family</th>
 <th scope="col">Seed status</th><th scope="col">Characterization</th><th scope="col">Evidence counts</th>
 <th scope="col">Proteins</th><th scope="col">Structures</th><th scope="col">AlphaFold</th>
 <th scope="col">Other Mechs</th><th scope="col">Curation status</th></tr></thead>
 <tbody><tr id="PF09839"><td><a href="../families/PF09839.html">PF09839</a></td>
-<td><strong>DUF2066</strong><br>DUF2066</td>
+<td><strong>DUF2066</strong><br>DUF2066<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">0</td>
 <td class="num">141</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF10749"><td><a href="../families/PF10749.html">PF10749</a></td>
-<td><strong>Protein of unknown function (DUF2534)</strong><br>DUF2534</td>
+<td><strong>Protein of unknown function (DUF2534)</strong><br>DUF2534<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">0</td>
 <td class="num">150</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF11061"><td><a href="../families/PF11061.html">PF11061</a></td>
-<td><strong>Cytochrome b6f, subunit Tsr0524-like</strong><br>Tsr0524-like</td>
+<td><strong>Cytochrome b6f, subunit Tsr0524-like</strong><br>Tsr0524-like<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">2</td>
 <td class="num">152</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF15846"><td><a href="../families/PF15846.html">PF15846</a></td>
-<td><strong>Domain of unknown function (DUF4720)</strong><br>DUF4720</td>
+<td><strong>Domain of unknown function (DUF4720)</strong><br>DUF4720<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">0</td>
 <td class="num">213</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF15931"><td><a href="../families/PF15931.html">PF15931</a></td>
-<td><strong>Domain of unknown function (DUF4747)</strong><br>DUF4747</td>
+<td><strong>Domain of unknown function (DUF4747)</strong><br>DUF4747<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">0</td>
 <td class="num">148</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF17395"><td><a href="../families/PF17395.html">PF17395</a></td>
-<td><strong>Family of unknown function (DUF5403)</strong><br>DUF5403</td>
+<td><strong>Family of unknown function (DUF5403)</strong><br>DUF5403<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">0</td>
 <td class="num">54</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF21726"><td><a href="../families/PF21726.html">PF21726</a></td>
-<td><strong>Family of unknown function (DUF6862)</strong><br>DUF6862</td>
+<td><strong>Family of unknown function (DUF6862)</strong><br>DUF6862<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">1</td>
 <td class="num">76</td><td>ProteinTraitsMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24704"><td><a href="../families/PF24704.html">PF24704</a></td>
-<td><strong>Family of unknown function (DUF7667)</strong><br>DUF7667</td>
+<td><strong>Family of unknown function (DUF7667)</strong><br>DUF7667<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">0</td>
 <td class="num">141</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24831"><td><a href="../families/PF24831.html">PF24831</a></td>
-<td><strong>Domain of unknown function (DUF7715)</strong><br>DUF7715</td>
+<td><strong>Domain of unknown function (DUF7715)</strong><br>DUF7715<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">0</td>
 <td class="num">163</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF25297"><td><a href="../families/PF25297.html">PF25297</a></td>
-<td><strong>Domain of unknown function (DUF7878)</strong><br>DUF7878</td>
+<td><strong>Domain of unknown function (DUF7878)</strong><br>DUF7878<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">0</td>
 <td class="num">130</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF26615"><td><a href="../families/PF26615.html">PF26615</a></td>
-<td><strong>Domain of unknown function (DUF8195)</strong><br>DUF8195</td>
+<td><strong>Domain of unknown function (DUF8195)</strong><br>DUF8195<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">0</td>
 <td class="num">183</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF27094"><td><a href="../families/PF27094.html">PF27094</a></td>
-<td><strong>Domain of unknown function (DUF8346)</strong><br>DUF8346</td>
+<td><strong>Domain of unknown function (DUF8346)</strong><br>DUF8346<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">0</td>
 <td class="num">238</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF28465"><td><a href="../families/PF28465.html">PF28465</a></td>
-<td><strong>Domain of unknown function (DUF8406)</strong><br>DUF8406</td>
+<td><strong>Domain of unknown function (DUF8406)</strong><br>DUF8406<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">247</td><td class="num">0</td>
 <td class="num">215</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF12664"><td><a href="../families/PF12664.html">PF12664</a></td>
-<td><strong>Protein of unknown function (DUF3789)</strong><br>DUF3789</td>
+<td><strong>Protein of unknown function (DUF3789)</strong><br>DUF3789<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">246</td><td class="num">0</td>
 <td class="num">134</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF16133"><td><a href="../families/PF16133.html">PF16133</a></td>
-<td><strong>Domain of unknown function (DUF4844)</strong><br>DUF4844</td>
+<td><strong>Domain of unknown function (DUF4844)</strong><br>DUF4844<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">246</td><td class="num">1</td>
 <td class="num">145</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF20213"><td><a href="../families/PF20213.html">PF20213</a></td>
-<td><strong>Family of unknown function (DUF6573)</strong><br>DUF6573</td>
+<td><strong>Family of unknown function (DUF6573)</strong><br>DUF6573<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">246</td><td class="num">0</td>
 <td class="num">187</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF25230"><td><a href="../families/PF25230.html">PF25230</a></td>
-<td><strong>Domain of unknown function (DUF7846)</strong><br>DUF7846</td>
+<td><strong>Domain of unknown function (DUF7846)</strong><br>DUF7846<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">246</td><td class="num">0</td>
 <td class="num">231</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF26259"><td><a href="../families/PF26259.html">PF26259</a></td>
-<td><strong>Family of unknown function (DUF8063)</strong><br>DUF8063</td>
+<td><strong>Family of unknown function (DUF8063)</strong><br>DUF8063<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">246</td><td class="num">0</td>
 <td class="num">202</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF10726"><td><a href="../families/PF10726.html">PF10726</a></td>
-<td><strong>Protein of function (DUF2518)</strong><br>DUF2518</td>
+<td><strong>Protein of function (DUF2518)</strong><br>DUF2518<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">245</td><td class="num">0</td>
 <td class="num">148</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF29381"><td><a href="../families/PF29381.html">PF29381</a></td>
-<td><strong>Domain of unknown function (DUF8534)</strong><br>DUF8534</td>
+<td><strong>Domain of unknown function (DUF8534)</strong><br>DUF8534<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">245</td><td class="num">0</td>
 <td class="num">140</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF11691"><td><a href="../families/PF11691.html">PF11691</a></td>
-<td><strong>Protein of unknown function (DUF3288)</strong><br>DUF3288</td>
+<td><strong>Protein of unknown function (DUF3288)</strong><br>DUF3288<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">244</td><td class="num">0</td>
 <td class="num">145</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF11912"><td><a href="../families/PF11912.html">PF11912</a></td>
-<td><strong>Counting factor-associated protein A/B/C</strong><br>CfaA_B_C</td>
+<td><strong>Counting factor-associated protein A/B/C</strong><br>CfaA_B_C<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">244</td><td class="num">0</td>
 <td class="num">242</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF16248"><td><a href="../families/PF16248.html">PF16248</a></td>
-<td><strong>Domain of unknown function (DUF4905)</strong><br>DUF4905</td>
+<td><strong>Domain of unknown function (DUF4905)</strong><br>DUF4905<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">244</td><td class="num">0</td>
 <td class="num">168</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF19602"><td><a href="../families/PF19602.html">PF19602</a></td>
-<td><strong>Family of unknown function (DUF6107)</strong><br>DUF6107</td>
+<td><strong>Family of unknown function (DUF6107)</strong><br>DUF6107<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">244</td><td class="num">0</td>
 <td class="num">161</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF15023"><td><a href="../families/PF15023.html">PF15023</a></td>
-<td><strong>Protein of unknown function (DUF4523)</strong><br>DUF4523</td>
+<td><strong>Protein of unknown function (DUF4523)</strong><br>DUF4523<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">243</td><td class="num">0</td>
 <td class="num">208</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF16304"><td><a href="../families/PF16304.html">PF16304</a></td>
-<td><strong>Domain of unknown function (DUF4946)</strong><br>DUF4946</td>
+<td><strong>Domain of unknown function (DUF4946)</strong><br>DUF4946<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">243</td><td class="num">0</td>
 <td class="num">110</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF16324"><td><a href="../families/PF16324.html">PF16324</a></td>
-<td><strong>SGBP, levan binding domain</strong><br>SGBP_levan-binding</td>
+<td><strong>SGBP, levan binding domain</strong><br>SGBP_levan-binding<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">243</td><td class="num">3</td>
 <td class="num">176</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF22075"><td><a href="../families/PF22075.html">PF22075</a></td>
-<td><strong>Family of unknown function (DUF6939)</strong><br>DUF6939</td>
+<td><strong>Family of unknown function (DUF6939)</strong><br>DUF6939<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">243</td><td class="num">0</td>
 <td class="num">136</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24027"><td><a href="../families/PF24027.html">PF24027</a></td>
-<td><strong>Family of unknown function (DUF7338)</strong><br>DUF7338</td>
+<td><strong>Family of unknown function (DUF7338)</strong><br>DUF7338<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">243</td><td class="num">0</td>
 <td class="num">42</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24364"><td><a href="../families/PF24364.html">PF24364</a></td>
-<td><strong>Family of unknown function (DUF7520)</strong><br>DUF7520</td>
+<td><strong>Family of unknown function (DUF7520)</strong><br>DUF7520<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">243</td><td class="num">0</td>
 <td class="num">229</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF10742"><td><a href="../families/PF10742.html">PF10742</a></td>
-<td><strong>Protein of unknown function (DUF2555)</strong><br>DUF2555</td>
+<td><strong>Protein of unknown function (DUF2555)</strong><br>DUF2555<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">242</td><td class="num">0</td>
 <td class="num">144</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF11826"><td><a href="../families/PF11826.html">PF11826</a></td>
-<td><strong>Vibrionales, replication initiator protein RctB, central region</strong><br>RctB_central</td>
+<td><strong>Vibrionales, replication initiator protein RctB, central region</strong><br>RctB_central<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">242</td><td class="num">2</td>
 <td class="num">165</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF14154"><td><a href="../families/PF14154.html">PF14154</a></td>
-<td><strong>Domain of unknown function (DUF4306)</strong><br>DUF4306</td>
+<td><strong>Domain of unknown function (DUF4306)</strong><br>DUF4306<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">242</td><td class="num">0</td>
 <td class="num">130</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24039"><td><a href="../families/PF24039.html">PF24039</a></td>
-<td><strong>Domain of unknown function (DUF7348)</strong><br>DUF7348</td>
+<td><strong>Domain of unknown function (DUF7348)</strong><br>DUF7348<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">242</td><td class="num">0</td>
 <td class="num">229</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24318"><td><a href="../families/PF24318.html">PF24318</a></td>
-<td><strong>Domain of unknown function (DUF7490)</strong><br>DUF7490</td>
+<td><strong>Domain of unknown function (DUF7490)</strong><br>DUF7490<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">242</td><td class="num">0</td>
 <td class="num">227</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF24725"><td><a href="../families/PF24725.html">PF24725</a></td>
-<td><strong>Domain of unknown function (DUF7677)</strong><br>DUF7677</td>
+<td><strong>Domain of unknown function (DUF7677)</strong><br>DUF7677<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">242</td><td class="num">0</td>
 <td class="num">139</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF26388"><td><a href="../families/PF26388.html">PF26388</a></td>
-<td><strong>Family of unknown function (DUF6079) 6th domain</strong><br>DUF6079_6th</td>
+<td><strong>Family of unknown function (DUF6079) 6th domain</strong><br>DUF6079_6th<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">242</td><td class="num">0</td>
 <td class="num">172</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF29289"><td><a href="../families/PF29289.html">PF29289</a></td>
-<td><strong>Domain of unknown function (DUF8527)</strong><br>DUF8527</td>
+<td><strong>Domain of unknown function (DUF8527)</strong><br>DUF8527<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">242</td><td class="num">0</td>
 <td class="num">235</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF03409"><td><a href="../families/PF03409.html">PF03409</a></td>
-<td><strong>Transmembrane glycoprotein</strong><br>Glycoprotein</td>
+<td><strong>Transmembrane glycoprotein</strong><br>Glycoprotein<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">241</td><td class="num">0</td>
 <td class="num">230</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF10820"><td><a href="../families/PF10820.html">PF10820</a></td>
-<td><strong>Protein of unknown function (DUF2543)</strong><br>DUF2543</td>
+<td><strong>Protein of unknown function (DUF2543)</strong><br>DUF2543<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">241</td><td class="num">0</td>
 <td class="num">147</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF11318"><td><a href="../families/PF11318.html">PF11318</a></td>
-<td><strong>Protein of unknown function (DUF3120)</strong><br>DUF3120</td>
+<td><strong>Protein of unknown function (DUF3120)</strong><br>DUF3120<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">241</td><td class="num">0</td>
 <td class="num">143</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF11448"><td><a href="../families/PF11448.html">PF11448</a></td>
-<td><strong>Protein of unknown function (DUF3005)</strong><br>DUF3005</td>
+<td><strong>Protein of unknown function (DUF3005)</strong><br>DUF3005<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">241</td><td class="num">0</td>
 <td class="num">166</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF12992"><td><a href="../families/PF12992.html">PF12992</a></td>
-<td><strong>Domain of unknown function, B. Theta Gene description (DUF3876)</strong><br>DUF3876</td>
+<td><strong>Domain of unknown function, B. Theta Gene description (DUF3876)</strong><br>DUF3876<span class=mech-content-strip role=img aria-labelledby=fv0><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">241</td><td class="num">0</td>
 <td class="num">165</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF14133"><td><a href="../families/PF14133.html">PF14133</a></td>
-<td><strong>Domain of unknown function (DUF4300)</strong><br>DUF4300</td>
+<td><strong>Domain of unknown function (DUF4300)</strong><br>DUF4300<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">241</td><td class="num">1</td>
 <td class="num">154</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF17305"><td><a href="../families/PF17305.html">PF17305</a></td>
-<td><strong>Family of unknown function (DUF5354)</strong><br>DUF5354</td>
+<td><strong>Family of unknown function (DUF5354)</strong><br>DUF5354<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">241</td><td class="num">0</td>
 <td class="num">235</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF19910"><td><a href="../families/PF19910.html">PF19910</a></td>
-<td><strong>Domain of unknown function (DUF6383)</strong><br>DUF6383</td>
+<td><strong>Domain of unknown function (DUF6383)</strong><br>DUF6383<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">241</td><td class="num">0</td>
 <td class="num">101</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF20389"><td><a href="../families/PF20389.html">PF20389</a></td>
-<td><strong>Family of unknown function (DUF6684)</strong><br>DUF6684</td>
+<td><strong>Family of unknown function (DUF6684)</strong><br>DUF6684<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">241</td><td class="num">0</td>
 <td class="num">227</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF30546"><td><a href="../families/PF30546.html">PF30546</a></td>
-<td><strong>Domain of unknown function (DUF8623)</strong><br>DUF8623</td>
+<td><strong>Domain of unknown function (DUF8623)</strong><br>DUF8623<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">241</td><td class="num">0</td>
 <td class="num">142</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF05867"><td><a href="../families/PF05867.html">PF05867</a></td>
-<td><strong>Protein of unknown function (DUF851)</strong><br>DUF851</td>
+<td><strong>Protein of unknown function (DUF851)</strong><br>DUF851<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>UNKNOWN CANDIDATE</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">240</td><td class="num">0</td>
 <td class="num">225</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF08735"><td><a href="../families/PF08735.html">PF08735</a></td>
-<td><strong>Putative pyruvate format-lyase activating enzyme (DUF1786)</strong><br>DUF1786</td>
+<td><strong>Putative pyruvate format-lyase activating enzyme (DUF1786)</strong><br>DUF1786<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">240</td><td class="num">0</td>
 <td class="num">207</td><td>ProteinTraitsMech trait record</td>
@@ -333,7 +338,7 @@ a source-derived record, not an expert-reviewed functional claim.</dd>
 <dt>Missing counts</dt><dd>Not available means the source did not supply that counter.
 A zero is a reported count. Not scored means evidence counts are unavailable.</dd>
 </dl></section></main><footer>
-<p>Site build <code>4a2beab269955c1d</code>. <a href="https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json">Corpus source e196664d3b49</a><br>cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10</p>
+<p>Site build <code>65029bf49c08f8ef</code>. <a href="https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json">Corpus source e196664d3b49</a><br>cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10</p>
 <p>Project data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
 Code: <a href="https://github.com/CultureBotAI/DUFMech/blob/main/LICENSE-CODE">BSD 3-Clause</a>.
 Redistributed source material retains its applicable third-party terms.

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNOWN HISTORICAL DUF | DUFMech</title><link rel="icon" href="data:,">
 <script src="../theme.js"></script><link rel="stylesheet" href="../style.css">
-<script src="../dashboard.js" defer></script></head><body>
+<link rel="stylesheet" href="../record-facets.css"><script src="../record-facets.js" defer></script><script src="../dashboard.js" defer></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a><header>
 <a class="brand" href="../index.html">DUFMech</a>
 <nav aria-label="Project navigation"><a href="../index.html#families">Browse families</a>
@@ -18,7 +18,8 @@
 <option value="system">System</option><option value="light">Light</option>
 <option value="dark">Dark</option></select></label></header>
 <main id="main"><h1>KNOWN HISTORICAL DUF</h1><p><a href="../categories.html">All categories</a></p><section id="families" class="section" data-catalogue data-root="../"
-data-category="KNOWN_HISTORICAL_DUF" data-page="7">
+data-category="KNOWN_HISTORICAL_DUF" data-page="7"
+data-content-keys="citation interpro example">
 <h2>Families</h2><p><a href="../index.json" download>Download the complete family index (JSON)</a></p>
 <div class="browse-layout">
 <aside class="facet-sidebar" aria-label="Catalogue filters">
@@ -30,6 +31,8 @@ data-category="KNOWN_HISTORICAL_DUF" data-page="7">
 <option value="UNSCORED">UNSCORED</option></select></label>
 <label>Curation status <select id="curation-filter"><option value="">All curation statuses</option>
 <option value="IN_PROGRESS">IN PROGRESS</option><option value="SEEDED">SEEDED</option></select></label>
+<div id="family-content-controls"></div>
+<p>Record-content counts cover all 8,296 catalogue families.</p>
 <label>Sort by <select id="family-sort"><option value="proteins-desc">Proteins: high to low</option><option value="proteins-asc">Proteins: low to high</option><option value="pfam_id-asc">Pfam accession</option><option value="name-asc">Family name: A to Z</option><option value="structures-desc">Structures: high to low</option></select></label>
 <button id="reset-families" type="button">Clear search and filters</button></form>
 <div class="static-facets"><h3>Seed categories</h3><ul>
@@ -44,258 +47,260 @@ data-category="KNOWN_HISTORICAL_DUF" data-page="7">
 Page 7 of 8.</p>
 <p id="catalogue-error" role="alert" hidden></p>
 <noscript><p>All families are available through the numbered catalogue pages and JSON download.</p></noscript>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Family catalogue">
+<div class="mech-content-legend"><p>Ref = Citation in description · IPR = Integrated InterPro entry · Ex = Cross-Mech example</p><p>+ Recorded · − Not recorded · ? Not assessed · / Inapplicable</p></div>
+<p>Cross-Mech examples are linked records beyond the family's own ProteinTraitsMech identifier.</p>
+<span id=fv0 hidden>Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded</span><span id=fv1 hidden>Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded</span><span id=fv2 hidden>Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded</span><span id=fv3 hidden>Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded</span><div class="table-wrap" tabindex="0" role="region" aria-label="Family catalogue">
 <table id="family-table"><thead><tr><th scope="col">Pfam</th><th scope="col">Family</th>
 <th scope="col">Seed status</th><th scope="col">Characterization</th><th scope="col">Evidence counts</th>
 <th scope="col">Proteins</th><th scope="col">Structures</th><th scope="col">AlphaFold</th>
 <th scope="col">Other Mechs</th><th scope="col">Curation status</th></tr></thead>
 <tbody><tr id="PF05677"><td><a href="../families/PF05677.html">PF05677</a></td>
-<td><strong>Chlamydia CHLPS protein (DUF818)</strong><br>DUF818</td>
+<td><strong>Chlamydia CHLPS protein (DUF818)</strong><br>DUF818<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">231</td><td class="num">0</td>
 <td class="num">180</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF12375"><td><a href="../families/PF12375.html">PF12375</a></td>
-<td><strong>Phage protein</strong><br>DUF3653</td>
+<td><strong>Phage protein</strong><br>DUF3653<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">212</td><td class="num">0</td>
 <td class="num">118</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09872"><td><a href="../families/PF09872.html">PF09872</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2099)</strong><br>DUF2099</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2099)</strong><br>DUF2099<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">199</td><td class="num">0</td>
 <td class="num">176</td><td>ProteinTraitsMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09853"><td><a href="../families/PF09853.html">PF09853</a></td>
-<td><strong>Putative transposon-encoded protein (DUF2080)</strong><br>DUF2080</td>
+<td><strong>Putative transposon-encoded protein (DUF2080)</strong><br>DUF2080<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">194</td><td class="num">0</td>
 <td class="num">180</td><td>ProteinTraitsMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF16392"><td><a href="../families/PF16392.html">PF16392</a></td>
-<td><strong>Ig-like domain</strong><br>DUF5001</td>
+<td><strong>Ig-like domain</strong><br>DUF5001<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">193</td><td class="num">1</td>
 <td class="num">133</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF15470"><td><a href="../families/PF15470.html">PF15470</a></td>
-<td><strong>C17orf50 C-terminal zinc-binding domain</strong><br>DUF4637</td>
+<td><strong>C17orf50 C-terminal zinc-binding domain</strong><br>DUF4637<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">188</td><td class="num">0</td>
 <td class="num">158</td><td>ProteinTraitsMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF23543"><td><a href="../families/PF23543.html">PF23543</a></td>
-<td><strong>DUF6688 C-terminal domain</strong><br>DUF6688_C</td>
+<td><strong>DUF6688 C-terminal domain</strong><br>DUF6688_C<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">187</td><td class="num">0</td>
 <td class="num">124</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF10053"><td><a href="../families/PF10053.html">PF10053</a></td>
-<td><strong>Uncharacterized conserved protein (DUF2290)</strong><br>DUF2290</td>
+<td><strong>Uncharacterized conserved protein (DUF2290)</strong><br>DUF2290<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">183</td><td class="num">0</td>
 <td class="num">111</td><td>TraitMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF12472"><td><a href="../families/PF12472.html">PF12472</a></td>
-<td><strong>Phage related protein</strong><br>DUF3693</td>
+<td><strong>Phage related protein</strong><br>DUF3693<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">178</td><td class="num">0</td>
 <td class="num">69</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF20394"><td><a href="../families/PF20394.html">PF20394</a></td>
-<td><strong>DUF6688 N-terminal domain</strong><br>DUF6688</td>
+<td><strong>DUF6688 N-terminal domain</strong><br>DUF6688<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">177</td><td class="num">0</td>
 <td class="num">116</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF25253"><td><a href="../families/PF25253.html">PF25253</a></td>
-<td><strong>DUF7855 N-terminal dimerisation domain</strong><br>DUF7855</td>
+<td><strong>DUF7855 N-terminal dimerisation domain</strong><br>DUF7855<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">176</td><td class="num">0</td>
 <td class="num">166</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09885"><td><a href="../families/PF09885.html">PF09885</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2112)</strong><br>DUF2112</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2112)</strong><br>DUF2112<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">167</td><td class="num">0</td>
 <td class="num">146</td><td>ProteinTraitsMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF10007"><td><a href="../families/PF10007.html">PF10007</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2250)</strong><br>DUF2250</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2250)</strong><br>DUF2250<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">167</td><td class="num">0</td>
 <td class="num">155</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF10061"><td><a href="../families/PF10061.html">PF10061</a></td>
-<td><strong>Uncharacterized conserved protein (DUF2299)</strong><br>DUF2299</td>
+<td><strong>Uncharacterized conserved protein (DUF2299)</strong><br>DUF2299<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">167</td><td class="num">1</td>
 <td class="num">156</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09941"><td><a href="../families/PF09941.html">PF09941</a></td>
-<td><strong>Uncharacterized conserved protein (DUF2173)</strong><br>DUF2173</td>
+<td><strong>Uncharacterized conserved protein (DUF2173)</strong><br>DUF2173<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">164</td><td class="num">0</td>
 <td class="num">138</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09875"><td><a href="../families/PF09875.html">PF09875</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2102)</strong><br>DUF2102</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2102)</strong><br>DUF2102<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">163</td><td class="num">0</td>
 <td class="num">144</td><td>ProteinTraitsMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF26548"><td><a href="../families/PF26548.html">PF26548</a></td>
-<td><strong>Putative peptidyl-prolyl cis-trans isomerase domain</strong><br>DUF8179</td>
+<td><strong>Putative peptidyl-prolyl cis-trans isomerase domain</strong><br>DUF8179<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">162</td><td class="num">3</td>
 <td class="num">142</td><td>ProteinTraitsMech: 3; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09886"><td><a href="../families/PF09886.html">PF09886</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2113)</strong><br>DUF2113</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2113)</strong><br>DUF2113<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">161</td><td class="num">3</td>
 <td class="num">142</td><td>ProteinTraitsMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09887"><td><a href="../families/PF09887.html">PF09887</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2114)</strong><br>DUF2114</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2114)</strong><br>DUF2114<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">161</td><td class="num">0</td>
 <td class="num">143</td><td>ProteinTraitsMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09871"><td><a href="../families/PF09871.html">PF09871</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2098)</strong><br>DUF2098</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2098)</strong><br>DUF2098<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">159</td><td class="num">3</td>
 <td class="num">141</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF03158"><td><a href="../families/PF03158.html">PF03158</a></td>
-<td><strong>Multigene family 530 protein</strong><br>DUF249</td>
+<td><strong>Multigene family 530 protein</strong><br>DUF249<span class=mech-content-strip role=img aria-labelledby=fv0><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">158</td><td class="num">0</td>
 <td class="num">86</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09987"><td><a href="../families/PF09987.html">PF09987</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2226)</strong><br>DUF2226</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2226)</strong><br>DUF2226<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">158</td><td class="num">0</td>
 <td class="num">143</td><td>ProteinTraitsMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09930"><td><a href="../families/PF09930.html">PF09930</a></td>
-<td><strong>Predicted transporter (DUF2162)</strong><br>DUF2162</td>
+<td><strong>Predicted transporter (DUF2162)</strong><br>DUF2162<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">154</td><td class="num">0</td>
 <td class="num">140</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF20195"><td><a href="../families/PF20195.html">PF20195</a></td>
-<td><strong>Phage tail protein N-terminal domain</strong><br>DUF6558</td>
+<td><strong>Phage tail protein N-terminal domain</strong><br>DUF6558<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">146</td><td class="num">0</td>
 <td class="num">66</td><td>ProteinTraitsMech: 5; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09890"><td><a href="../families/PF09890.html">PF09890</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2117)</strong><br>DUF2117</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2117)</strong><br>DUF2117<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">143</td><td class="num">0</td>
 <td class="num">128</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF23984"><td><a href="../families/PF23984.html">PF23984</a></td>
-<td><strong>Pam3 gp33-like protein</strong><br>DUF7307</td>
+<td><strong>Pam3 gp33-like protein</strong><br>DUF7307<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">143</td><td class="num">0</td>
 <td class="num">50</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09971"><td><a href="../families/PF09971.html">PF09971</a></td>
-<td><strong>Predicted membrane protein (DUF2206)</strong><br>DUF2206</td>
+<td><strong>Predicted membrane protein (DUF2206)</strong><br>DUF2206<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">141</td><td class="num">0</td>
 <td class="num">124</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF10039"><td><a href="../families/PF10039.html">PF10039</a></td>
-<td><strong>Predicted integral membrane protein (DUF2275)</strong><br>DUF2275</td>
+<td><strong>Predicted integral membrane protein (DUF2275)</strong><br>DUF2275<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">136</td><td class="num">0</td>
 <td class="num">102</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF16825"><td><a href="../families/PF16825.html">PF16825</a></td>
-<td><strong>IGP family C-type lectin domain</strong><br>DUF5075</td>
+<td><strong>IGP family C-type lectin domain</strong><br>DUF5075<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">134</td><td class="num">0</td>
 <td class="num">128</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09884"><td><a href="../families/PF09884.html">PF09884</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2111)</strong><br>DUF2111</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2111)</strong><br>DUF2111<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">132</td><td class="num">0</td>
 <td class="num">119</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09897"><td><a href="../families/PF09897.html">PF09897</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2124)</strong><br>DUF2124</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2124)</strong><br>DUF2124<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">121</td><td class="num">1</td>
 <td class="num">110</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF03112"><td><a href="../families/PF03112.html">PF03112</a></td>
-<td><strong>Uncharacterized protein family (ORF7) DUF</strong><br>DUF244</td>
+<td><strong>Uncharacterized protein family (ORF7) DUF</strong><br>DUF244<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">118</td><td class="num">0</td>
 <td class="num">78</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF22243"><td><a href="../families/PF22243.html">PF22243</a></td>
-<td><strong>DUF5018-related</strong><br>DUF5018-rel</td>
+<td><strong>DUF5018-related</strong><br>DUF5018-rel<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">117</td><td class="num">2</td>
 <td class="num">81</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF10083"><td><a href="../families/PF10083.html">PF10083</a></td>
-<td><strong>Uncharacterized protein conserved in bacteria (DUF2321)</strong><br>DUF2321</td>
+<td><strong>Uncharacterized protein conserved in bacteria (DUF2321)</strong><br>DUF2321<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">116</td><td class="num">0</td>
 <td class="num">80</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09959"><td><a href="../families/PF09959.html">PF09959</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2193)</strong><br>DUF2193</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2193)</strong><br>DUF2193<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">115</td><td class="num">0</td>
 <td class="num">100</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF03434"><td><a href="../families/PF03434.html">PF03434</a></td>
-<td><strong>DUF276</strong><br>DUF276</td>
+<td><strong>DUF276</strong><br>DUF276<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">114</td><td class="num">0</td>
 <td class="num">67</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF26416"><td><a href="../families/PF26416.html">PF26416</a></td>
-<td><strong>Putative primase C-terminal domain</strong><br>DUF8111</td>
+<td><strong>Putative primase C-terminal domain</strong><br>DUF8111<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">114</td><td class="num">0</td>
 <td class="num">108</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09974"><td><a href="../families/PF09974.html">PF09974</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2209)</strong><br>DUF2209</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2209)</strong><br>DUF2209<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">111</td><td class="num">0</td>
 <td class="num">103</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09889"><td><a href="../families/PF09889.html">PF09889</a></td>
-<td><strong>Probable treble clef</strong><br>DUF2116</td>
+<td><strong>Probable treble clef</strong><br>DUF2116<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">106</td><td class="num">0</td>
 <td class="num">89</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09840"><td><a href="../families/PF09840.html">PF09840</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2067)</strong><br>DUF2067</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2067)</strong><br>DUF2067<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">96</td><td class="num">0</td>
 <td class="num">92</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF12182"><td><a href="../families/PF12182.html">PF12182</a></td>
-<td><strong>Bacterial lipoprotein</strong><br>DUF3642</td>
+<td><strong>Bacterial lipoprotein</strong><br>DUF3642<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">87</td><td class="num">2</td>
 <td class="num">45</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09892"><td><a href="../families/PF09892.html">PF09892</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2119)</strong><br>DUF2119</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2119)</strong><br>DUF2119<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">83</td><td class="num">0</td>
 <td class="num">74</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09895"><td><a href="../families/PF09895.html">PF09895</a></td>
-<td><strong>RecB-family nuclease (DUF2122)</strong><br>DUF2122</td>
+<td><strong>RecB-family nuclease (DUF2122)</strong><br>DUF2122<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">83</td><td class="num">0</td>
 <td class="num">81</td><td>ProteinTraitsMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF25902"><td><a href="../families/PF25902.html">PF25902</a></td>
-<td><strong>DUF7961 N-terminal domain</strong><br>DUF7961_N</td>
+<td><strong>DUF7961 N-terminal domain</strong><br>DUF7961_N<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">83</td><td class="num">0</td>
 <td class="num">75</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09961"><td><a href="../families/PF09961.html">PF09961</a></td>
-<td><strong>Uncharacterized protein conserved in bacteria (DUF2195)</strong><br>DUF2195</td>
+<td><strong>Uncharacterized protein conserved in bacteria (DUF2195)</strong><br>DUF2195<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">82</td><td class="num">0</td>
 <td class="num">52</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF25903"><td><a href="../families/PF25903.html">PF25903</a></td>
-<td><strong>DUF7961 C-terminal domain</strong><br>DUF7961_C</td>
+<td><strong>DUF7961 C-terminal domain</strong><br>DUF7961_C<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">82</td><td class="num">0</td>
 <td class="num">73</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09958"><td><a href="../families/PF09958.html">PF09958</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2192)</strong><br>DUF2192</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2192)</strong><br>DUF2192<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">81</td><td class="num">0</td>
 <td class="num">80</td><td>ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09870"><td><a href="../families/PF09870.html">PF09870</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2097)</strong><br>DUF2097</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2097)</strong><br>DUF2097<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">75</td><td class="num">0</td>
 <td class="num">67</td><td>ProteinTraitsMech: 1; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09891"><td><a href="../families/PF09891.html">PF09891</a></td>
-<td><strong>Uncharacterized protein conserved in archaea (DUF2118)</strong><br>DUF2118</td>
+<td><strong>Uncharacterized protein conserved in archaea (DUF2118)</strong><br>DUF2118<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">75</td><td class="num">1</td>
 <td class="num">70</td><td>ProteinTraitsMech: 2; ProteinTraitsMech trait record</td>
 <td>SEEDED</td></tr><tr id="PF09874"><td><a href="../families/PF09874.html">PF09874</a></td>
-<td><strong>Predicted membrane protein (DUF2101)</strong><br>DUF2101</td>
+<td><strong>Predicted membrane protein (DUF2101)</strong><br>DUF2101<span class=mech-content-strip role=img aria-labelledby=fv3><span>−Ref</span><span data-state=present>+IPR</span><span>−Ex</span></span></td>
 <td>KNOWN HISTORICAL DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">69</td><td class="num">0</td>
 <td class="num">64</td><td>ProteinTraitsMech trait record</td>
@@ -306,7 +311,7 @@ Page 7 of 8.</p>
 <span id="family-page"></span><button id="next-families" type="button" aria-label="Next page">Next</button>
 </div><nav id="static-pagination" class="pagination" aria-label="Catalogue pages"><a href="../category/known_historical_duf.html" aria-label="Catalogue page 1">1</a><a href="../category/known_historical_duf-2.html" aria-label="Catalogue page 2">2</a><a href="../category/known_historical_duf-3.html" aria-label="Catalogue page 3">3</a><a href="../category/known_historical_duf-4.html" aria-label="Catalogue page 4">4</a><a href="../category/known_historical_duf-5.html" aria-label="Catalogue page 5">5</a><a href="../category/known_historical_duf-6.html" aria-label="Catalogue page 6">6</a><a href="../category/known_historical_duf-7.html" aria-label="Catalogue page 7" aria-current=page>7</a><a href="../category/known_historical_duf-8.html" aria-label="Catalogue page 8">8</a></nav>
 </div></div></section></main><footer>
-<p>Site build <code>4a2beab269955c1d</code>. <a href="https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json">Corpus source e196664d3b49</a><br>cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10</p>
+<p>Site build <code>65029bf49c08f8ef</code>. <a href="https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json">Corpus source e196664d3b49</a><br>cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10</p>
 <p>Project data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
 Code: <a href="https://github.com/CultureBotAI/DUFMech/blob/main/LICENSE-CODE">BSD 3-Clause</a>.
 Redistributed source material retains its applicable third-party terms.

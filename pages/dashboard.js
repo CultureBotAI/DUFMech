@@ -30,10 +30,14 @@
     const characterization = byId('characterization-filter');
     const curation = byId('curation-filter');
     const sort = byId('family-sort');
+    let contentFilters = [];
+    const declaredKeys = (catalogue.dataset.contentKeys || '').split(' ').filter(Boolean);
+    let unavailableSelection = false;
     const tbody = byId('family-table').querySelector('tbody');
     const size = 50;
     let page = initialPage;
     let rows;
+    let facets;
 
     const textCell = (tr, value, className = '') => {
       const td = document.createElement('td');
@@ -52,7 +56,9 @@
       textCell(tr, '').append(a);
       const label = document.createElement('strong');
       label.textContent = row.name || row.short_name || row.pfam_id;
-      textCell(tr, '').append(label, document.createElement('br'), row.short_name);
+      const identity = textCell(tr, '');
+      identity.append(label, document.createElement('br'), row.short_name);
+      if (facets) identity.insertAdjacentHTML('beforeend', facets.strip(row.content));
       textCell(tr, human(row.unknown_status));
       textCell(tr, human(row.characterization_status || 'UNSCORED'));
       textCell(tr, row.characterization_status ?
@@ -69,19 +75,31 @@
 
     function restore() {
       const params = new URLSearchParams(location.search);
+      unavailableSelection = !facets && declaredKeys.some(key =>
+        ['present', 'missing', 'unassessed', 'inapplicable'].includes(params.get('content-' + key)));
       query.value = params.get('q') || '';
       syncSearchBars(query.value);
       seed.value = allowed(seed, params.has('seed') ? params.get('seed') : category, '');
       characterization.value = allowed(characterization, params.get('characterization') || '', '');
       if (curation) curation.value = allowed(curation, params.get('curation') || '', '');
+      for (const filter of contentFilters) {
+        const wanted = params.get('content-' + filter.dataset.contentFilter);
+        const label = {unassessed: 'Not assessed', inapplicable: 'Inapplicable'}[wanted];
+        if (typeof label === 'string' && ![...filter.options].some(option => option.value === wanted)) {
+          // Keep a bookmarked cohort selected even when its count has since fallen to zero.
+          filter.add(new Option(label + ' (0)', wanted));
+        }
+        filter.value = allowed(filter, wanted, '');
+      }
       sort.value = allowed(sort, params.get('sort') || 'proteins-desc', 'proteins-desc');
       const requested = Number(params.get('page') || initialPage);
       page = Number.isSafeInteger(requested) && requested > 0 ? requested : 1;
       render();
     }
 
-    function writeState() {
+    function writeState(clearContent = false) {
       const url = new URL(location.href);
+      if (clearContent) for (const key of declaredKeys) url.searchParams.delete('content-' + key);
       const state = {
         q: query.value,
         seed: seed.value,
@@ -90,6 +108,7 @@
         sort: sort.value,
         page: String(page),
       };
+      for (const filter of contentFilters) state['content-' + filter.dataset.contentFilter] = filter.value;
       for (const [key, value] of Object.entries(state)) {
         if (value || key === 'seed') url.searchParams.set(key, value);
         else url.searchParams.delete(key);
@@ -99,10 +118,21 @@
     }
 
     function render() {
+      if (unavailableSelection) {
+        tbody.replaceChildren();
+        byId('family-count').textContent = 'Results unavailable for the selected record content. Reset filters to browse.';
+        byId('family-empty').hidden = true;
+        byId('family-page').textContent = '';
+        byId('previous-families').disabled = byId('next-families').disabled = true;
+        return;
+      }
       const term = query.value.trim().toLowerCase();
+      const selection = Object.fromEntries(contentFilters.map(filter => [filter.dataset.contentFilter, filter.value]));
+      const matchesContent = facets && facets.matching(selection);
       const matches = rows.filter(row => (!seed.value || row.unknown_status === seed.value) &&
         (!characterization.value || (row.characterization_status || 'UNSCORED') === characterization.value) &&
         (!curation || !curation.value || row.curation_status === curation.value) &&
+        (!matchesContent || matchesContent(row.content)) &&
         [row.pfam_id, row.short_name, row.name, row.interpro_id].join(' ').toLowerCase().includes(term));
       const [key, order] = sort.value.split('-');
       const direction = order === 'desc' ? -1 : 1;
@@ -154,6 +184,23 @@
           location.replace(root + 'families/' + legacyId + '.html');
           return;
         }
+        const contentControls = byId('family-content-controls');
+        try {
+          const profile = payload.content_profile;
+          const candidate = window.MechContentFacets.create(profile);
+          if (!contentControls || profile.features.length !== declaredKeys.length ||
+              !profile.features.every((feature, i) => feature.key === declaredKeys[i])) {
+            throw new Error('Incomplete family content profile');
+          }
+          const totals = candidate.counts(rows.map(row => row.content));
+          contentControls.innerHTML = candidate.controls(totals);
+          contentFilters = [...contentControls.querySelectorAll('select[data-content-filter]')];
+          facets = candidate;
+        } catch (_) {
+          facets = null;
+          contentFilters = [];
+          if (contentControls) contentControls.textContent = 'Record content filters are unavailable.';
+        }
         restore();
         byId('family-controls').hidden = false;
         byId('family-pagination').hidden = false;
@@ -192,14 +239,16 @@
             catalogue.scrollIntoView({behavior: 'smooth'});
           });
         });
-        [seed, characterization, curation, sort].filter(Boolean).forEach(control => control.addEventListener('change', () => {
+        [seed, characterization, curation, sort, ...contentFilters].filter(Boolean).forEach(control => control.addEventListener('change', () => {
           page = 1; render(); writeState();
         }));
         byId('reset-families').addEventListener('click', () => {
           query.value = ''; syncSearchBars('');
           seed.value = category; characterization.value = '';
           if (curation) curation.value = '';
-          sort.value = 'proteins-desc'; page = 1; render(); writeState(); query.focus();
+          for (const filter of contentFilters) filter.value = '';
+          unavailableSelection = false;
+          sort.value = 'proteins-desc'; page = 1; render(); writeState(true); query.focus();
         });
         byId('previous-families').addEventListener('click', () => { page--; render(); writeState(); });
         byId('next-families').addEventListener('click', () => { page++; render(); writeState(); });

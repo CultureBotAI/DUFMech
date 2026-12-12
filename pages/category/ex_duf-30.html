@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EX DUF | DUFMech</title><link rel="icon" href="data:,">
 <script src="../theme.js"></script><link rel="stylesheet" href="../style.css">
-<script src="../dashboard.js" defer></script></head><body>
+<link rel="stylesheet" href="../record-facets.css"><script src="../record-facets.js" defer></script><script src="../dashboard.js" defer></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a><header>
 <a class="brand" href="../index.html">DUFMech</a>
 <nav aria-label="Project navigation"><a href="../index.html#families">Browse families</a>
@@ -18,7 +18,8 @@
 <option value="system">System</option><option value="light">Light</option>
 <option value="dark">Dark</option></select></label></header>
 <main id="main"><h1>EX DUF</h1><p><a href="../categories.html">All categories</a></p><section id="families" class="section" data-catalogue data-root="../"
-data-category="EX_DUF" data-page="30">
+data-category="EX_DUF" data-page="30"
+data-content-keys="citation interpro example">
 <h2>Families</h2><p><a href="../index.json" download>Download the complete family index (JSON)</a></p>
 <div class="browse-layout">
 <aside class="facet-sidebar" aria-label="Catalogue filters">
@@ -30,6 +31,8 @@ data-category="EX_DUF" data-page="30">
 <option value="UNSCORED">UNSCORED</option></select></label>
 <label>Curation status <select id="curation-filter"><option value="">All curation statuses</option>
 <option value="IN_PROGRESS">IN PROGRESS</option><option value="SEEDED">SEEDED</option></select></label>
+<div id="family-content-controls"></div>
+<p>Record-content counts cover all 8,296 catalogue families.</p>
 <label>Sort by <select id="family-sort"><option value="proteins-desc">Proteins: high to low</option><option value="proteins-asc">Proteins: low to high</option><option value="pfam_id-asc">Pfam accession</option><option value="name-asc">Family name: A to Z</option><option value="structures-desc">Structures: high to low</option></select></label>
 <button id="reset-families" type="button">Clear search and filters</button></form>
 <div class="static-facets"><h3>Seed categories</h3><ul>
@@ -44,258 +47,260 @@ data-category="EX_DUF" data-page="30">
 Page 30 of 36.</p>
 <p id="catalogue-error" role="alert" hidden></p>
 <noscript><p>All families are available through the numbered catalogue pages and JSON download.</p></noscript>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Family catalogue">
+<div class="mech-content-legend"><p>Ref = Citation in description · IPR = Integrated InterPro entry · Ex = Cross-Mech example</p><p>+ Recorded · − Not recorded · ? Not assessed · / Inapplicable</p></div>
+<p>Cross-Mech examples are linked records beyond the family's own ProteinTraitsMech identifier.</p>
+<span id=fv0 hidden>Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded</span><span id=fv1 hidden>Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed</span><span id=fv2 hidden>Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed</span><div class="table-wrap" tabindex="0" role="region" aria-label="Family catalogue">
 <table id="family-table"><thead><tr><th scope="col">Pfam</th><th scope="col">Family</th>
 <th scope="col">Seed status</th><th scope="col">Characterization</th><th scope="col">Evidence counts</th>
 <th scope="col">Proteins</th><th scope="col">Structures</th><th scope="col">AlphaFold</th>
 <th scope="col">Other Mechs</th><th scope="col">Curation status</th></tr></thead>
 <tbody><tr id="PF14203"><td><a href="../families/PF14203.html">PF14203</a></td>
-<td><strong>Putative transposon-transfer assisting protein</strong><br>TTRAP</td>
+<td><strong>Putative transposon-transfer assisting protein</strong><br>TTRAP<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">567</td><td class="num">1</td>
 <td class="num">353</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF03750"><td><a href="../families/PF03750.html">PF03750</a></td>
-<td><strong>Csm2 Type III-A</strong><br>Csm2_III-A</td>
+<td><strong>Csm2 Type III-A</strong><br>Csm2_III-A<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">564</td><td class="num">48</td>
 <td class="num">432</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF04126"><td><a href="../families/PF04126.html">PF04126</a></td>
-<td><strong>Cyclophilin-like</strong><br>Cyclophil_like</td>
+<td><strong>Cyclophilin-like</strong><br>Cyclophil_like<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">564</td><td class="num">3</td>
 <td class="num">389</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF19286"><td><a href="../families/PF19286.html">PF19286</a></td>
-<td><strong>Zinc finger SWIM domain-containing protein 1/3, C-terminal</strong><br>ZSWIM1-3_C</td>
+<td><strong>Zinc finger SWIM domain-containing protein 1/3, C-terminal</strong><br>ZSWIM1-3_C<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">564</td><td class="num">0</td>
 <td class="num">494</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF14297"><td><a href="../families/PF14297.html">PF14297</a></td>
-<td><strong>Lin1244/Lin1753-like, N-terminal</strong><br>Lin1244_N</td>
+<td><strong>Lin1244/Lin1753-like, N-terminal</strong><br>Lin1244_N<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">559</td><td class="num">0</td>
 <td class="num">368</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF17255"><td><a href="../families/PF17255.html">PF17255</a></td>
-<td><strong>EbsA-like protein</strong><br>EbsA</td>
+<td><strong>EbsA-like protein</strong><br>EbsA<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">559</td><td class="num">0</td>
 <td class="num">371</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF07754"><td><a href="../families/PF07754.html">PF07754</a></td>
-<td><strong>Ribosomal protein aS21</strong><br>Ribosomal_aS21</td>
+<td><strong>Ribosomal protein aS21</strong><br>Ribosomal_aS21<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">557</td><td class="num">33</td>
 <td class="num">526</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF15162"><td><a href="../families/PF15162.html">PF15162</a></td>
-<td><strong>Protein SPO16 homolog</strong><br>SCRE</td>
+<td><strong>Protein SPO16 homolog</strong><br>SCRE<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">556</td><td class="num">0</td>
 <td class="num">485</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF17541"><td><a href="../families/PF17541.html">PF17541</a></td>
-<td><strong>Type VI secretion system TssC/VipB, central domain</strong><br>TssC</td>
+<td><strong>Type VI secretion system TssC/VipB, central domain</strong><br>TssC<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">555</td><td class="num">0</td>
 <td class="num">370</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF04634"><td><a href="../families/PF04634.html">PF04634</a></td>
-<td><strong>Immunity protein YezG-like</strong><br>YezG-like</td>
+<td><strong>Immunity protein YezG-like</strong><br>YezG-like<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">545</td><td class="num">4</td>
 <td class="num">343</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF10340"><td><a href="../families/PF10340.html">PF10340</a></td>
-<td><strong>Steryl acetyl hydrolase</strong><br>Say1_Mug180</td>
+<td><strong>Steryl acetyl hydrolase</strong><br>Say1_Mug180<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">545</td><td class="num">0</td>
 <td class="num">456</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF17232"><td><a href="../families/PF17232.html">PF17232</a></td>
-<td><strong>Elicitor peptide 1-7</strong><br>Pep1_7</td>
+<td><strong>Elicitor peptide 1-7</strong><br>Pep1_7<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">544</td><td class="num">0</td>
 <td class="num">425</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF17664"><td><a href="../families/PF17664.html">PF17664</a></td>
-<td><strong>Cilia- and flagella-associated protein HOATZ-like</strong><br>HOATZ-like</td>
+<td><strong>Cilia- and flagella-associated protein HOATZ-like</strong><br>HOATZ-like<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">543</td><td class="num">0</td>
 <td class="num">455</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF16162"><td><a href="../families/PF16162.html">PF16162</a></td>
-<td><strong>Kiwa protein KwaB-like</strong><br>KwaB</td>
+<td><strong>Kiwa protein KwaB-like</strong><br>KwaB<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">539</td><td class="num">4</td>
 <td class="num">348</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF10832"><td><a href="../families/PF10832.html">PF10832</a></td>
-<td><strong>YhfG</strong><br>YhfG</td>
+<td><strong>YhfG</strong><br>YhfG<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">537</td><td class="num">3</td>
 <td class="num">293</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF02408"><td><a href="../families/PF02408.html">PF02408</a></td>
-<td><strong>CUB-like domain</strong><br>CUB_2</td>
+<td><strong>CUB-like domain</strong><br>CUB_2<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">536</td><td class="num">0</td>
 <td class="num">523</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF17555"><td><a href="../families/PF17555.html">PF17555</a></td>
-<td><strong>Type VI secretion system, TssN</strong><br>TssN</td>
+<td><strong>Type VI secretion system, TssN</strong><br>TssN<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">536</td><td class="num">0</td>
 <td class="num">345</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF20016"><td><a href="../families/PF20016.html">PF20016</a></td>
-<td><strong>Thoeris protein ThsA, Macro domain</strong><br>ThsA_Macro</td>
+<td><strong>Thoeris protein ThsA, Macro domain</strong><br>ThsA_Macro<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">534</td><td class="num">5</td>
 <td class="num">310</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF14236"><td><a href="../families/PF14236.html">PF14236</a></td>
-<td><strong>Druantia protein DruA</strong><br>DruA</td>
+<td><strong>Druantia protein DruA</strong><br>DruA<span class=mech-content-strip role=img aria-labelledby=fv0><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=present>+Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">531</td><td class="num">0</td>
 <td class="num">371</td><td>TraitMech: 2; not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF05449"><td><a href="../families/PF05449.html">PF05449</a></td>
-<td><strong>Putative 3TM holin, Phage_holin_3</strong><br>Phage_holin_3_7</td>
+<td><strong>Putative 3TM holin, Phage_holin_3</strong><br>Phage_holin_3_7<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">527</td><td class="num">0</td>
 <td class="num">264</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF12141"><td><a href="../families/PF12141.html">PF12141</a></td>
-<td><strong>Beta-mannosyltransferases</strong><br>BMT</td>
+<td><strong>Beta-mannosyltransferases</strong><br>BMT<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">525</td><td class="num">0</td>
 <td class="num">429</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF12486"><td><a href="../families/PF12486.html">PF12486</a></td>
-<td><strong>Type VI secretion system, EvfB, or VasL</strong><br>VasL</td>
+<td><strong>Type VI secretion system, EvfB, or VasL</strong><br>VasL<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">524</td><td class="num">0</td>
 <td class="num">274</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF11854"><td><a href="../families/PF11854.html">PF11854</a></td>
-<td><strong>Putative outer membrane beta-barrel porin, MtrB/PioB</strong><br>MtrB_PioB</td>
+<td><strong>Putative outer membrane beta-barrel porin, MtrB/PioB</strong><br>MtrB_PioB<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">523</td><td class="num">1</td>
 <td class="num">311</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF23926"><td><a href="../families/PF23926.html">PF23926</a></td>
-<td><strong>LtfC-like, beta-sandwich domain</strong><br>LtfC</td>
+<td><strong>LtfC-like, beta-sandwich domain</strong><br>LtfC<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">522</td><td class="num">7</td>
 <td class="num">59</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF07585"><td><a href="../families/PF07585.html">PF07585</a></td>
-<td><strong>Putative beta barrel porin-7 (BBP7)</strong><br>BBP7</td>
+<td><strong>Putative beta barrel porin-7 (BBP7)</strong><br>BBP7<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">520</td><td class="num">0</td>
 <td class="num">440</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF10957"><td><a href="../families/PF10957.html">PF10957</a></td>
-<td><strong>Sporulation protein Cse60</strong><br>Spore_Cse60</td>
+<td><strong>Sporulation protein Cse60</strong><br>Spore_Cse60<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">519</td><td class="num">0</td>
 <td class="num">298</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF10868"><td><a href="../families/PF10868.html">PF10868</a></td>
-<td><strong>Cysteine-rich antifungal protein 2, defensin-like</strong><br>Defensin_like</td>
+<td><strong>Cysteine-rich antifungal protein 2, defensin-like</strong><br>Defensin_like<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">515</td><td class="num">0</td>
 <td class="num">413</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF10910"><td><a href="../families/PF10910.html">PF10910</a></td>
-<td><strong>Phage gene 29 protein family</strong><br>Phage_gene29</td>
+<td><strong>Phage gene 29 protein family</strong><br>Phage_gene29<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">510</td><td class="num">0</td>
 <td class="num">93</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF15137"><td><a href="../families/PF15137.html">PF15137</a></td>
-<td><strong>Exosomal polycystin 1 interacting protein</strong><br>ECPIP</td>
+<td><strong>Exosomal polycystin 1 interacting protein</strong><br>ECPIP<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">509</td><td class="num">0</td>
 <td class="num">442</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF10766"><td><a href="../families/PF10766.html">PF10766</a></td>
-<td><strong>Multidrug efflux pump-associated protein AcrZ</strong><br>AcrZ</td>
+<td><strong>Multidrug efflux pump-associated protein AcrZ</strong><br>AcrZ<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">508</td><td class="num">9</td>
 <td class="num">332</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF01950"><td><a href="../families/PF01950.html">PF01950</a></td>
-<td><strong>Fructose-1,6-bisphosphatase</strong><br>FBPase_3</td>
+<td><strong>Fructose-1,6-bisphosphatase</strong><br>FBPase_3<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">507</td><td class="num">8</td>
 <td class="num">440</td><td>not covered by the cross-Mech scan</td>
 <td>IN PROGRESS</td></tr><tr id="PF16411"><td><a href="../families/PF16411.html">PF16411</a></td>
-<td><strong>SusF/SusE starch specific CBMs</strong><br>SusF_SusE</td>
+<td><strong>SusF/SusE starch specific CBMs</strong><br>SusF_SusE<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">498</td><td class="num">3</td>
 <td class="num">345</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF17742"><td><a href="../families/PF17742.html">PF17742</a></td>
-<td><strong>Fibronectin type III domain-containing protein 10</strong><br>Fndc10</td>
+<td><strong>Fibronectin type III domain-containing protein 10</strong><br>Fndc10<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">493</td><td class="num">0</td>
 <td class="num">425</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF11645"><td><a href="../families/PF11645.html">PF11645</a></td>
-<td><strong>PD-(D/E)XK endonuclease</strong><br>PDDEXK_5</td>
+<td><strong>PD-(D/E)XK endonuclease</strong><br>PDDEXK_5<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">492</td><td class="num">1</td>
 <td class="num">338</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF12528"><td><a href="../families/PF12528.html">PF12528</a></td>
-<td><strong>Type II secretion prepilin peptidase dependent protein C</strong><br>T2SSppdC</td>
+<td><strong>Type II secretion prepilin peptidase dependent protein C</strong><br>T2SSppdC<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">490</td><td class="num">0</td>
 <td class="num">297</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF09936"><td><a href="../families/PF09936.html">PF09936</a></td>
-<td><strong>SAM-dependent RNA methyltransferase</strong><br>Methyltrn_RNA_4</td>
+<td><strong>SAM-dependent RNA methyltransferase</strong><br>Methyltrn_RNA_4<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">484</td><td class="num">3</td>
 <td class="num">385</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF15773"><td><a href="../families/PF15773.html">PF15773</a></td>
-<td><strong>Dynein axonemal-associated protein 1</strong><br>DAAP1</td>
+<td><strong>Dynein axonemal-associated protein 1</strong><br>DAAP1<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">483</td><td class="num">0</td>
 <td class="num">309</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF01732"><td><a href="../families/PF01732.html">PF01732</a></td>
-<td><strong>Mycoplasma immunoglobulin protease</strong><br>Myco_protease</td>
+<td><strong>Mycoplasma immunoglobulin protease</strong><br>Myco_protease<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">480</td><td class="num">1</td>
 <td class="num">346</td><td>not covered by the cross-Mech scan</td>
 <td>IN PROGRESS</td></tr><tr id="PF15073"><td><a href="../families/PF15073.html">PF15073</a></td>
-<td><strong>Spermatogenesis-associated protein 48</strong><br>SPATA48</td>
+<td><strong>Spermatogenesis-associated protein 48</strong><br>SPATA48<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">477</td><td class="num">4</td>
 <td class="num">406</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF07102"><td><a href="../families/PF07102.html">PF07102</a></td>
-<td><strong>Putative nuclease YbcO</strong><br>YbcO</td>
+<td><strong>Putative nuclease YbcO</strong><br>YbcO<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">476</td><td class="num">1</td>
 <td class="num">247</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF04038"><td><a href="../families/PF04038.html">PF04038</a></td>
-<td><strong>Dihydroneopterin aldolase</strong><br>DHNA</td>
+<td><strong>Dihydroneopterin aldolase</strong><br>DHNA<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">475</td><td class="num">3</td>
 <td class="num">443</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF11889"><td><a href="../families/PF11889.html">PF11889</a></td>
-<td><strong>Capsid protein C, pestivirus</strong><br>Capsid_pestivir</td>
+<td><strong>Capsid protein C, pestivirus</strong><br>Capsid_pestivir<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">475</td><td class="num">0</td>
 <td class="num">25</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF13072"><td><a href="../families/PF13072.html">PF13072</a></td>
-<td><strong>Mother cell inhibitor of FtsZ</strong><br>MciZ</td>
+<td><strong>Mother cell inhibitor of FtsZ</strong><br>MciZ<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">471</td><td class="num">2</td>
 <td class="num">273</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF16216"><td><a href="../families/PF16216.html">PF16216</a></td>
-<td><strong>GxGYxYP_N 1st domain</strong><br>GxGYxYP_N</td>
+<td><strong>GxGYxYP_N 1st domain</strong><br>GxGYxYP_N<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">470</td><td class="num">1</td>
 <td class="num">311</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF15828"><td><a href="../families/PF15828.html">PF15828</a></td>
-<td><strong>Required for drug-induced death protein 1</strong><br>RDD1</td>
+<td><strong>Required for drug-induced death protein 1</strong><br>RDD1<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">469</td><td class="num">0</td>
 <td class="num">388</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF23859"><td><a href="../families/PF23859.html">PF23859</a></td>
-<td><strong>DeoxyPurine in DNA protein A</strong><br>DpdA</td>
+<td><strong>DeoxyPurine in DNA protein A</strong><br>DpdA<span class=mech-content-strip role=img aria-labelledby=fv2><span>−Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">468</td><td class="num">0</td>
 <td class="num">270</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF10960"><td><a href="../families/PF10960.html">PF10960</a></td>
-<td><strong>BhlA holin family</strong><br>Holin_BhlA</td>
+<td><strong>BhlA holin family</strong><br>Holin_BhlA<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">464</td><td class="num">0</td>
 <td class="num">280</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF04301"><td><a href="../families/PF04301.html">PF04301</a></td>
-<td><strong>Pimeloyl-ACP methyl esterase BioG</strong><br>BioG</td>
+<td><strong>Pimeloyl-ACP methyl esterase BioG</strong><br>BioG<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">460</td><td class="num">2</td>
 <td class="num">323</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF07037"><td><a href="../families/PF07037.html">PF07037</a></td>
-<td><strong>Transcription regulator YfeC-like</strong><br>YfeC-like</td>
+<td><strong>Transcription regulator YfeC-like</strong><br>YfeC-like<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">459</td><td class="num">0</td>
 <td class="num">286</td><td>not covered by the cross-Mech scan</td>
 <td>SEEDED</td></tr><tr id="PF17819"><td><a href="../families/PF17819.html">PF17819</a></td>
-<td><strong>Testis-specific expressed protein 55</strong><br>Tex55</td>
+<td><strong>Testis-specific expressed protein 55</strong><br>Tex55<span class=mech-content-strip role=img aria-labelledby=fv1><span data-state=present>+Ref</span><span data-state=present>+IPR</span><span data-state=unassessed>?Ex</span></span></td>
 <td>EX DUF</td><td>UNSCORED</td><td>Not scored</td>
 <td class="num">459</td><td class="num">0</td>
 <td class="num">378</td><td>not covered by the cross-Mech scan</td>
@@ -306,7 +311,7 @@ Page 30 of 36.</p>
 <span id="family-page"></span><button id="next-families" type="button" aria-label="Next page">Next</button>
 </div><nav id="static-pagination" class="pagination" aria-label="Catalogue pages"><a href="../category/ex_duf.html" aria-label="Catalogue page 1">1</a><a href="../category/ex_duf-2.html" aria-label="Catalogue page 2">2</a><a href="../category/ex_duf-3.html" aria-label="Catalogue page 3">3</a><a href="../category/ex_duf-4.html" aria-label="Catalogue page 4">4</a><a href="../category/ex_duf-5.html" aria-label="Catalogue page 5">5</a><a href="../category/ex_duf-6.html" aria-label="Catalogue page 6">6</a><a href="../category/ex_duf-7.html" aria-label="Catalogue page 7">7</a><a href="../category/ex_duf-8.html" aria-label="Catalogue page 8">8</a><a href="../category/ex_duf-9.html" aria-label="Catalogue page 9">9</a><a href="../category/ex_duf-10.html" aria-label="Catalogue page 10">10</a><a href="../category/ex_duf-11.html" aria-label="Catalogue page 11">11</a><a href="../category/ex_duf-12.html" aria-label="Catalogue page 12">12</a><a href="../category/ex_duf-13.html" aria-label="Catalogue page 13">13</a><a href="../category/ex_duf-14.html" aria-label="Catalogue page 14">14</a><a href="../category/ex_duf-15.html" aria-label="Catalogue page 15">15</a><a href="../category/ex_duf-16.html" aria-label="Catalogue page 16">16</a><a href="../category/ex_duf-17.html" aria-label="Catalogue page 17">17</a><a href="../category/ex_duf-18.html" aria-label="Catalogue page 18">18</a><a href="../category/ex_duf-19.html" aria-label="Catalogue page 19">19</a><a href="../category/ex_duf-20.html" aria-label="Catalogue page 20">20</a><a href="../category/ex_duf-21.html" aria-label="Catalogue page 21">21</a><a href="../category/ex_duf-22.html" aria-label="Catalogue page 22">22</a><a href="../category/ex_duf-23.html" aria-label="Catalogue page 23">23</a><a href="../category/ex_duf-24.html" aria-label="Catalogue page 24">24</a><a href="../category/ex_duf-25.html" aria-label="Catalogue page 25">25</a><a href="../category/ex_duf-26.html" aria-label="Catalogue page 26">26</a><a href="../category/ex_duf-27.html" aria-label="Catalogue page 27">27</a><a href="../category/ex_duf-28.html" aria-label="Catalogue page 28">28</a><a href="../category/ex_duf-29.html" aria-label="Catalogue page 29">29</a><a href="../category/ex_duf-30.html" aria-label="Catalogue page 30" aria-current=page>30</a><a href="../category/ex_duf-31.html" aria-label="Catalogue page 31">31</a><a href="../category/ex_duf-32.html" aria-label="Catalogue page 32">32</a><a href="../category/ex_duf-33.html" aria-label="Catalogue page 33">33</a><a href="../category/ex_duf-34.html" aria-label="Catalogue page 34">34</a><a href="../category/ex_duf-35.html" aria-label="Catalogue page 35">35</a><a href="../category/ex_duf-36.html" aria-label="Catalogue page 36">36</a></nav>
 </div></div></section></main><footer>
-<p>Site build <code>4a2beab269955c1d</code>. <a href="https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json">Corpus source e196664d3b49</a><br>cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10</p>
+<p>Site build <code>65029bf49c08f8ef</code>. <a href="https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json">Corpus source e196664d3b49</a><br>cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10</p>
 <p>Project data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
 Code: <a href="https://github.com/CultureBotAI/DUFMech/blob/main/LICENSE-CODE">BSD 3-Clause</a>.
 Redistributed source material retains its applicable third-party terms.

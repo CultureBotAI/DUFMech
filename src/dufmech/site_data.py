@@ -86,19 +86,25 @@ def reference_url(reference: dict[str, Any]) -> str:
     return identifier if safe_url(identifier) else ""
 
 
+DESCRIPTION_MARKUP = re.compile(
+    r"\[cite:(PUB[0-9]+)\]|\[(pfam|interpro|swissprot):([A-Za-z0-9]+)\]"
+    r"|\bPMID:([0-9]+)\b|https?://[^\s<>\[\]]+"
+)
+
+
+def has_description_citation(description: str) -> bool:
+    return any(match[1] or match[4] for match in DESCRIPTION_MARKUP.finditer(description))
+
+
 def description_html(
     description: str, pfam: str, *, labels: dict[str, str],
     publications: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     """Escape prose and resolve recognized source markup without treating PUB as PMID."""
     publications = publications or {}
-    pattern = re.compile(
-        r"\[cite:(PUB[0-9]+)\]|\[(pfam|interpro|swissprot):([A-Za-z0-9]+)\]"
-        r"|\bPMID:([0-9]+)\b|https?://[^\s<>\[\]]+"
-    )
     chunks: list[str] = []
     start = 0
-    for match in pattern.finditer(description):
+    for match in DESCRIPTION_MARKUP.finditer(description):
         chunks.append(escape(description[start:match.start()]))
         pub, namespace, accession, pmid = match.groups()
         if pub:

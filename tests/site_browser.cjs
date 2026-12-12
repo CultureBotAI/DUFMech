@@ -48,8 +48,15 @@ after(async () => {
 });
 
 async function ready(page, relative = '/index.html') {
-  await page.goto(origin + relative);
+  await page.goto(siteURL(relative));
   await page.locator('#family-controls:not([hidden])').waitFor();
+}
+
+function siteURL(relative) {
+  if (process.env.DUFMECH_SITE_URL && relative.startsWith('/real/')) {
+    return new URL(relative.slice('/real/'.length), process.env.DUFMECH_SITE_URL).href;
+  }
+  return origin + relative;
 }
 
 async function noOverflow(page) {
@@ -59,6 +66,128 @@ async function noOverflow(page) {
 async function firstId(page) {
   return page.locator('#family-table tbody tr').first().getAttribute('id');
 }
+
+test('optional content failure preserves native family search and holds signed bookmarks', async () => {
+  const index = JSON.parse(fs.readFileSync(path.join(realSite, 'catalogue.json'), 'utf8'));
+  const id = index.rows.at(-1)[index.fields.indexOf('pfam_id')];
+  for (const failure of ['script', 'profile', 'vector']) {
+    const page = await browser.newPage();
+    if (failure === 'script') {
+      await page.route('**/record-facets.js', route => route.abort());
+    } else {
+      const broken = structuredClone(index);
+      if (failure === 'profile') broken.content_profile = null;
+      else broken.rows[0][broken.fields.indexOf('content')] = 'invalid';
+      await page.route('**/catalogue.json', route => route.fulfill({json: broken}));
+    }
+    await ready(page, '/real/index.html?q=' + id);
+    assert.equal(await firstId(page), id);
+    assert.equal(await page.locator('#catalogue-error').isVisible(), false);
+    await ready(page, '/real/index.html?content-citation=present&keep=1');
+    assert.match(await page.locator('#family-count').innerText(), /Results unavailable/);
+    assert.equal(await page.locator('#family-table tbody tr').count(), 0);
+    await page.fill('#family-query', id);
+    assert.equal(new URL(page.url()).searchParams.get('content-citation'), 'present');
+    await page.click('#reset-families');
+    assert.equal(new URL(page.url()).searchParams.has('content-citation'), false);
+    assert.equal(new URL(page.url()).searchParams.get('keep'), '1');
+    await page.fill('#family-query', id);
+    assert.equal(await firstId(page), id);
+    await page.close();
+  }
+});
+
+test('real family content counts, cards and bookmarks agree across the full catalogue', async () => {
+  const source = JSON.parse(fs.readFileSync(path.join(realSite, 'index.json'))).families;
+  const index = JSON.parse(fs.readFileSync(path.join(realSite, 'catalogue.json')));
+  const keys = ['citation', 'interpro', 'example'];
+  const states = {'+': 'present', '-': 'missing', '?': 'unassessed'};
+  const vectors = new Map();
+  for (const row of source) {
+    const citation = /\[cite:PUB\d+\]|\bPMID:\d+\b/.test(row.description.replace(/https?:\/\/[^\s<>\[\]]+/g, ' '));
+    const examples = Object.values(row.cross_mech.records_by_mech).some(n => n > 0);
+    const status = examples ? '+' : row.cross_mech.scanned ? '-' : '?';
+    vectors.set(row.pfam_id, (citation ? '+' : '-') + (/^IPR\d{6}$/.test(row.interpro_id) ? '+' : '-') + status);
+  }
+  const idColumn = index.fields.indexOf('pfam_id');
+  const vectorColumn = index.fields.indexOf('content');
+  assert.equal(index.rows.length, vectors.size);
+  for (const row of index.rows) assert.equal(row[vectorColumn], vectors.get(row[idColumn]));
+  const expectedCount = predicate => Array.from(vectors.values()).filter(predicate).length;
+
+  for (const width of [1280, 390]) {
+    const context = await browser.newContext({viewport: {width, height: 850}});
+    const page = await context.newPage();
+    await ready(page, '/real/index.html?keep=1#families');
+    const controls = page.locator('select[data-content-filter]');
+    for (const [i, key] of keys.entries()) {
+      const select = page.locator('[data-content-filter="' + key + '"]');
+      for (const [code, name] of Object.entries(states)) {
+        const expected = expectedCount(vector => vector[i] === code);
+        if (!expected) continue;
+        await select.selectOption(name);
+        assert.match(await page.locator('#family-count').innerText(), new RegExp('^' + expected.toLocaleString('en-US') + ' of '));
+        const cells = page.locator('#family-table [data-feature="' + key + '"]');
+        assert.equal(await cells.count(), Math.min(50, expected));
+        assert.deepEqual(await cells.evaluateAll(nodes => [...new Set(nodes.map(node => node.dataset.state))]), [name]);
+        const first = await firstId(page);
+        const linked = page.locator('#family-table tbody tr').first();
+        assert.equal(await linked.locator('.mech-content-strip').getAttribute('role'), 'img');
+        assert.deepEqual(await linked.locator('[data-feature]').evaluateAll(nodes => nodes.map(n => n.dataset.state)),
+          [...vectors.get(first)].map(mark => states[mark]));
+      }
+      await select.selectOption('');
+    }
+    await controls.nth(0).selectOption('present');
+    await controls.nth(2).selectOption('missing');
+    const mixed = expectedCount(vector => vector[0] === '+' && vector[2] === '-');
+    assert.ok(mixed > 0);
+    assert.match(await page.locator('#family-count').innerText(), new RegExp('^' + mixed.toLocaleString('en-US') + ' of '));
+    await page.selectOption('#family-sort', 'pfam_id-asc');
+    await page.reload();
+    await page.locator('#family-controls:not([hidden])').waitFor();
+    assert.equal(await controls.nth(2).inputValue(), 'missing');
+    assert.equal(new URL(page.url()).searchParams.get('keep'), '1');
+    const id = await firstId(page);
+    await page.locator('#family-table tbody tr').first().locator('a').click();
+    await page.waitForURL('**/families/' + id + '.html');
+    assert.ok(await page.locator('.description a').count());
+    await page.goBack();
+    await page.locator('#family-controls:not([hidden])').waitFor();
+    await page.fill('#family-query', 'missing-facet-fixture');
+    assert.equal(await page.locator('#family-empty').isVisible(), true);
+    await page.locator('#reset-families').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await controls.nth(0).inputValue(), '');
+    assert.equal(await page.locator('#family-query').evaluate(node => node === document.activeElement), true);
+    await noOverflow(page);
+    await page.locator('.mech-content-legend').scrollIntoViewIfNeeded();
+    await page.screenshot({path: path.join(screenshots, 'family-content-' + width + '.png')});
+    await ready(page, '/real/index.html?content-citation=unassessed#families');
+    assert.equal(await controls.nth(0).inputValue(), 'unassessed');
+    assert.equal(await page.locator('#family-empty').isVisible(), true);
+    assert.equal(await page.locator('#family-table tbody tr').count(), 0);
+    assert.match(await controls.nth(0).locator('option:checked').innerText(), /Not assessed \(0\)/);
+    await page.locator('#reset-families').click();
+    assert.equal(new URL(page.url()).searchParams.has('content-citation'), false);
+    assert.match(await page.locator('#family-count').innerText(), new RegExp('^' + source.length.toLocaleString('en-US')));
+    await context.close();
+  }
+  const unenhanced = await browser.newContext({javaScriptEnabled: false});
+  const page = await unenhanced.newPage();
+  await page.goto(siteURL('/real/browse/2.html'));
+  const cards = page.locator('#family-table tbody tr');
+  assert.equal(await cards.count(), 50);
+  for (const card of await cards.all()) {
+    const id = await card.getAttribute('id');
+    const strip = card.locator('.mech-content-strip');
+    assert.deepEqual(await strip.locator(':scope > span').evaluateAll(nodes => nodes.map(n => n.dataset.state || 'missing')),
+      [...vectors.get(id)].map(mark => states[mark]));
+    assert.ok((await strip.ariaSnapshot()).includes('Citation in description:'));
+  }
+  assert.equal(await page.locator('.mech-content-legend').isVisible(), true);
+  await unenhanced.close();
+});
 
 test('sequence examples retain provenance and FASTA on desktop and mobile', async () => {
   for (const width of [1440, 390]) {

@@ -3,6 +3,18 @@
 DUFMech distinguishes imported identity, automated evidence scoring, and scientific
 curation. They are not interchangeable review states.
 
+The family catalogue's record-content strip uses three fields from the published
+record. **Ref** marks a description with an InterPro publication marker or a PMID
+that the description renderer links. **IPR** marks a linked integrated InterPro
+entry. **Ex** marks a related Mech example beyond the family's own
+ProteinTraitsMech identifier. An unscanned family has an unknown Ex state.
+The positive and negative filters exclude that state, and the “Not assessed”
+option selects it explicitly. Every filter counts across the complete catalogue.
+
+DUFMech owns these predicates in `src/dufmech/family_facets.py`. The renderer
+pin and its checksums are in `src/dufmech/claw_facets/`. After changing the
+profile or refreshing that pin, run `just render` and `just qc`.
+
 - `data/worklists/` retains immutable, checksummed source snapshots.
   Scores used by this layer must bind every input to verified byte/manifest hashes.
   Legacy filename-only scores and explicitly ad hoc scoring inputs are rejected.

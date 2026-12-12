@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 from pathlib import Path
 
 import pytest
@@ -84,6 +85,21 @@ def test_render_failure_does_not_delete_existing_output(tmp_path) -> None:
     with pytest.raises(ReportError, match="no .* snapshots found"):
         main(["--out", str(out), "--worklists-dir", str(tmp_path / "missing")])
     assert previous.read_text(encoding="utf-8") == "previous good site"
+
+
+def test_render_rejects_modified_content_component_before_replacing_previous_pages(tmp_path, monkeypatch) -> None:
+    from dufmech import site
+
+    out = tmp_path / "pages"
+    render_site([], [], input_ids={}, out_dir=out)
+    previous = (out / "index.html").read_bytes()
+    vendor = shutil.copytree(site.CONTENT_RELEASE, tmp_path / "vendor")
+    (vendor / "record-facets.css").write_text("altered")
+    monkeypatch.setattr(site, "CONTENT_RELEASE", vendor)
+    with pytest.raises(ValueError, match="differ from the pinned release"):
+        render_site([], [], input_ids={}, out_dir=out)
+    assert (out / "index.html").read_bytes() == previous
+    assert (out / "record-facets.css").read_bytes() != b"altered"
 
 
 def test_render_preserves_unrelated_output_files(tmp_path) -> None:
