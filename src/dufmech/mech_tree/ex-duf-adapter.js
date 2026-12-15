@@ -2,6 +2,11 @@
 (() => {
   "use strict";
   const title = "Ex-DUF families";
+  // The viewer uses the fragment for its selection. Skip navigation moves focus only.
+  document.querySelector(".mt-skip").addEventListener("click", event => {
+    event.preventDefault();
+    document.getElementById("main").focus();
+  });
   let index;
   const interproEntries = new Map();
 

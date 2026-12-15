@@ -135,6 +135,17 @@ test('ex-DUF tree covers the catalogue and opens native Pfam records', async () 
 
     await page.setViewportSize({width: 1280, height: 840});
     await noOverflow(page);
+    const selected = new URLSearchParams({group: 'EX_DUF', category: cell(family, 'curation_status'), record: id});
+    const deepLink = siteURL('/real/ex-duf-tree.html') + '#' + selected;
+    await page.goto('about:blank');
+    await page.goto(deepLink);
+    await fullRecord.waitFor();
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator('.mt-skip').evaluate(link => link === document.activeElement), true);
+    await page.keyboard.press('Enter');
+    assert.equal(page.url(), deepLink);
+    assert.equal(await page.locator('main').evaluate(main => main === document.activeElement), true);
+    assert.equal(await page.locator('.mt-primary-id').textContent(), id);
     const outside = rows.find(row => cell(row, 'unknown_status') !== 'EX_DUF');
     if (outside) {
       await page.locator('.mt-lookup input').fill(cell(outside, 'pfam_id'));
