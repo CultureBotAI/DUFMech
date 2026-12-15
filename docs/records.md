@@ -15,6 +15,13 @@ DUFMech owns these predicates in `src/dufmech/family_facets.py`. The renderer
 pin and its checksums are in `src/dufmech/claw_facets/`. After changing the
 profile or refreshing that pin, run `just render` and `just qc`.
 
+The [ex-DUF family tree](https://culturebotai.github.io/DUFMech/ex-duf-tree.html)
+reads the same `catalogue.json` used by the family search. It selects the
+`EX_DUF` seed category and groups its Pfam accessions by `curation_status`.
+The `interpro_id` relationship opens the integrated InterPro entry when the
+catalogue supplies one. The viewer and its upstream revision are in
+`src/dufmech/mech_tree/`; the ordinary `just render` build publishes the tree.
+
 - `data/worklists/` retains immutable, checksummed source snapshots.
   Scores used by this layer must bind every input to verified byte/manifest hashes.
   Legacy filename-only scores and explicitly ad hoc scoring inputs are rejected.

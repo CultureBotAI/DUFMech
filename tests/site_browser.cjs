@@ -67,6 +67,85 @@ async function firstId(page) {
   return page.locator('#family-table tbody tr').first().getAttribute('id');
 }
 
+test('ex-DUF tree covers the catalogue and opens native Pfam records', async () => {
+  const {fields, rows} = JSON.parse(fs.readFileSync(path.join(realSite, 'catalogue.json'), 'utf8'));
+  const cell = (row, field) => row[fields.indexOf(field)];
+  const scope = rows.filter(row => cell(row, 'unknown_status') === 'EX_DUF');
+  if (!scope.length) return;
+  const statuses = new Set(scope.map(row => cell(row, 'curation_status')));
+  const context = await browser.newContext({viewport: {width: 320, height: 820}});
+  const page = await context.newPage();
+  try {
+    await page.goto(siteURL('/real/category/ex_duf.html'));
+    await page.getByRole('link', {name: 'Explore the ex-DUF family tree'}).click();
+    await page.locator('.mt-chart-link').first().waitFor();
+    assert.equal(await page.locator('.mt-chart-link').count(), statuses.size);
+    await noOverflow(page);
+
+    for (const status of statuses) {
+      const expected = scope.filter(row => cell(row, 'curation_status') === status);
+      const categoryHref = new URLSearchParams({group: 'EX_DUF', category: status}).toString();
+      const link = page.locator('.mt-chart-link[href="#' + categoryHref + '"]');
+      assert.equal(await link.locator('.mt-count').textContent(), new Intl.NumberFormat().format(expected.length));
+      await link.click();
+      await page.locator('.mt-record').first().waitFor();
+      const ids = [];
+      for (;;) {
+        ids.push(...await page.locator('.mt-record .mt-id').allTextContents());
+        const next = page.getByRole('link', {name: 'Next', exact: true});
+        if (!await next.count()) break;
+        const previousFirst = await page.locator('.mt-record').first().getAttribute('href');
+        await next.click();
+        await page.waitForFunction(old => {
+          const first = document.querySelector('.mt-record');
+          return first && first.getAttribute('href') !== old;
+        }, previousFirst);
+      }
+      assert.deepEqual(ids.sort(), expected.map(row => cell(row, 'pfam_id')).sort());
+      await page.locator('.mt-root').click();
+      await page.locator('.mt-chart-link').first().waitFor();
+    }
+
+    const linked = scope.find(row => /^IPR[0-9]{6}$/.test(cell(row, 'interpro_id')));
+    const family = linked || scope[0];
+    const id = cell(family, 'pfam_id');
+    await page.locator('.mt-lookup input').fill(id);
+    await page.locator('.mt-lookup button').click();
+    const fullRecord = page.getByRole('link', {name: 'Open full record'});
+    await fullRecord.waitFor();
+    const destination = new URL(siteURL('/real/families/' + id + '.html'));
+    assert.equal(await fullRecord.getAttribute('href'), destination.href);
+    if (linked) {
+      assert.equal(await page.locator('.mt-predicate').textContent(), 'interpro_id');
+      const interpro = cell(linked, 'interpro_id');
+      const source = 'https://www.ebi.ac.uk/interpro/entry/InterPro/' + interpro + '/';
+      assert.equal(await page.getByRole('link', {name: 'Source', exact: true}).getAttribute('href'), source);
+      await page.locator('.mt-target').click();
+      await page.getByRole('heading', {name: 'Integrated InterPro entry'}).waitFor();
+      assert.equal(await fullRecord.getAttribute('href'), source);
+      await page.getByRole('button', {name: '← Back'}).click();
+      await page.locator('.mt-predicate').waitFor();
+    }
+    await noOverflow(page);
+    await fullRecord.click();
+    assert.match(await page.locator('h1').textContent(), new RegExp(id));
+    await page.goBack();
+    await fullRecord.waitFor();
+    assert.equal(await page.locator('.mt-primary-id').textContent(), id);
+
+    await page.setViewportSize({width: 1280, height: 840});
+    await noOverflow(page);
+    const outside = rows.find(row => cell(row, 'unknown_status') !== 'EX_DUF');
+    if (outside) {
+      await page.locator('.mt-lookup input').fill(cell(outside, 'pfam_id'));
+      await page.locator('.mt-lookup button').click();
+      await page.getByText('This identifier has no local record.').waitFor();
+    }
+  } finally {
+    await context.close();
+  }
+});
+
 test('optional content failure preserves native family search and holds signed bookmarks', async () => {
   const index = JSON.parse(fs.readFileSync(path.join(realSite, 'catalogue.json'), 'utf8'));
   const id = index.rows.at(-1)[index.fields.indexOf('pfam_id')];

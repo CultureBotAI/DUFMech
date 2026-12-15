@@ -56,6 +56,25 @@ def test_diff_trees_reports_stale_files(tmp_path) -> None:
     assert diff_trees(expected, actual) == ["index.html"]
 
 
+def test_ex_duf_tree_follows_scope_and_site_ownership(tmp_path) -> None:
+    out = tmp_path / "pages"
+    row = worklist_row("PF00001", proteins=10, unknown_status="EX_DUF")
+    render_site([row], [], input_ids={}, out_dir=out)
+    tree = out / "ex-duf-tree.html"
+    assert tree.is_file()
+    assert "ex-duf-tree.html" in json.loads((out / "site-files.json").read_text())
+    for page in ("index.html", "categories.html", "category/ex_duf.html"):
+        doc = BeautifulSoup((out / page).read_text(), "html.parser")
+        link = doc.find("a", string="Explore the ex-DUF family tree")
+        assert ((out / page).parent / link["href"]).resolve() == tree.resolve()
+    fallback = BeautifulSoup(tree.read_text(), "html.parser").noscript.a["href"]
+    assert (out / fallback).samefile(out / "category/ex_duf.html")
+
+    render_site([], [], input_ids={}, out_dir=out)
+    assert not tree.exists()
+    assert "ex-duf-tree.html" not in (out / "categories.html").read_text()
+
+
 def test_diff_trees_compares_bytes_even_when_stats_match(tmp_path) -> None:
     expected, actual = tmp_path / "expected", tmp_path / "actual"
     expected.mkdir()
