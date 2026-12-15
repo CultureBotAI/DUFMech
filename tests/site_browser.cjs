@@ -157,6 +157,53 @@ test('ex-DUF tree covers the catalogue and opens native Pfam records', async () 
   }
 });
 
+test('ex-DUF pagination announces the new page and category', async () => {
+  if (!fs.existsSync(path.join(realSite, 'ex-duf-tree.html'))) return;
+  const page = await browser.newPage();
+  try {
+    await page.goto(siteURL('/real/ex-duf-tree.html'));
+    await page.locator('.mt-chart-link').first().click();
+    await page.locator('.mt-record').first().waitFor();
+    const next = page.getByRole('link', {name: 'Next', exact: true});
+    if (!await next.count()) return;
+    const previous = await page.locator('.mt-pager span').textContent();
+    await next.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(old => {
+      const label = document.querySelector('.mt-pager span');
+      return label && label.textContent !== old;
+    }, previous);
+    const status = (await page.getByRole('status').textContent()).toLowerCase();
+    const visiblePage = (await page.locator('.mt-pager span').textContent()).toLowerCase();
+    const category = (await page.locator('.mt-category[aria-current] span').first().textContent()).toLowerCase();
+    assert.ok(status.includes(visiblePage), `Status "${status}" omitted "${visiblePage}"`);
+    assert.ok(status.includes(category), `Status "${status}" omitted "${category}"`);
+    assert.equal(await page.locator('.mt-pane h2').evaluate(heading => heading === document.activeElement), true);
+  } finally {
+    await page.close();
+  }
+});
+
+test('unknown ex-DUF identifiers leave room between recovery controls', async () => {
+  if (!fs.existsSync(path.join(realSite, 'ex-duf-tree.html'))) return;
+  const page = await browser.newPage();
+  try {
+    await page.goto(siteURL('/real/ex-duf-tree.html'));
+    await page.locator('.mt-lookup input').fill('UNLISTED_FAMILY');
+    await page.locator('.mt-lookup button').click();
+    await page.getByText('This identifier has no local record.').waitFor();
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({width, height: 820});
+      const back = await page.getByRole('button', {name: '← Back'}).boundingBox();
+      const overview = await page.getByRole('link', {name: 'Category overview'}).boundingBox();
+      const gap = Math.max(overview.x - back.x - back.width, overview.y - back.y - back.height);
+      assert.ok(gap >= 4, `At ${width}px the Back and overview controls have ${gap}px between them`);
+    }
+  } finally {
+    await page.close();
+  }
+});
+
 test('optional content failure preserves native family search and holds signed bookmarks', async () => {
   const index = JSON.parse(fs.readFileSync(path.join(realSite, 'catalogue.json'), 'utf8'));
   const id = index.rows.at(-1)[index.fields.indexOf('pfam_id')];

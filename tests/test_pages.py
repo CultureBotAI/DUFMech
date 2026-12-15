@@ -75,6 +75,17 @@ def test_ex_duf_tree_follows_scope_and_site_ownership(tmp_path) -> None:
     assert "ex-duf-tree.html" not in (out / "categories.html").read_text()
 
 
+def test_tree_shell_is_independent_of_the_family_snapshot(tmp_path) -> None:
+    """Family data changes in catalogue.json without duplicating it in the tree shell."""
+    row = worklist_row("PF00001", proteins=10, unknown_status="EX_DUF")
+    updated = worklist_row("PF00002", proteins=20, unknown_status="EX_DUF")
+    first, second = tmp_path / "first", tmp_path / "second"
+    render_site([row], [], input_ids={}, out_dir=first)
+    render_site([row, updated], [], input_ids={}, out_dir=second)
+    assert (first / "catalogue.json").read_bytes() != (second / "catalogue.json").read_bytes()
+    assert (first / "ex-duf-tree.html").read_bytes() == (second / "ex-duf-tree.html").read_bytes()
+
+
 def test_diff_trees_compares_bytes_even_when_stats_match(tmp_path) -> None:
     expected, actual = tmp_path / "expected", tmp_path / "actual"
     expected.mkdir()
