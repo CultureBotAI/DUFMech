@@ -33,9 +33,9 @@ def add_family_trees(artifacts: dict[str, str]) -> None:
     for page in entry_pages:
         before, heading_end, after = artifacts[page].partition("</h1>")
         if not heading_end:
-            raise ReportError(f"missing page heading for ex-DUF tree navigation: {page}")
+            raise ReportError(f"missing page heading for family tree navigation: {page}")
         root = "../" if page.startswith("category/") else ""
         link = f'<p><a href="{root}family-tree.html">Explore the full family tree</a></p>'
-        if category in artifacts and page in ("index.html", "categories.html", category):
+        if category in artifacts:
             link += f'<p><a href="{root}ex-duf-tree.html">Explore the ex-DUF family tree</a></p>'
         artifacts[page] = before + heading_end + link + after
