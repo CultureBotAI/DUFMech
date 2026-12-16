@@ -17,7 +17,7 @@ from dufmech.report import ReportError
 MANIFEST = "site-files.json"
 PENDING = "site-files.pending.json"
 GENERATED = re.compile(
-    r"(?:\.nojekyll|(?:index|categories|sources|cross-mech|schema|map|sequence-map|ex-duf-tree)\.html|"
+    r"(?:\.nojekyll|(?:index|categories|sources|cross-mech|schema|map|sequence-map|ex-duf-tree|family-tree)\.html|"
     r"(?:index|catalogue|text-map|sequence-map)\.json|style\.css|(?:dashboard|theme)\.js|"
     r"record-facets\.(?:css|js)|"
     r"families/PF[0-9]{5}\.(?:html|json|fasta)|browse/[0-9]+\.html|"

@@ -76,6 +76,46 @@ function exDufScope(t) {
   return {rows, scope, cell};
 }
 
+test('full family tree mirrors all catalogue groups and opens a native family from each', async () => {
+  const {fields, rows} = JSON.parse(fs.readFileSync(path.join(realSite, 'catalogue.json'), 'utf8'));
+  const seed = fields.indexOf('unknown_status'), status = fields.indexOf('curation_status');
+  const pfam = fields.indexOf('pfam_id');
+  const page = await browser.newPage({viewport: {width: 320, height: 820}});
+  try {
+    await page.goto(siteURL('/real/index.html'));
+    await page.getByRole('link', {name: 'Explore the full family tree'}).click();
+    const groups = new Set(rows.map(row => row[seed]));
+    await page.locator('.mt-branch').first().waitFor();
+    assert.equal(await page.locator('.mt-branch').count(), groups.size);
+    for (const group of groups) {
+      const members = rows.filter(row => row[seed] === group);
+      const row = members[0];
+      const state = new URLSearchParams({group, category: row[status]});
+      await page.goto(siteURL('/real/family-tree.html') + '#' + state);
+      await page.locator('.mt-record').first().waitFor();
+      const branch = page.locator('details.mt-branch[open]').filter({
+        has: page.locator('a[aria-current]'),
+      });
+      assert.equal(await branch.locator('summary .mt-count').textContent(), members.length.toLocaleString());
+      for (const category of new Set(members.map(item => item[status]))) {
+        const selector = new URLSearchParams({group, category});
+        const count = members.filter(item => item[status] === category).length;
+        assert.equal(await branch.locator('a[href="#' + selector + '"] .mt-count').textContent(), count.toLocaleString());
+      }
+      state.set('record', row[pfam]);
+      await page.goto(siteURL('/real/family-tree.html') + '#' + state);
+      const full = page.getByRole('link', {name: 'Open full record'});
+      await full.waitFor();
+      assert.equal(await full.getAttribute('href'), siteURL('/real/families/' + row[pfam] + '.html'));
+      await full.click();
+      assert.ok((await page.locator('h1').textContent()).includes(row[pfam]));
+      await page.goBack();
+      await full.waitFor();
+      await noOverflow(page);
+    }
+  } finally { await page.close(); }
+});
+
 test('ex-DUF tree covers the catalogue and opens native Pfam records', async t => {
   const {rows, scope, cell} = exDufScope(t);
   if (!scope.length) return;

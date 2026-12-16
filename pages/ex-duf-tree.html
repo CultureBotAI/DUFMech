@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ex-DUF family tree | DUFMech</title>
-<meta name="description" content="Browse ex-DUF families by curation status and explore their integrated InterPro entries.">
+<meta name="description" content="Browse families that Pfam renamed from a DUF or UPF name, grouped by curation status. Open a family for its DUFMech record and any integrated InterPro entry.">
 <link rel="icon" href="data:,"><script src="theme.js"></script>
 <!-- Viewer, stylesheet and portable adapter:
 https://github.com/CultureBotAI/ProteinTraitsMech/tree/837b033a5b4e941263944fc7a6e529e8969546ca/.claude/skills/mech-tree/assets
@@ -130,8 +130,8 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 <a href="categories.html">All seed categories</a></nav></div></header>
 <main class="mt-wrap" id="main" tabindex="-1"><div class="mt-intro"><h1>Ex-DUF family tree</h1>
 <p>Browse families that Pfam renamed from a DUF or UPF name, grouped by curation status. Open a family for its DUFMech record and any integrated InterPro entry.</p></div>
-<div id="family-tree"></div>
-<noscript><p><a href="category/ex_duf.html">Browse the ex-DUF family list</a> without JavaScript.</p></noscript>
+<div id="family-tree" data-seed="EX_DUF"></div>
+<noscript><p>Browse <a href="category/ex_duf.html">Ex-DUF family list</a> without JavaScript.</p></noscript>
 </main>
 <script>/* A category tree with separately navigable, directed record relationships. */
 (() => {
@@ -468,7 +468,9 @@ function createPortableTree(data) {
 <script>/* Read the native DUFMech catalogue. Curation status groups the families. */
 (() => {
   "use strict";
-  const title = "Ex-DUF families";
+  const container = document.getElementById("family-tree");
+  const scope = container.dataset.seed || "";
+  const title = document.querySelector("h1").textContent;
   // The viewer uses the fragment for its selection. Skip navigation moves focus only.
   document.querySelector(".mt-skip").addEventListener("click", event => {
     event.preventDefault();
@@ -487,7 +489,8 @@ function createPortableTree(data) {
     }
     const records = [];
     for (const row of rows) {
-      if (row[columns.unknown_status] !== "EX_DUF") continue;
+      const seed = row[columns.unknown_status];
+      if (scope && seed !== scope) continue;
       const id = row[columns.pfam_id];
       const interpro = row[columns.interpro_id];
       const relations = [];
@@ -499,20 +502,21 @@ function createPortableTree(data) {
       }
       records.push({
         id, label: row[columns.name] || row[columns.short_name] || id,
-        group: "EX_DUF", categories: [row[columns.curation_status]],
+        group: seed, categories: [row[columns.curation_status]],
         url: "families/" + id + ".html", relations,
       });
     }
     index = createPortableTree({title, records});
     return index.groups().map(group => ({
-      ...group, label: "Ex-DUF",
+      ...group, label: {EX_DUF: "Ex-DUF", KNOWN_HISTORICAL_DUF: "Known historical DUF",
+        UNKNOWN_CANDIDATE: "Unknown candidate"}[group.id] || group.id,
       children: group.children.map(category => ({
         ...category, label: category.id[0] + category.id.slice(1).toLowerCase().replaceAll("_", " "),
       })),
     }));
   }
 
-  MechTree.mount(document.getElementById("family-tree"), {
+  MechTree.mount(container, {
     title, groups, groupsPartitionRecords: true,
     records: (...args) => index.records(...args),
     record: id => index.record(id) || interproEntries.get(id),

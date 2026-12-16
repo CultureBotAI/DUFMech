@@ -73,6 +73,11 @@ def test_ex_duf_tree_follows_scope_and_site_ownership(tmp_path) -> None:
     render_site([], [], input_ids={}, out_dir=out)
     assert not tree.exists()
     assert "ex-duf-tree.html" not in (out / "categories.html").read_text()
+    full = out / "family-tree.html"
+    assert full.is_file()
+    assert 'data-seed=""' in full.read_text()
+    assert 'href="family-tree.html"' in (out / "categories.html").read_text()
+    assert "family-tree.html" in json.loads((out / "site-files.json").read_text())
 
 
 def test_tree_shell_is_independent_of_the_family_snapshot(tmp_path) -> None:
