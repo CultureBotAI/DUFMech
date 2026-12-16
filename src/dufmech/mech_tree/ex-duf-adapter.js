@@ -1,0 +1,53 @@
+/* Read the native DUFMech catalogue. Curation status groups the families. */
+(() => {
+  "use strict";
+  const title = "Ex-DUF families";
+  // The viewer uses the fragment for its selection. Skip navigation moves focus only.
+  document.querySelector(".mt-skip").addEventListener("click", event => {
+    event.preventDefault();
+    document.getElementById("main").focus();
+  });
+  let index;
+  const interproEntries = new Map();
+
+  async function groups() {
+    const response = await fetch("catalogue.json");
+    if (!response.ok) throw new Error("Cannot read the family catalogue");
+    const {fields, rows} = await response.json();
+    const columns = Object.fromEntries(fields.map((field, i) => [field, i]));
+    for (const key of ["pfam_id", "name", "short_name", "unknown_status", "curation_status", "interpro_id"]) {
+      if (!(key in columns)) throw new Error("Missing catalogue field " + key);
+    }
+    const records = [];
+    for (const row of rows) {
+      if (row[columns.unknown_status] !== "EX_DUF") continue;
+      const id = row[columns.pfam_id];
+      const interpro = row[columns.interpro_id];
+      const relations = [];
+      if (/^IPR[0-9]{6}$/.test(interpro)) {
+        const url = "https://www.ebi.ac.uk/interpro/entry/InterPro/" + interpro + "/";
+        const label = "Integrated InterPro entry";
+        relations.push({predicate: "interpro_id", target: interpro, label, url});
+        interproEntries.set(interpro, {id: interpro, label, url, relations: []});
+      }
+      records.push({
+        id, label: row[columns.name] || row[columns.short_name] || id,
+        group: "EX_DUF", categories: [row[columns.curation_status]],
+        url: "families/" + id + ".html", relations,
+      });
+    }
+    index = createPortableTree({title, records});
+    return index.groups().map(group => ({
+      ...group, label: "Ex-DUF",
+      children: group.children.map(category => ({
+        ...category, label: category.id[0] + category.id.slice(1).toLowerCase().replaceAll("_", " "),
+      })),
+    }));
+  }
+
+  MechTree.mount(document.getElementById("family-tree"), {
+    title, groups, groupsPartitionRecords: true,
+    records: (...args) => index.records(...args),
+    record: id => index.record(id) || interproEntries.get(id),
+  });
+})();

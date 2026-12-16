@@ -67,6 +67,168 @@ async function firstId(page) {
   return page.locator('#family-table tbody tr').first().getAttribute('id');
 }
 
+function exDufScope(t) {
+  const {fields, rows} = JSON.parse(fs.readFileSync(path.join(realSite, 'catalogue.json'), 'utf8'));
+  const cell = (row, field) => row[fields.indexOf(field)];
+  const scope = rows.filter(row => cell(row, 'unknown_status') === 'EX_DUF');
+  if (!scope.length) t.skip('Catalogue has no ex-DUF families');
+  else assert.ok(fs.existsSync(path.join(realSite, 'ex-duf-tree.html')), 'Expected the ex-DUF tree');
+  return {rows, scope, cell};
+}
+
+test('ex-DUF tree covers the catalogue and opens native Pfam records', async t => {
+  const {rows, scope, cell} = exDufScope(t);
+  if (!scope.length) return;
+  const statuses = new Set(scope.map(row => cell(row, 'curation_status')));
+  const context = await browser.newContext({viewport: {width: 320, height: 820}});
+  const page = await context.newPage();
+  try {
+    await page.goto(siteURL('/real/category/ex_duf.html'));
+    await page.getByRole('link', {name: 'Explore the ex-DUF family tree'}).click();
+    await page.locator('.mt-chart-link').first().waitFor();
+    assert.equal(await page.locator('.mt-chart-link').count(), statuses.size);
+    assert.ok(await page.locator('details.mt-branch').evaluate(branch => branch.open));
+    assert.equal(await page.locator('.mt-category:visible').count(), statuses.size);
+    await noOverflow(page);
+
+    for (const status of statuses) {
+      const expected = scope.filter(row => cell(row, 'curation_status') === status);
+      const categoryHref = new URLSearchParams({group: 'EX_DUF', category: status}).toString();
+      const link = page.locator('.mt-chart-link[href="#' + categoryHref + '"]');
+      assert.equal(await link.locator('.mt-count').textContent(), new Intl.NumberFormat().format(expected.length));
+      await link.click();
+      await page.locator('.mt-record').first().waitFor();
+      const ids = [];
+      for (;;) {
+        ids.push(...await page.locator('.mt-record .mt-id').allTextContents());
+        const next = page.getByRole('link', {name: 'Next', exact: true});
+        if (!await next.count()) break;
+        const previousFirst = await page.locator('.mt-record').first().getAttribute('href');
+        await next.click();
+        await page.waitForFunction(old => {
+          const first = document.querySelector('.mt-record');
+          return first && first.getAttribute('href') !== old;
+        }, previousFirst);
+      }
+      assert.deepEqual(ids.sort(), expected.map(row => cell(row, 'pfam_id')).sort());
+      await page.locator('.mt-root').click();
+      await page.locator('.mt-chart-link').first().waitFor();
+    }
+
+    const linked = scope.find(row => /^IPR[0-9]{6}$/.test(cell(row, 'interpro_id')));
+    const family = linked || scope[0];
+    const id = cell(family, 'pfam_id');
+    await page.locator('.mt-lookup input').fill(id);
+    await page.locator('.mt-lookup button').click();
+    const fullRecord = page.getByRole('link', {name: 'Open full record'});
+    await fullRecord.waitFor();
+    const destination = new URL(siteURL('/real/families/' + id + '.html'));
+    assert.equal(await fullRecord.getAttribute('href'), destination.href);
+    if (linked) {
+      assert.equal(await page.locator('.mt-predicate').textContent(), 'interpro_id');
+      const interpro = cell(linked, 'interpro_id');
+      const source = 'https://www.ebi.ac.uk/interpro/entry/InterPro/' + interpro + '/';
+      assert.equal(await page.getByRole('link', {name: 'Source', exact: true}).getAttribute('href'), source);
+      await page.locator('.mt-target').click();
+      await page.getByRole('heading', {name: 'Integrated InterPro entry'}).waitFor();
+      assert.equal(await fullRecord.getAttribute('href'), source);
+      await page.getByRole('button', {name: '← Back'}).click();
+      await page.locator('.mt-predicate').waitFor();
+    }
+    await noOverflow(page);
+    await fullRecord.click();
+    assert.match(await page.locator('h1').textContent(), new RegExp(id));
+    await page.goBack();
+    await fullRecord.waitFor();
+    assert.equal(await page.locator('.mt-primary-id').textContent(), id);
+
+    await page.setViewportSize({width: 1280, height: 840});
+    await noOverflow(page);
+    const selected = new URLSearchParams({group: 'EX_DUF', category: cell(family, 'curation_status'), record: id});
+    const deepLink = siteURL('/real/ex-duf-tree.html') + '#' + selected;
+    await page.goto('about:blank');
+    await page.goto(deepLink);
+    await fullRecord.waitFor();
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator('.mt-skip').evaluate(link => link === document.activeElement), true);
+    await page.keyboard.press('Enter');
+    assert.equal(page.url(), deepLink);
+    assert.equal(await page.locator('main').evaluate(main => main === document.activeElement), true);
+    assert.equal(await page.locator('.mt-primary-id').textContent(), id);
+    const outside = rows.find(row => cell(row, 'unknown_status') !== 'EX_DUF');
+    if (outside) {
+      await page.locator('.mt-lookup input').fill(cell(outside, 'pfam_id'));
+      await page.locator('.mt-lookup button').click();
+      await page.getByText('This identifier has no local record.').waitFor();
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test('ex-DUF pagination announces the new page and category', async t => {
+  const {scope, cell} = exDufScope(t);
+  if (!scope.length) return;
+  const counts = new Map();
+  for (const row of scope) {
+    const status = cell(row, 'curation_status');
+    counts.set(status, (counts.get(status) || 0) + 1);
+  }
+  const [statusId, total] = [...counts].sort((a, b) => b[1] - a[1])[0];
+  const pageSize = 50;
+  if (total <= pageSize) return t.skip('All curation statuses fit on one page');
+  const page = await browser.newPage();
+  try {
+    await page.goto(siteURL('/real/ex-duf-tree.html'));
+    const hash = new URLSearchParams({group: 'EX_DUF', category: statusId});
+    await page.locator('.mt-chart-link[href="#' + hash + '"]').click();
+    await page.locator('.mt-record').first().waitFor();
+    const next = page.getByRole('link', {name: 'Next', exact: true});
+    assert.equal(await next.count(), 1);
+    const category = await page.locator('.mt-category[aria-current] span').first().innerText();
+    assert.ok(category.trim().length > 0);
+    await next.focus();
+    await page.keyboard.press('Enter');
+    const position = 'Page 2 of ' + Math.ceil(total / pageSize).toLocaleString();
+    await page.locator('.mt-pager').getByText(position, {exact: true}).waitFor();
+    const announcement = category + ' · ' + position;
+    assert.equal(await page.getByRole('status').textContent(), announcement);
+    assert.equal(await page.locator('.mt-pane h2').textContent(), announcement);
+    const hidden = await page.locator('.mt-pane h2 .mt-sr').boundingBox();
+    assert.ok(hidden && hidden.width <= 1 && hidden.height <= 1);
+    assert.equal(await page.locator('.mt-pane h2').evaluate(heading => heading === document.activeElement), true);
+  } finally {
+    await page.close();
+  }
+});
+
+test('unknown ex-DUF identifiers leave room between recovery controls', async t => {
+  if (!exDufScope(t).scope.length) return;
+  const page = await browser.newPage();
+  try {
+    await page.goto(siteURL('/real/ex-duf-tree.html'));
+    await page.locator('.mt-lookup input').fill('UNLISTED_FAMILY');
+    await page.locator('.mt-lookup button').click();
+    await page.getByText('This identifier has no local record.').waitFor();
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({width, height: 820});
+      const back = await page.getByRole('button', {name: '← Back'}).boundingBox();
+      const overview = await page.getByRole('link', {name: 'Category overview'}).boundingBox();
+      const gap = Math.max(overview.x - back.x - back.width, overview.y - back.y - back.height);
+      assert.ok(gap >= 4, `At ${width}px the Back and overview controls have ${gap}px between them`);
+    }
+    await page.getByRole('button', {name: '← Back'}).click();
+    await page.getByRole('heading', {name: 'Largest categories'}).waitFor();
+    await page.locator('.mt-lookup input').fill('UNLISTED_FAMILY');
+    await page.locator('.mt-lookup button').click();
+    await page.getByRole('link', {name: 'Category overview'}).click();
+    await page.getByRole('heading', {name: 'Largest categories'}).waitFor();
+    assert.ok(!new URLSearchParams(new URL(page.url()).hash.slice(1)).has('record'));
+  } finally {
+    await page.close();
+  }
+});
+
 test('optional content failure preserves native family search and holds signed bookmarks', async () => {
   const index = JSON.parse(fs.readFileSync(path.join(realSite, 'catalogue.json'), 'utf8'));
   const id = index.rows.at(-1)[index.fields.indexOf('pfam_id')];
