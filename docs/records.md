@@ -15,6 +15,8 @@ DUFMech owns these predicates in `src/dufmech/family_facets.py`. The renderer
 pin and its checksums are in `src/dufmech/claw_facets/`. After changing the
 profile or refreshing that pin, run `just render` and `just qc`.
 
+The [full family tree](https://culturebotai.github.io/DUFMech/family-tree.html)
+groups every Pfam accession by its recorded seed classification and curation status.
 The [ex-DUF family tree](https://culturebotai.github.io/DUFMech/ex-duf-tree.html)
 reads the same `catalogue.json` used by the family search. It selects the
 `EX_DUF` seed category and groups its Pfam accessions by `curation_status`.

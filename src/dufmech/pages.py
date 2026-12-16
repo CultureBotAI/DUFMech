@@ -15,7 +15,7 @@ from dufmech.cross_mech_snapshot import (
     cross_mech_unscanned,
     load_cross_mech_snapshot,
 )
-from dufmech.ex_duf_tree import add_ex_duf_tree
+from dufmech.ex_duf_tree import add_family_trees
 from dufmech.member_snapshot import MEMBER_UNIREF_STEM
 from dufmech.report import (
     ReportError,
@@ -97,7 +97,7 @@ def render_site(
         member_rows=member_rows, protein_examples=protein_examples, provenance=provenance,
         text_map_json=text_map_json, sequence_map_json=sequence_map_json,
     )
-    add_ex_duf_tree(artifacts)
+    add_family_trees(artifacts)
     for name, content in (extra_artifacts or {}).items():
         relative = Path(name)
         if relative.is_absolute() or ".." in relative.parts or name in artifacts:
