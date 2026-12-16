@@ -67,10 +67,17 @@ async function firstId(page) {
   return page.locator('#family-table tbody tr').first().getAttribute('id');
 }
 
-test('ex-DUF tree covers the catalogue and opens native Pfam records', async () => {
+function exDufScope(t) {
   const {fields, rows} = JSON.parse(fs.readFileSync(path.join(realSite, 'catalogue.json'), 'utf8'));
   const cell = (row, field) => row[fields.indexOf(field)];
   const scope = rows.filter(row => cell(row, 'unknown_status') === 'EX_DUF');
+  if (!scope.length) t.skip('Catalogue has no ex-DUF families');
+  else assert.ok(fs.existsSync(path.join(realSite, 'ex-duf-tree.html')), 'Expected the ex-DUF tree');
+  return {rows, scope, cell};
+}
+
+test('ex-DUF tree covers the catalogue and opens native Pfam records', async t => {
+  const {rows, scope, cell} = exDufScope(t);
   if (!scope.length) return;
   const statuses = new Set(scope.map(row => cell(row, 'curation_status')));
   const context = await browser.newContext({viewport: {width: 320, height: 820}});
@@ -80,6 +87,8 @@ test('ex-DUF tree covers the catalogue and opens native Pfam records', async () 
     await page.getByRole('link', {name: 'Explore the ex-DUF family tree'}).click();
     await page.locator('.mt-chart-link').first().waitFor();
     assert.equal(await page.locator('.mt-chart-link').count(), statuses.size);
+    assert.ok(await page.locator('details.mt-branch').evaluate(branch => branch.open));
+    assert.equal(await page.locator('.mt-category:visible').count(), statuses.size);
     await noOverflow(page);
 
     for (const status of statuses) {
@@ -157,35 +166,44 @@ test('ex-DUF tree covers the catalogue and opens native Pfam records', async () 
   }
 });
 
-test('ex-DUF pagination announces the new page and category', async () => {
-  if (!fs.existsSync(path.join(realSite, 'ex-duf-tree.html'))) return;
+test('ex-DUF pagination announces the new page and category', async t => {
+  const {scope, cell} = exDufScope(t);
+  if (!scope.length) return;
+  const counts = new Map();
+  for (const row of scope) {
+    const status = cell(row, 'curation_status');
+    counts.set(status, (counts.get(status) || 0) + 1);
+  }
+  const [statusId, total] = [...counts].sort((a, b) => b[1] - a[1])[0];
+  const pageSize = 50;
+  if (total <= pageSize) return t.skip('All curation statuses fit on one page');
   const page = await browser.newPage();
   try {
     await page.goto(siteURL('/real/ex-duf-tree.html'));
-    await page.locator('.mt-chart-link').first().click();
+    const hash = new URLSearchParams({group: 'EX_DUF', category: statusId});
+    await page.locator('.mt-chart-link[href="#' + hash + '"]').click();
     await page.locator('.mt-record').first().waitFor();
     const next = page.getByRole('link', {name: 'Next', exact: true});
-    if (!await next.count()) return;
-    const previous = await page.locator('.mt-pager span').textContent();
+    assert.equal(await next.count(), 1);
+    const category = await page.locator('.mt-category[aria-current] span').first().innerText();
+    assert.ok(category.trim().length > 0);
     await next.focus();
     await page.keyboard.press('Enter');
-    await page.waitForFunction(old => {
-      const label = document.querySelector('.mt-pager span');
-      return label && label.textContent !== old;
-    }, previous);
-    const status = (await page.getByRole('status').textContent()).toLowerCase();
-    const visiblePage = (await page.locator('.mt-pager span').textContent()).toLowerCase();
-    const category = (await page.locator('.mt-category[aria-current] span').first().textContent()).toLowerCase();
-    assert.ok(status.includes(visiblePage), `Status "${status}" omitted "${visiblePage}"`);
-    assert.ok(status.includes(category), `Status "${status}" omitted "${category}"`);
+    const position = 'Page 2 of ' + Math.ceil(total / pageSize).toLocaleString();
+    await page.locator('.mt-pager').getByText(position, {exact: true}).waitFor();
+    const announcement = category + ' · ' + position;
+    assert.equal(await page.getByRole('status').textContent(), announcement);
+    assert.equal(await page.locator('.mt-pane h2').textContent(), announcement);
+    const hidden = await page.locator('.mt-pane h2 .mt-sr').boundingBox();
+    assert.ok(hidden && hidden.width <= 1 && hidden.height <= 1);
     assert.equal(await page.locator('.mt-pane h2').evaluate(heading => heading === document.activeElement), true);
   } finally {
     await page.close();
   }
 });
 
-test('unknown ex-DUF identifiers leave room between recovery controls', async () => {
-  if (!fs.existsSync(path.join(realSite, 'ex-duf-tree.html'))) return;
+test('unknown ex-DUF identifiers leave room between recovery controls', async t => {
+  if (!exDufScope(t).scope.length) return;
   const page = await browser.newPage();
   try {
     await page.goto(siteURL('/real/ex-duf-tree.html'));
@@ -199,6 +217,13 @@ test('unknown ex-DUF identifiers leave room between recovery controls', async ()
       const gap = Math.max(overview.x - back.x - back.width, overview.y - back.y - back.height);
       assert.ok(gap >= 4, `At ${width}px the Back and overview controls have ${gap}px between them`);
     }
+    await page.getByRole('button', {name: '← Back'}).click();
+    await page.getByRole('heading', {name: 'Largest categories'}).waitFor();
+    await page.locator('.mt-lookup input').fill('UNLISTED_FAMILY');
+    await page.locator('.mt-lookup button').click();
+    await page.getByRole('link', {name: 'Category overview'}).click();
+    await page.getByRole('heading', {name: 'Largest categories'}).waitFor();
+    assert.ok(!new URLSearchParams(new URL(page.url()).hash.slice(1)).has('record'));
   } finally {
     await page.close();
   }

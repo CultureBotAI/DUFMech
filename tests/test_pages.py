@@ -83,7 +83,10 @@ def test_tree_shell_is_independent_of_the_family_snapshot(tmp_path) -> None:
     render_site([row], [], input_ids={}, out_dir=first)
     render_site([row, updated], [], input_ids={}, out_dir=second)
     assert (first / "catalogue.json").read_bytes() != (second / "catalogue.json").read_bytes()
-    assert (first / "ex-duf-tree.html").read_bytes() == (second / "ex-duf-tree.html").read_bytes()
+    shell = (second / "ex-duf-tree.html").read_text()
+    assert shell == (first / "ex-duf-tree.html").read_text()
+    assert 'id="family-tree"' in shell
+    assert "PF00001" not in shell and "PF00002" not in shell
 
 
 def test_diff_trees_compares_bytes_even_when_stats_match(tmp_path) -> None:
