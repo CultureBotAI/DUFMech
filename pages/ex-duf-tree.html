@@ -527,7 +527,15 @@ function createPortableTree(data) {
   MechTree.mount(container, {
     title, groups, groupsPartitionRecords: true,
     records: (...args) => index.records(...args),
-    record: id => index.record(id) || interproEntries.get(id),
+    record(id) {
+      const family = index.record(id);
+      if (!family) return interproEntries.get(id);
+      // DUFMech also supplies local detail views for the referenced InterPro IDs.
+      for (const relation of family.relations) {
+        if (interproEntries.has(relation.target)) relation.targetLocal = true;
+      }
+      return family;
+    },
   });
 })();
 </script>
