@@ -66,6 +66,18 @@ def test_static_paging_is_complete_bounded_and_deterministic(tmp_path):
     assert diff_trees(a, b) == []
     assert len(soup(a).select("#family-table tbody tr")) == 50
     catalogue = ["index.html", "browse/2.html", "browse/3.html"]
+    url = "https://culturebotai.github.io/DUFMech/"
+    home = soup(a)
+    assert [link["href"] for link in home.select('link[rel="canonical"]')] == [url]
+    assert home.select_one('meta[property="og:url"]')["content"] == url
+    metadata = json.loads(home.select_one('script[type="application/ld+json"]').string)
+    assert metadata["@type"] == "CollectionPage"
+    assert metadata["url"] == url and metadata["name"] == home.title.get_text()
+    for path in catalogue[1:]:
+        page = soup(a, path)
+        assert not page.select(f'link[rel="canonical"][href="{url}"], meta[property="og:url"][content="{url}"]')
+        assert all(json.loads(tag.string).get("url") != url
+                   for tag in page.select('script[type="application/ld+json"]'))
     ids = [r["id"] for path in catalogue for r in soup(a, path).select("#family-table tbody tr")]
     assert len(ids) == len(set(ids)) == 123
     assert set(ids) == {r["pfam_id"] for r in rows}
