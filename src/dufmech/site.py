@@ -230,7 +230,29 @@ def structured_content(value: Any) -> str:
     return link(reference_url({"reference": str(value)}), str(value))
 
 
-def page_shell(title: str, body: str, provenance: dict, *, root: str = "", catalogue: bool = False) -> str:
+LANDING_METADATA = """<link rel="canonical" href="https://culturebotai.github.io/DUFMech/">
+<meta name="description" content="Browse protein families with domains of unknown function (DUFs) and families whose functions have since been described.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://culturebotai.github.io/DUFMech/">
+<meta property="og:title" content="Family catalogue | DUFMech">
+<meta property="og:description" content="Browse protein families with domains of unknown function (DUFs) and families whose functions have since been described.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Family catalogue | DUFMech",
+  "url": "https://culturebotai.github.io/DUFMech/",
+  "description": "Browse protein families with domains of unknown function (DUFs) and families whose functions have since been described.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "DUFMech",
+    "url": "https://culturebotai.github.io/DUFMech/"
+  }
+}
+</script>"""
+
+
+def page_shell(title: str, body: str, provenance: dict, *, root: str = "", catalogue: bool = False, metadata: str = "") -> str:
     source = provenance.get("worklist", {})
     pinned = source_link(source.get("repository", REPOSITORY), source.get("commit", ""),
                          source.get("path", ""))
@@ -241,7 +263,7 @@ def page_shell(title: str, body: str, provenance: dict, *, root: str = "", catal
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{text(title)} | DUFMech</title><link rel="icon" href="data:,">
+<title>{text(title)} | DUFMech</title>{metadata}<link rel="icon" href="data:,">
 <script src="{root}theme.js"></script><link rel="stylesheet" href="{root}style.css">
 {reader}<script src="{root}dashboard.js" defer></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a><header>
@@ -901,7 +923,10 @@ def render_artifacts(
                         vectors=vectors)
         body += corpus_visual(families) if page == 0 else ""
         body += GUIDE
-        artifacts[path] = page_shell("Family catalogue", body, provenance, root=root, catalogue=True)
+        artifacts[path] = page_shell(
+            "Family catalogue", body, provenance, root=root, catalogue=True,
+            metadata=LANDING_METADATA if path == "index.html" else "",
+        )
     artifacts["categories.html"] = page_shell("Categories", '<h1>Family categories</h1><ul>'
                                              + category_links + "</ul>" + GUIDE, provenance)
     for status in sorted(categories):
