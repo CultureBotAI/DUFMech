@@ -1,0 +1,26 @@
+history_version: 1
+target:
+  kind: record
+  slug: PF14717
+  path: curation/families/PF14717.yaml
+session:
+  id: 2026-11-29T071131Z-codex-b657a5
+  timestamp: '2026-11-29T07:11:31Z'
+  actors:
+  - type: ai_agent
+    name: Codex
+    model: GPT-6
+    agent_tool: Codex
+events:
+- type: CREATE
+  outcome: changed
+  summary: Add scoped D5EK51 cobalamin-binding and structural evidence for PF14717
+  details: Inspected Clarke et al. 2026 full text, Figures 2-3, current InterPro/UniProt
+    identity and PDBe construct mappings. Added two member-specific assertions with
+    a 19-word CC BY evidence extract. Excluded inferred affinity because concentration
+    units conflict; native transport, localization and family-wide function remain
+    unasserted. Staged overlay passed native FamilyCuration schema and quotation validation.
+    Record remains IN_PROGRESS pending full QC and retained review.
+links:
+  urls:
+  - https://doi.org/10.1002/2211-5463.70231
