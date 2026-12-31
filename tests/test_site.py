@@ -69,9 +69,11 @@ def test_static_paging_is_complete_bounded_and_deterministic(tmp_path):
     url = "https://culturebotai.github.io/DUFMech/"
     home = soup(a)
     assert [link["href"] for link in home.select('link[rel="canonical"]')] == [url]
-    assert home.select_one('meta[property="og:url"]')["content"] == url
-    metadata = json.loads(home.select_one('script[type="application/ld+json"]').string)
-    assert metadata["@type"] == "CollectionPage"
+    assert [tag["content"] for tag in home.select('meta[property="og:url"]')] == [url]
+    entities = [json.loads(tag.string) for tag in home.select('script[type="application/ld+json"]')]
+    collections = [entity for entity in entities if entity.get("@type") == "CollectionPage"]
+    assert len(collections) == 1
+    metadata = collections[0]
     assert metadata["url"] == url and metadata["name"] == home.title.get_text()
     for path in catalogue[1:]:
         page = soup(a, path)
