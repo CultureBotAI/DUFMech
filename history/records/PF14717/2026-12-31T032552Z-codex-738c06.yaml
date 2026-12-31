@@ -1,0 +1,27 @@
+history_version: 1
+target:
+  kind: record
+  slug: PF14717
+  path: curation/families/PF14717.yaml
+session:
+  id: 2026-12-31T032552Z-codex-738c06
+  timestamp: '2026-12-31T03:25:52Z'
+  actors:
+  - type: ai_agent
+    name: Codex
+    model: GPT-6
+    agent_tool: Codex
+events:
+- type: EDIT
+  outcome: changed
+  summary: Correct the D5EK51 protein concentration conversion and retain construct-specific
+    limits
+  details: The original CREATE event 2026-11-29T071131Z-codex-b657a5 records the evidence.
+    Dividing 20 g/L by approximately 26,900 g/mol gives about 740 micromolar protein.
+    The conversion does not measure affinity. The two assertions still concern the
+    recombinant construct only. The retained 20261129T071441Z-pf14717-d5ek51-canary
+    review describes the earlier projection, before this correction. The record remains
+    IN_PROGRESS.
+links:
+  urls:
+  - https://doi.org/10.1002/2211-5463.70231
